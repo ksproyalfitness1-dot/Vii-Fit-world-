@@ -39,7 +39,7 @@
     }
     header {
       border-bottom: 1px solid rgba(32, 42, 59, 0.8);
-      background: rgba(7, 10, 15, 0.82);
+      background: rgba(7, 10, 15, 0.88);
       position: sticky; top: 0; z-index: 10;
       backdrop-filter: blur(14px);
     }
@@ -121,4 +121,357 @@
     .stat-num { font-size: 20px; font-weight: 700; }
     .star { color: var(--gold); }
     .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .full { grid-column: 1 / -1; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 11px 13px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 14px;
+    }
+    .progress-track { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; margin: 12px 0 8px; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #38bdf8); width: 0%; transition: width 0.25s; }
+    .msg { margin-top: 10px; font-size: 13px; color: #4ade80; min-height: 18px; }
+    .list-item { padding: 12px 14px; border: 1px solid var(--border); background: var(--bg); border-radius: 12px; margin-top: 10px; }
+    .muted { color: var(--muted); font-size: 13.5px; }
+    .err-banner { padding: 16px; border-radius: 14px; border: 1px solid rgba(248,113,113,0.4); background: rgba(248,113,113,0.08); color: #fca5a5; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } .full { grid-column: auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand" onclick="showTab('search')">
+        <span class="brand-badge">VII</span>
+        <span>VII</span>
+        <span class="tagline">Verified Fitness Identity</span>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-outline btn-active" id="tabSearch" onclick="showTab('search')">Find a Trainer</button>
+        <button class="btn-outline" id="tabClient" onclick="showTab('client')">Client Portal</button>
+        <button class="btn-outline" id="tabDashboard" onclick="showTab('dashboard')">Trainer Dashboard</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="app"></main>
+
+  <script>
+    const SUPABASE_URL = "https://htfgqzngcwieaudnsbyn.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_eBdUkTZ5H6yuHtRBcec-vA_SITVIfaw";
+    const STORAGE_KEY = "vii_fit_world_state_v2";
+    const ALLOWED_PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
+    const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+
+    const app = document.getElementById("app");
+    let db = null;
+    try {
+      if (window.supabase && typeof window.supabase.createClient === "function") {
+        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+    } catch (e) {
+      db = null;
+    }
+
+    const defaultState = () => ({
+      startDate: new Date(Date.now() - 13 * 86400000).toISOString().slice(0, 10),
+      trainerSessions: 1,
+      checkIns: [],
+      meals: [],
+      photos: [],
+      lastNotice: ""
+    });
+
+    let memoryState = defaultState();
+
+    function loadState() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...memoryState };
+        memoryState = { ...defaultState(), ...JSON.parse(raw) };
+        return { ...memoryState };
+      } catch {
+        return { ...memoryState };
+      }
+    }
+
+    function saveState(next) {
+      memoryState = { ...defaultState(), ...next };
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(memoryState));
+      } catch {}
+    }
+
+    function escapeHTML(val) {
+      return String(val ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
+      }[c]));
+    }
+
+    function showTab(tab) {
+      try {
+        ["search", "client", "dashboard"].forEach(id => {
+          const btnId = id === "search" ? "tabSearch" : id === "client" ? "tabClient" : "tabDashboard";
+          const el = document.getElementById(btnId);
+          if (el) el.classList.toggle("btn-active", id === tab);
+        });
+        if (tab === "client") renderClientPortal();
+        else if (tab === "dashboard") renderDashboard();
+        else renderSearch();
+      } catch (err) {
+        app.innerHTML = `<div class="err-banner">UI error: ${escapeHTML(err && err.message ? err.message : err)}</div>`;
+      }
+    }
+
+    async function renderSearch(query = "") {
+      app.innerHTML = `
+        <div class="hero">
+          <div class="status-pill"><span class="status-dot"></span>Live Verified Registry</div>
+          <h1>Verify Any Trainer <span class="grad">Before You Train</span></h1>
+          <p>Search verified trainers by <b>Name</b>, <b>Mobile Number</b>, or <b>VII ID</b>, then track client progress inside the same ecosystem.</p>
+          <div class="search-box">
+            <input id="searchInput" type="text" value="${escapeHTML(query)}" placeholder="Try VII-1001, Arjun, or 9876543210" onkeydown="if(event.key==='Enter') runSearch()" />
+            <button class="btn" onclick="runSearch()">Search</button>
+          </div>
+        </div>
+        <div class="grid" id="resultsGrid"><p class="muted" style="grid-column:1/-1;text-align:center;">Loading verified trainers...</p></div>
+      `;
+
+      const grid = document.getElementById("resultsGrid");
+      if (!db) {
+        grid.innerHTML = `<div class="err-banner" style="grid-column:1/-1;">Supabase client did not load. Check script blocking or refresh.</div>`;
+        return;
+      }
+
+      try {
+        const { data, error } = await db.rpc("search_trainers", { search_term: query.trim() });
+        if (error) {
+          grid.innerHTML = `<div class="err-banner" style="grid-column:1/-1;">Error: ${escapeHTML(error.message)}</div>`;
+          return;
+        }
+        const rows = Array.isArray(data) ? data : [];
+        if (!rows.length) {
+          grid.innerHTML = `<p class="muted" style="grid-column:1/-1;text-align:center;">No trainers found for "${escapeHTML(query)}".</p>`;
+          return;
+        }
+        grid.innerHTML = rows.map(t => {
+          const name = String(t.full_name || "Trainer");
+          const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join("").toUpperCase() || "V";
+          return `
+            <div class="card clickable" onclick="showTab('client')">
+              <div class="row">
+                <div style="display:flex;gap:13px;align-items:center;">
+                  <div class="avatar">${escapeHTML(initials)}</div>
+                  <div>
+                    <div class="trainer-name">${escapeHTML(name)}</div>
+                    <div class="vii-id">${escapeHTML(t.vii_id || "")} • ${escapeHTML(t.current_gym || t.city || "Independent")}</div>
+                  </div>
+                </div>
+                ${t.is_id_verified ? '<span class="badge">✓ Verified</span>' : ""}
+              </div>
+              <div class="stats">
+                <div><div class="stat-num">${Number(t.total_clients || 0)}</div><div class="stat-lbl">Clients</div></div>
+                <div><div class="stat-num">${Number(t.total_sessions || 0)}</div><div class="stat-lbl">Sessions</div></div>
+                <div><div class="stat-num"><span class="star">★</span> ${Number(t.avg_rating || 0).toFixed(1)}</div><div class="stat-lbl">${Number(t.total_reviews || 0)} Reviews</div></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        grid.innerHTML = `<div class="err-banner" style="grid-column:1/-1;">Network error: ${escapeHTML(err && err.message ? err.message : err)}</div>`;
+      }
+    }
+
+    function runSearch() {
+      const inp = document.getElementById("searchInput");
+      renderSearch(inp ? inp.value : "");
+    }
+
+    function compute90Day(startDate) {
+      const start = new Date(`${startDate}T00:00:00`);
+      const now = new Date(`${new Date().toISOString().slice(0, 10)}T00:00:00`);
+      if (Number.isNaN(start.getTime())) return { day: 1, pct: 1, note: "Set a start date to track." };
+      const day = Math.max(1, Math.min(90, Math.floor((now - start) / 86400000) + 1));
+      const pct = Math.round((day / 90) * 100);
+      const note = day >= 90 ? "90-day cycle complete." : day >= 60 ? "Final third: lock in check-ins." : day >= 30 ? "Month 1 done: review photos." : "Consistency builds your verified record.";
+      return { day, pct, note };
+    }
+
+    function renderClientPortal() {
+      const state = loadState();
+      const latest = state.checkIns[0] || {};
+      const prog = compute90Day(state.startDate);
+
+      app.innerHTML = `
+        <div class="section-card">
+          <div class="row">
+            <div>
+              <h2>Client Progress Portal</h2>
+              <p class="muted">Linked to Coach: <b>Arjun Rao (VII-1001)</b></p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <label class="muted" for="startDateInput">Start Date</label>
+              <input id="startDateInput" type="date" value="${escapeHTML(state.startDate)}" onchange="updateStartDate(this.value)" style="padding:8px 10px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);" />
+            </div>
+          </div>
+          <div class="stats">
+            <div><div class="stat-num">${latest.weight ? `${escapeHTML(latest.weight)} kg` : "--"}</div><div class="stat-lbl">Weight</div></div>
+            <div><div class="stat-num">${latest.steps ? Number(latest.steps).toLocaleString() : "--"}</div><div class="stat-lbl">Steps</div></div>
+            <div><div class="stat-num">${latest.water ? `${escapeHTML(latest.water)} ml` : "--"}</div><div class="stat-lbl">Water</div></div>
+            <div><div class="stat-num">${latest.protein ? `${escapeHTML(latest.protein)} g` : "--"}</div><div class="stat-lbl">Protein</div></div>
+          </div>
+          <div style="margin-top:16px;">
+            <div class="row"><b>DAY ${prog.day} / 90</b><span class="muted">${prog.pct}%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${prog.pct}%;"></div></div>
+            <p class="muted">${prog.note}</p>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3 style="margin-bottom:12px;">Daily Check-In</h3>
+          <form id="checkInForm" class="form-grid" onsubmit="saveCheckIn(event)">
+            <div class="field"><label>Morning Weight (kg)</label><input id="ciWeight" type="number" step="0.1" value="${escapeHTML(latest.weight || "")}" required /></div>
+            <div class="field"><label>Steps</label><input id="ciSteps" type="number" value="${escapeHTML(latest.steps || "")}" required /></div>
+            <div class="field"><label>Water (ml)</label><input id="ciWater" type="number" value="${escapeHTML(latest.water || "")}" required /></div>
+            <div class="field"><label>Protein (g)</label><input id="ciProtein" type="number" value="${escapeHTML(latest.protein || "")}" required /></div>
+            <div class="field"><label>Sleep (hours)</label><input id="ciSleep" type="number" step="0.5" value="${escapeHTML(latest.sleep || "")}" /></div>
+            <div class="field"><label>Workout Completed?</label><select id="ciWorkout"><option value="Yes"${latest.workout === "Yes" ? " selected" : ""}>Yes</option><option value="No"${latest.workout === "No" ? " selected" : ""}>No</option></select></div>
+            <div class="field full"><label>Notes</label><textarea id="ciNotes" rows="2" placeholder="Energy, recovery, form cues...">${escapeHTML(latest.notes || "")}</textarea></div>
+            <div class="full"><button class="btn" type="submit">Save Check-In</button><div class="msg" id="ciMsg">${escapeHTML(state.lastNotice)}</div></div>
+          </form>
+        </div>
+
+        <div class="section-card">
+          <h3 style="margin-bottom:12px;">Meal & Macro Logger</h3>
+          <form id="mealForm" class="form-grid" onsubmit="addMeal(event)">
+            <div class="field"><label>Meal</label><select id="mealType"><option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option></select></div>
+            <div class="field"><label>Food</label><input id="mealFood" type="text" placeholder="e.g., Chicken bowl + rice" required /></div>
+            <div class="field"><label>Calories</label><input id="mealCal" type="number" required /></div>
+            <div class="field"><label>Protein (g)</label><input id="mealPro" type="number" required /></div>
+            <div class="full"><button class="btn" type="submit">Add Meal</button></div>
+          </form>
+          <div id="mealHistory">
+            ${state.meals.length ? state.meals.map(m => `<div class="list-item"><b>${escapeHTML(m.type)}</b> — ${escapeHTML(m.food)} <span class="muted">(${Number(m.cal)} kcal • ${Number(m.pro)}g protein)</span></div>`).join("") : '<p class="muted" style="margin-top:10px;">No meals logged yet.</p>'}
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3 style="margin-bottom:8px;">Before & After Transformation Proof</h3>
+          <p class="muted" style="margin-bottom:12px;">JPG, PNG, or WEBP up to 5 MB. Consent is required before public display.</p>
+          <form id="photoForm" onsubmit="addPhoto(event)">
+            <div class="form-grid">
+              <div class="field"><label>Type</label><select id="photoType"><option value="Before">Before</option><option value="After">After</option></select></div>
+              <div class="field"><label>Photo File</label><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" required /></div>
+            </div>
+            <label style="display:flex;gap:8px;align-items:center;margin-bottom:12px;" class="muted">
+              <input id="photoConsent" type="checkbox" required /> I consent to share this transformation on my trainer's VII portfolio after approval.
+            </label>
+            <button class="btn" type="submit">Queue Transformation Photo</button>
+            <div class="msg" id="photoMsg"></div>
+          </form>
+          <div id="photoQueue">
+            ${state.photos.map(p => `<div class="list-item"><b>${escapeHTML(p.type)}</b>: ${escapeHTML(p.name)} <span class="badge" style="margin-left:8px;">${escapeHTML(p.status)}</span></div>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateStartDate(val) {
+      const state = loadState();
+      state.startDate = val || defaultState().startDate;
+      saveState(state);
+      renderClientPortal();
+    }
+
+    function saveCheckIn(e) {
+      e.preventDefault();
+      const state = loadState();
+      state.checkIns.unshift({
+        date: new Date().toISOString().slice(0, 10),
+        weight: document.getElementById("ciWeight").value,
+        steps: document.getElementById("ciSteps").value,
+        water: document.getElementById("ciWater").value,
+        protein: document.getElementById("ciProtein").value,
+        sleep: document.getElementById("ciSleep").value,
+        workout: document.getElementById("ciWorkout").value,
+        notes: document.getElementById("ciNotes").value.trim()
+      });
+      state.lastNotice = "✓ Check-in saved.";
+      saveState(state);
+      renderClientPortal();
+    }
+
+    function addMeal(e) {
+      e.preventDefault();
+      const state = loadState();
+      state.meals.unshift({
+        type: document.getElementById("mealType").value,
+        food: document.getElementById("mealFood").value.trim(),
+        cal: document.getElementById("mealCal").value,
+        pro: document.getElementById("mealPro").value
+      });
+      saveState(state);
+      renderClientPortal();
+    }
+
+    function addPhoto(e) {
+      e.preventDefault();
+      const file = document.getElementById("photoFile").files[0];
+      const msg = document.getElementById("photoMsg");
+      if (!file) return;
+      if (!ALLOWED_PHOTO_TYPES.includes(file.type)) {
+        msg.style.color = "#f87171";
+        msg.textContent = "Use JPG, PNG, or WEBP.";
+        return;
+      }
+      if (file.size > MAX_PHOTO_BYTES) {
+        msg.style.color = "#f87171";
+        msg.textContent = "File must be 5 MB or smaller.";
+        return;
+      }
+      const state = loadState();
+      state.photos.unshift({ type: document.getElementById("photoType").value, name: file.name, status: "Pending Coach Approval" });
+      saveState(state);
+      renderClientPortal();
+      const nextMsg = document.getElementById("photoMsg");
+      if (nextMsg) nextMsg.textContent = "✓ Queued with client consent.";
+    }
+
+    function renderDashboard() {
+      const state = loadState();
+      app.innerHTML = `
+        <div class="section-card">
+          <div class="row">
+            <div>
+              <h2>Trainer Workspace</h2>
+              <p class="muted">Track active client check-ins and log completed sessions.</p>
+            </div>
+            <span class="badge">Arjun Rao • VII-1001</span>
+          </div>
+          <div class="stats">
+            <div><div class="stat-num">1</div><div class="stat-lbl">Active Clients</div></div>
+            <div><div class="stat-num">${Number(state.trainerSessions)}</div><div class="stat-lbl">Sessions Logged</div></div>
+            <div><div class="stat-num">${state.checkIns.length}</div><div class="stat-lbl">Client Check-Ins</div></div>
+          </div>
+        </div>
+        <div class="section-card">
+          <h3 style="margin-bottom:12px;">Log Completed Session</h3>
+          <div class="field"><label>Session Notes</label><input id="sessionNotes" type="text" placeholder="e.g., Lower body strength + mobility" /></div>
+          <button class="btn" onclick="logSession()">+ Log Completed Session</button>
+          <div class="msg" id="sessionMsg">${escapeHTML(state.lastNotice)}</div>
+        </div>
+      `;
+    }
+
+    function logSession() {
+      const state = loadState();
+      state.trainerSessions += 1;
+      state.lastNotice = "✓ Session counter updated.";
+      saveState(state);
+      renderDashboard();
+    }
+
+    showTab("search");
+  </script>
+</body>
+</html>
