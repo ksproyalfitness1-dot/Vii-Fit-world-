@@ -46,7 +46,6 @@
     .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
     .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; }
     .pkg { display: flex; justify-content: space-between; align-items: center; padding: 14px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; }
-    .price { font-size: 18px; font-weight: 800; color: var(--accent); }
   </style>
 </head>
 <body>
@@ -58,4 +57,44 @@
         <span class="tagline">• Verified Fitness Identity</span>
       </div>
       <div class="nav-actions">
-        <button class="btn-outline
+        <button class="btn-outline btn-active" id="tabSearch" onclick="showTab('search')">Find a Trainer</button>
+        <button class="btn-outline" id="tabDashboard" onclick="showTab('dashboard')">Trainer Dashboard</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="app"></main>
+
+  <script>
+    const SUPABASE_URL = "https://htfgqzngcwieaudnsbyn.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_eBdUkTZ5H6yuHtRBcec-vA_SITVIfaw";
+
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const app = document.getElementById("app");
+
+    function showTab(tab) {
+      document.getElementById("tabSearch").classList.toggle("btn-active", tab === "search");
+      document.getElementById("tabDashboard").classList.toggle("btn-active", tab === "dashboard");
+      if (tab === "search") renderSearch();
+      else renderDashboard();
+    }
+
+    async function renderSearch(query = "") {
+      app.innerHTML = `
+        <div class="hero">
+          <div class="status-pill">● Connected to Live Supabase Database</div>
+          <h1>Check a Trainer Before You Join</h1>
+          <p>Search verified personal trainers by <b>Name</b>, <b>Mobile Number</b>, or <b>VII ID</b>.</p>
+          <div class="search-box">
+            <input id="searchInput" type="text" value="${query}" placeholder="Try: VII-1001, Arjun, or 9876543210" onkeydown="if(event.key==='Enter') runSearch()" />
+            <button class="btn" onclick="runSearch()">Search</button>
+          </div>
+        </div>
+        <div class="grid" id="resultsGrid"><p style="color:var(--muted); grid-column:1/-1; text-align:center;">Loading trainers...</p></div>
+      `;
+
+      const { data, error } = await db.rpc("search_trainers", { search_term: query.trim() });
+      const grid = document.getElementById("resultsGrid");
+
+      if (error) {
+        grid.innerHTML = `<p style="color:#f87171; grid-column:1/-1; text-align:center;">Error: ${error.message
