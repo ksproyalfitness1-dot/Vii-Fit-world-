@@ -1,702 +1,216 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VII — Verified Fitness Identity</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root {
---carbon:#070708;
---charcoal:#111214;
---bone:#F8F8F6;
---lime:#D4FF00;
---gold:#F5B942;
---titanium:#8E9299;
-}
-*{box-sizing:border-box}
-body{
-background:var(--carbon);
-color:var(--bone);
-font-family:"Plus Jakarta Sans",sans-serif;
-min-height:100vh;
-overflow-x:hidden;
-background-image:
-radial-gradient(ellipse 65% 40% at 15% 10%,rgba(212,255,0,.06),transparent 65%),
-radial-gradient(ellipse 55% 35% at 85% 20%,rgba(245,185,66,.05),transparent 60%),
-linear-gradient(rgba(248,248,246,.025) 1px,transparent 1px),
-linear-gradient(90deg,rgba(248,248,246,.025) 1px,transparent 1px);
-background-size:100% 100%,100% 100%,48px 48px,48px 48px;
-}
-.text-stroke-lime{color:transparent;-webkit-text-stroke:1.5px var(--lime)}
-.hero-bg{
-background-image:
-linear-gradient(180deg,rgba(7,7,8,.88),rgba(7,7,8,.58) 45%,rgba(7,7,8,.98)),
-radial-gradient(circle at 75% 30%,rgba(212,255,0,.14),transparent 45%),
-url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85");
-background-size:cover;background-position:center;
-}
-.glass-surface{
-background:rgba(17,18,20,.78);
-backdrop-filter:blur(18px);
--webkit-backdrop-filter:blur(18px);
-border:1px solid rgba(248,248,246,.09);
-}
-.font-editorial{font-family:"Bebas Neue",sans-serif}
-.font-display{font-family:"Space Grotesk",sans-serif}
-.font-mono{font-family:"JetBrains Mono",monospace}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.animate-fade-up{animation:fadeUp .4s ease forwards}
-@keyframes limePulse{0%,100%{box-shadow:0 0 0 0 rgba(212,255,0,.45)}50%{box-shadow:0 0 0 8px rgba(212,255,0,0)}}
-.pulse-dot{animation:limePulse 2s infinite}
-input,select,textarea{color-scheme:dark}
+:root{--carbon:#070708;--charcoal:#111214;--bone:#F8F8F6;--lime:#D4FF00;--gold:#F5B942;--titanium:#8E9299}
+*{box-sizing:border-box}body{background:var(--carbon);color:var(--bone);font-family:"Plus Jakarta Sans",sans-serif;min-height:100vh;overflow-x:hidden;background-image:radial-gradient(ellipse 65% 40% at 15% 10%,rgba(212,255,0,.06),transparent 65%),radial-gradient(ellipse 55% 35% at 85% 20%,rgba(245,185,66,.05),transparent 60%),linear-gradient(rgba(248,248,246,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(248,248,246,.025) 1px,transparent 1px);background-size:100% 100%,100% 100%,48px 48px,48px 48px}
+.text-stroke-lime{color:transparent;-webkit-text-stroke:1.5px var(--lime)}.hero-bg{background-image:linear-gradient(180deg,rgba(7,7,8,.88),rgba(7,7,8,.58) 45%,rgba(7,7,8,.98)),radial-gradient(circle at 75% 30%,rgba(212,255,0,.14),transparent 45%),url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85");background-size:cover;background-position:center}
+.glass-surface{background:rgba(17,18,20,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(248,248,246,.09)}.font-editorial{font-family:"Bebas Neue",sans-serif}.font-display{font-family:"Space Grotesk",sans-serif}.font-mono{font-family:"JetBrains Mono",monospace}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}.animate-fade-up{animation:fadeUp .4s ease forwards}@keyframes limePulse{0%,100%{box-shadow:0 0 0 0 rgba(212,255,0,.45)}50%{box-shadow:0 0 0 8px rgba(212,255,0,0)}}.pulse-dot{animation:limePulse 2s infinite}
+input,select,textarea{color-scheme:dark}.hidden-force{display:none!important}
 </style>
 </head>
-
 <body class="pb-20 selection:bg-[#D4FF00] selection:text-[#070708]">
-
-<header class="fixed top-4 left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none">
-<nav class="pointer-events-auto max-w-5xl mx-auto glass-surface rounded-full px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-2xl">
-<button onclick="showTab('search')" class="flex items-center gap-2.5 pl-1">
-<span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#D4FF00] text-[#070708] font-editorial text-2xl">VII</span>
-<div class="hidden sm:flex flex-col text-left leading-tight">
-<span class="font-display font-bold text-sm">VII</span>
-<span class="text-[10px] uppercase tracking-widest text-[#8E9299]">Verified Identity</span>
-</div>
-</button>
-<div class="flex items-center gap-1">
+<header id="siteHeader" class="hidden-force fixed top-4 left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none">
+<nav class="pointer-events-auto max-w-5xl mx-auto glass-surface rounded-3xl sm:rounded-full px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-2xl">
+<button onclick="showTab('search')" class="flex items-center gap-2.5 pl-1"><span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#D4FF00] text-[#070708] font-editorial text-2xl">VII</span><div class="hidden sm:flex flex-col text-left leading-tight"><span class="font-display font-bold text-sm">VII</span><span class="text-[10px] uppercase tracking-widest text-[#8E9299]">Verified Identity</span></div></button>
+<div id="navTabs" class="flex items-center gap-1 flex-wrap">
 <button id="tabSearch" onclick="showTab('search')" class="px-3 py-2 rounded-full text-xs font-semibold">Find a Trainer</button>
 <button id="tabClient" onclick="showTab('client')" class="px-3 py-2 rounded-full text-xs font-semibold">Client Portal</button>
 <button id="tabDashboard" onclick="showTab('dashboard')" class="px-3 py-2 rounded-full text-xs font-semibold">Trainer Dashboard</button>
 </div>
-</nav>
-</header>
-
+<div class="flex items-center gap-2 ml-auto sm:ml-0"><span id="userLabel" class="hidden sm:inline text-[10px] text-[#8E9299] max-w-32 truncate"></span><button onclick="signOutVII()" class="px-3 py-2 rounded-full border border-white/15 text-xs text-white hover:border-[#D4FF00]">Sign out</button></div>
+</nav></header>
 <main id="app" class="w-full"></main>
-
-<footer class="max-w-6xl mx-auto px-4 sm:px-6 mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8E9299]">
-<div class="flex items-center gap-2">
-<span class="font-editorial text-xl tracking-widest text-white">VII</span>
-<span class="text-white/20">|</span>
-<span>The Global Trust Layer for Personal Training</span>
-</div>
-<p>© <span id="footerYear"></span> VII — Verified Fitness Identity</p>
-</footer>
-
+<footer id="siteFooter" class="hidden-force max-w-6xl mx-auto px-4 sm:px-6 mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8E9299]"><div class="flex items-center gap-2"><span class="font-editorial text-xl tracking-widest text-white">VII</span><span class="text-white/20">|</span><span>The Global Trust Layer for Personal Training</span></div><p>© <span id="footerYear"></span> VII — Verified Fitness Identity</p></footer>
 <script>
-/* =========================================================
-   VII CONFIGURATION
-========================================================= */
-
+/* VII — Auth-enabled build. Never put a Supabase service_role key in this file. */
 const SUPABASE_URL="https://htfgqzngcwieaudnsbyn.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_eBdUkTZ5H6yuHtRBcec-vA_SITVIfaw";
 const STORAGE_KEY="vii_fit_world_state_v3";
-const ALLOWED_PHOTO_TYPES=["image/jpeg","image/png","image/webp"];
-const MAX_PHOTO_BYTES=5*1024*1024;
-
-let db=null;
-let publicTrainers=[];
-let currentTab="search";
-
-try{
-if(window.supabase){
-db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-}
-}catch(e){console.error(e)}
-
+const ALLOWED_PHOTO_TYPES=["image/jpeg","image/png","image/webp"],MAX_PHOTO_BYTES=5*1024*1024;
+const db=window.supabase?.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const app=document.getElementById("app");
 document.getElementById("footerYear").textContent=new Date().getFullYear();
-
-function escapeHTML(val){
-return String(val??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-}
-
-function getInitials(name){
-return String(name||"V").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"V";
-}
-
-/* =========================================================
-   LOCAL STATE
-========================================================= */
-
-function getDefaultState(){
-return{
-selectedTrainer:{full_name:"Trainer",vii_id:"VII-0000",total_clients:0},
-startDate:new Date(Date.now()-13*86400000).toISOString().slice(0,10),
-trainerSessions:0,
-sessionLogs:[],
-checkIns:[],
-meals:[],
-photos:[],
-activeNotice:"",
-sessionNotice:""
-};
-}
-
+let publicTrainers=[],currentTab="search",currentUser=null,currentRole=null,recoveryMode=false,authBusy=false;
+const $=id=>document.getElementById(id);
+function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function getInitials(n){return String(n||"V").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"V";}
+function stateKey(){return STORAGE_KEY+"_"+(currentUser?.id||"guest");}
+function getDefaultState(){return{selectedTrainer:{full_name:"Trainer",vii_id:"VII-0000",total_clients:0},startDate:new Date(Date.now()-13*86400000).toISOString().slice(0,10),trainerSessions:0,sessionLogs:[],checkIns:[],meals:[],photos:[],activeNotice:"",sessionNotice:""};}
 let memoryState=getDefaultState();
-
-function loadState(){
-try{
-const raw=localStorage.getItem(STORAGE_KEY);
-if(!raw)return {...memoryState};
-memoryState={...getDefaultState(),...JSON.parse(raw)};
-return {...memoryState};
-}catch(e){return {...memoryState}}
+function loadState(){try{const raw=localStorage.getItem(stateKey());if(!raw)return{...getDefaultState()};memoryState={...getDefaultState(),...JSON.parse(raw)};return{...memoryState};}catch(e){return{...getDefaultState()};}}
+function saveState(next){memoryState={...getDefaultState(),...next};try{localStorage.setItem(stateKey(),JSON.stringify(memoryState));}catch(e){}}
+function setShell(visible){$("siteHeader").classList.toggle("hidden-force",!visible);$("siteFooter").classList.toggle("hidden-force",!visible);}
+function authNotice(message,isError=false){const el=$("authMessage");if(el){el.textContent=message;el.className="text-sm mt-4 "+(isError?"text-red-400":"text-[#D4FF00]");}}
+function authCard(content){setShell(false);app.innerHTML=`<section class="min-h-screen hero-bg flex items-center justify-center px-4 py-12"><div class="w-full max-w-md glass-surface rounded-3xl p-7 sm:p-9 animate-fade-up"><div class="flex items-center gap-3 mb-7"><span class="w-12 h-12 rounded-full bg-[#D4FF00] text-black flex items-center justify-center font-editorial text-3xl">VII</span><div><p class="font-display font-bold">VERIFIED FITNESS IDENTITY</p><p class="text-[10px] tracking-[.2em] text-[#8E9299] uppercase">Proof over promises</p></div></div>${content}</div></section>`;}
+function renderAuth(mode="login",message=""){
+ const content= mode==="signup" ? `
+ <p class="text-[11px] uppercase tracking-widest text-[#D4FF00] font-bold">Create account</p><h1 class="font-editorial text-5xl mt-1">JOIN VII</h1><p class="text-xs text-[#8E9299] mt-2 mb-6">Create your personal account to access the verified fitness network.</p>
+ <form onsubmit="handleSignup(event)" class="space-y-3">
+ <input id="authName" required maxlength="80" placeholder="Your full name" class="w-full p-3.5 rounded-xl bg-[#070708] border border-white/15 text-sm">
+ <input id="authEmail" type="email" required autocomplete="email" placeholder="Email address" class="w-full p-3.5 rounded-xl bg-[#070708] border border-white/15 text-sm">
+ <input id="authPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="Password (minimum 8 characters)" class="w-full p-3.5 rounded-xl bg-[#070708] border border-white/15 text-sm">
+ <input id="authConfirm" type="password" required minlength="8" autocomplete="new-password" placeholder="Confirm password" class="w-full p-3.5 rounded-xl bg-[#070708] border border-white/15 text-sm">
+ <label class="block text-[10px] uppercase tracking-widest text-[#8E9299] font-bold">Choose account type</label><select id="authRole" required class="w-full p-3.5 rounded-xl bg-[#070708] border border-white/15 text-sm"><option value="client">Client</option><option value="trainer">Trainer</option></select>
+ <button id="authSubmit" class="w-full py-3.5 rounded-full bg-[#D4FF00] text-black font-bold text-sm">Create Account</button></form>
+ <p class="text-xs text-center text-[#8E9299] mt-5">Already registered? <button onclick="renderAuth('login')" class="text-[#D4FF00] font-bold">Sign in</button></p>`
+ : mode==="forgot" ? `
+ <p class="text-[11px] uppercase tracking-widest text-[#D4FF00] font-bold">Account recovery</p><h1 class="font-editorial text-5xl mt-1">RESET PASSWORD</h1><p class="text-xs text-[#8E9299] mt-2 mb-6">Enter your registered email. We'll send you a secure reset link.</p>
+ <form onsubmit="handleForgot(event)" class="space-y-3"><input id="authEmail" type="email" required autocomplete="email" placeholder="Email address" class="w-full p-3.5 rounded-xl bg-[#070708] border border-white/15 text-sm"><button class="w-full py-3.5 rounded-full bg-[#D4FF00] text-black font-bold text-sm">Send Reset Link</button></form>
+ <p class="text-xs text-center text-[#8E9299] mt-5"><button onclick="renderAuth('login')" class="text-[#D4FF00] font-bold">Back to sign in</button></p>`
+ : mode==="reset" ? `
+ <p class="text-[11px] uppercase tracking-widest text-[#D4FF00] font-bold">Secure recovery</p><h1 class="font-editorial text-5xl mt-1">NEW PASSWORD</h1><p class="text-xs text-[#8E9299] mt-2 mb-6">Choose a new password for your account.</p>
+ <form onsubmit="handlePasswordUpdate(event)" class="space-y-3"><input id="newPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="New password (minimum 8 characters)" class="w-full p-3.5 rounded-xl bg-[#070708] border border-white/15 text-sm"><input id="newPasswordConfirm" type="password" required minlength="8" autocomplete="new-password" placeholder="Confirm new password" class="w-full p-3.5 rounded-xl bg-[#070708] border border-white/15 text-sm"><button class="w-full py-3.5 rounded-full bg-[#D4FF00] text-black font-bold text-sm">Update Password</button></form>`
+ : `
+ <p class="text-[11px] uppercase tracking-widest text-[#D4FF00] font-bold">Member access</p><h1 class="font-editorial text-5xl mt-1">WELCOME BACK</h1><p class="text-xs text-[#8E9299] mt-2 mb-6">Sign in to access verified trainer identities and your workspace.</p>
+ <form onsubmit="handleLogin(event)" class="space-y-3"><input id="authEmail" type="email" required autocomplete="email" placeholder="Email address" class="w-full p-3.5 rounded-xl bg-[#070708] border border-white/15 text-sm"><input id="authPassword" type="password" required autocomplete="current-password" placeholder="Password" class="w-full p-3.5 rounded-xl bg-[#070708] border border-white/15 text-sm"><button id="authSubmit" class="w-full py-3.5 rounded-full bg-[#D4FF00] text-black font-bold text-sm">Sign In</button></form>
+ <div class="flex justify-between text-xs mt-5"><button onclick="renderAuth('forgot')" class="text-[#D4FF00]">Forgot password?</button><button onclick="renderAuth('signup')" class="text-[#D4FF00] font-bold">Create account</button></div>`;
+ authCard(content+`<p id="authMessage" class="text-sm mt-4 ${message?"text-[#D4FF00]":""}">${escapeHTML(message)}</p><p class="text-[10px] text-[#8E9299] mt-6 text-center">Your account is private. Trainer certificates are never displayed in the public directory.</p>`);
 }
-
-function saveState(next){
-memoryState={...getDefaultState(),...next};
-try{localStorage.setItem(STORAGE_KEY,JSON.stringify(memoryState))}catch(e){}
+function setBusy(v){authBusy=v;const b=$("authSubmit");if(b){b.disabled=v;b.textContent=v?"Please wait…":(b.textContent.includes("Create")?"Create Account":"Sign In");}}
+async function ensureRole(user){
+ let {data:row,error}=await db.from("vii_user_roles").select("account_type").eq("user_id",user.id).maybeSingle();
+ if(error)throw error;
+ if(row?.account_type)return row.account_type;
+ const metadataRole=user.user_metadata?.account_type;
+ if(!["trainer","client"].includes(metadataRole))throw new Error("Your account type is missing. Please contact the VII administrator.");
+ const inserted=await db.from("vii_user_roles").insert({user_id:user.id,account_type:metadataRole});
+ if(inserted.error && inserted.error.code!=="23505")throw inserted.error;
+ const check=await db.from("vii_user_roles").select("account_type").eq("user_id",user.id).single();
+ if(check.error)throw check.error;
+ return check.data.account_type;
 }
-
-/* =========================================================
-   NAVIGATION
-========================================================= */
-
+async function enterApp(user){
+ currentUser=user;
+ try{
+  currentRole=user.app_metadata?.role==="admin"?"admin":await ensureRole(user);
+  $("userLabel").textContent=(user.email||"")+" • "+currentRole.toUpperCase();
+  setShell(true);
+  const tabs={search:true,client:currentRole==="client"||currentRole==="admin",dashboard:currentRole==="trainer"||currentRole==="admin"};
+  $("tabClient").classList.toggle("hidden-force",!tabs.client);
+  $("tabDashboard").classList.toggle("hidden-force",!tabs.dashboard);
+  const requested=new URLSearchParams(location.search).get("id");
+  await renderSearch("");
+  if(requested){const found=publicTrainers.find(t=>t.vii_id===requested);if(found)openTrainerProfile(requested);}
+ }catch(e){console.error(e);currentUser=null;currentRole=null;setShell(false);renderAuth("login","Account setup issue: "+(e.message||e));}
+}
+async function handleSignup(e){
+ e.preventDefault();if(authBusy)return;
+ const name=$("authName").value.trim(),email=$("authEmail").value.trim(),password=$("authPassword").value,confirm=$("authConfirm").value,role=$("authRole").value;
+ if(password!==confirm){authNotice("Passwords do not match.",true);return;}
+ if(!["trainer","client"].includes(role)){authNotice("Invalid account type.",true);return;}
+ setBusy(true);
+ try{
+  const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,account_type:role},emailRedirectTo:location.origin+location.pathname}});
+  if(error)throw error;
+  if(data.session&&data.user){await enterApp(data.user);}
+  else renderAuth("login","Account created. Check your email and confirm your address before signing in.");
+ }catch(err){authNotice(err.message||"Registration failed.",true);}
+ finally{setBusy(false);}
+}
+async function handleLogin(e){
+ e.preventDefault();if(authBusy)return;setBusy(true);
+ try{const {data,error}=await db.auth.signInWithPassword({email:$("authEmail").value.trim(),password:$("authPassword").value});if(error)throw error;await enterApp(data.user);}
+ catch(err){authNotice(err.message||"Sign in failed.",true);}
+ finally{setBusy(false);}
+}
+async function handleForgot(e){
+ e.preventDefault();try{const {error}=await db.auth.resetPasswordForEmail($("authEmail").value.trim(),{redirectTo:location.origin+location.pathname});if(error)throw error;authNotice("Password reset email sent. Check your inbox and spam folder.");}
+ catch(err){authNotice(err.message||"Unable to send reset email.",true);}
+}
+async function handlePasswordUpdate(e){
+ e.preventDefault();const p=$("newPassword").value,c=$("newPasswordConfirm").value;if(p!==c){authNotice("Passwords do not match.",true);return;}
+ try{const {error}=await db.auth.updateUser({password:p});if(error)throw error;recoveryMode=false;await db.auth.signOut();renderAuth("login","Password updated. Please sign in with your new password.");}
+ catch(err){authNotice(err.message||"Password update failed.",true);}
+}
+async function signOutVII(){await db.auth.signOut();currentUser=null;currentRole=null;publicTrainers=[];setShell(false);renderAuth("login","You have signed out.");}
 function updateTabStyles(active){
-const mapping={search:"tabSearch",client:"tabClient",dashboard:"tabDashboard"};
-Object.entries(mapping).forEach(([key,id])=>{
-const el=document.getElementById(id);
-if(!el)return;
-el.className=key===active
-?"px-3 py-2 rounded-full text-xs font-bold bg-[#D4FF00] text-[#070708] transition-all"
-:"px-3 py-2 rounded-full text-xs font-semibold text-[#8E9299] hover:text-white transition-all";
-});
+ const map={search:"tabSearch",client:"tabClient",dashboard:"tabDashboard"};
+ Object.entries(map).forEach(([k,id])=>{const el=$(id);if(!el)return;el.className=k===active?"px-3 py-2 rounded-full text-xs font-bold bg-[#D4FF00] text-[#070708]":"px-3 py-2 rounded-full text-xs font-semibold text-[#8E9299] hover:text-white";});
 }
-
 function showTab(tab){
-currentTab=tab;
-updateTabStyles(tab);
-try{
-if(tab==="client")renderClientPortal();
-else if(tab==="dashboard")renderDashboard();
-else renderSearch("");
-window.scrollTo({top:0,behavior:"smooth"});
-}catch(e){renderErrorBanner(e)}
+ if(!currentUser){renderAuth("login");return;}
+ if(tab==="client"&&!(currentRole==="client"||currentRole==="admin"))tab="search";
+ if(tab==="dashboard"&&!(currentRole==="trainer"||currentRole==="admin"))tab="search";
+ currentTab=tab;updateTabStyles(tab);
+ try{if(tab==="client")renderClientPortal();else if(tab==="dashboard")renderDashboard();else renderSearch("");window.scrollTo({top:0,behavior:"smooth"});}catch(e){renderErrorBanner(e);}
 }
-
-function renderErrorBanner(err){
-app.innerHTML=`
-<div class="pt-32 px-4 max-w-xl mx-auto">
-<div class="glass-surface rounded-2xl p-6 text-center border border-red-500/40">
-<h2 class="font-editorial text-3xl text-red-400">RENDER ERROR</h2>
-<p class="text-sm text-[#8E9299] my-4">${escapeHTML(err.message||err)}</p>
-<button onclick="showTab('search')" class="px-5 py-2 rounded-full bg-[#D4FF00] text-black font-bold">Back to Registry</button>
-</div></div>`;
-}
-
-/* =========================================================
-   PUBLIC TRAINER DIRECTORY
-========================================================= */
-
+function renderErrorBanner(err){app.innerHTML=`<div class="pt-32 px-4 max-w-xl mx-auto"><div class="glass-surface rounded-2xl p-6 text-center border border-red-500/40"><h2 class="font-editorial text-3xl text-red-400">RENDER ERROR</h2><p class="text-sm text-[#8E9299] my-4">${escapeHTML(err.message||err)}</p><button onclick="showTab('search')" class="px-5 py-2 rounded-full bg-[#D4FF00] text-black font-bold">Back to Registry</button></div></div>`;}
 async function loadPublicTrainers(){
-if(!db)throw new Error("Supabase connection unavailable.");
-
-const {data,error}=await db
-.from("vii_trainer_profiles")
-.select("id,trainer_name,vii_id,profile_photo_url,gym_name,experience_years,specialization,bio,is_verified,is_public")
-.eq("is_verified",true)
-.eq("is_public",true)
-.order("trainer_name");
-
-if(error)throw error;
-publicTrainers=Array.isArray(data)?data:[];
-return publicTrainers;
+ if(!currentUser)throw new Error("Please sign in to view trainer identities.");
+ const {data,error}=await db.from("vii_trainer_profiles").select("id,trainer_name,vii_id,profile_photo_url,gym_name,experience_years,specialization,bio,is_verified,is_public").eq("is_verified",true).eq("is_public",true).order("trainer_name");
+ if(error)throw error;publicTrainers=Array.isArray(data)?data:[];return publicTrainers;
 }
-
 async function renderSearch(query=""){
-try{
-app.innerHTML=`
-<section class="hero-bg relative pt-32 pb-20 sm:pt-40 sm:pb-24 px-4 sm:px-6 border-b border-white/10">
-<div class="max-w-5xl mx-auto text-center animate-fade-up">
-<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#111214]/90 border border-[#D4FF00]/30 text-[#D4FF00] text-[11px] font-bold uppercase tracking-[.2em] mb-6">
-<span class="w-2 h-2 rounded-full bg-[#D4FF00] pulse-dot"></span> Global Verified Registry
-</div>
-<h1 class="font-editorial text-6xl sm:text-8xl lg:text-9xl tracking-tight leading-none mb-5">
-PROOF OVER <span class="text-stroke-lime">PROMISES.</span>
-</h1>
-<p class="font-display text-sm sm:text-lg text-[#8E9299] max-w-2xl mx-auto mb-9">
-Discover verified personal trainer identities. Search by name, gym, specialization or VII ID.
-</p>
-<div class="max-w-2xl mx-auto p-2 rounded-full glass-surface border border-white/15 flex flex-col sm:flex-row gap-2">
-<input id="searchInput" value="${escapeHTML(query)}" placeholder="Search trainer, gym or VII ID..." onkeydown="if(event.key==='Enter')runSearch()" class="flex-1 bg-transparent px-5 py-3 text-sm text-white placeholder-[#8E9299] focus:outline-none">
-<button onclick="runSearch()" class="px-7 py-3 rounded-full bg-[#D4FF00] text-black font-bold text-sm uppercase">Search →</button>
-</div>
-<div class="flex flex-wrap justify-center gap-3 mt-8 text-[11px] uppercase tracking-widest font-semibold text-[#8E9299]">
-<span class="px-3 py-2 rounded-full bg-white/5 border border-white/10">✓ Verified Coaches</span>
-<span class="px-3 py-2 rounded-full bg-white/5 border border-white/10">Portable VII ID</span>
-<span class="px-3 py-2 rounded-full bg-white/5 border border-white/10">Public Identity Profiles</span>
-</div>
-<p id="registryStatus" class="text-xs font-mono text-[#8E9299] mt-5">CONNECTING TO REGISTRY...</p>
-</div>
-</section>
-
-<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14">
-<p class="text-[11px] uppercase tracking-widest text-[#D4FF00] font-bold mb-1">Active Directory</p>
-<h2 class="font-editorial text-4xl sm:text-5xl mb-2">VERIFIED COACHES</h2>
-<p class="text-xs text-[#8E9299] mb-8">Select a trainer to view their public VII identity.</p>
-<div id="resultsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-<div class="col-span-full text-center py-12 text-[#8E9299]">LOADING VERIFIED TRAINERS...</div>
-</div>
-</section>`;
-
-const grid=document.getElementById("resultsGrid");
-const status=document.getElementById("registryStatus");
-
-let rows;
-try{
-rows=await loadPublicTrainers();
-}catch(error){
-console.error(error);
-status.textContent="REGISTRY CONNECTION ERROR";
-grid.innerHTML=`
-<div class="col-span-full glass-surface rounded-2xl p-8 text-center">
-<p class="text-red-400 font-bold mb-2">Unable to load trainer profiles.</p>
-<p class="text-sm text-[#8E9299]">Check your Supabase table and public read permissions.</p>
-</div>`;
-return;
+ if(!currentUser){renderAuth("login");return;}
+ try{
+ app.innerHTML=`<section class="hero-bg relative pt-32 pb-20 sm:pt-40 sm:pb-24 px-4 sm:px-6 border-b border-white/10"><div class="max-w-5xl mx-auto text-center animate-fade-up"><div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#111214]/90 border border-[#D4FF00]/30 text-[#D4FF00] text-[11px] font-bold uppercase tracking-[.2em] mb-6"><span class="w-2 h-2 rounded-full bg-[#D4FF00] pulse-dot"></span> Global Verified Registry</div><h1 class="font-editorial text-6xl sm:text-8xl lg:text-9xl tracking-tight leading-none mb-5">PROOF OVER <span class="text-stroke-lime">PROMISES.</span></h1><p class="font-display text-sm sm:text-lg text-[#8E9299] max-w-2xl mx-auto mb-9">Discover verified personal trainer identities. Search by name, gym, specialization or VII ID.</p><div class="max-w-2xl mx-auto p-2 rounded-full glass-surface border border-white/15 flex flex-col sm:flex-row gap-2"><input id="searchInput" value="${escapeHTML(query)}" placeholder="Search trainer, gym or VII ID..." onkeydown="if(event.key==='Enter')runSearch()" class="flex-1 bg-transparent px-5 py-3 text-sm text-white placeholder-[#8E9299] focus:outline-none"><button onclick="runSearch()" class="px-7 py-3 rounded-full bg-[#D4FF00] text-black font-bold text-sm uppercase">Search →</button></div><div class="flex flex-wrap justify-center gap-3 mt-8 text-[11px] uppercase tracking-widest font-semibold text-[#8E9299]"><span class="px-3 py-2 rounded-full bg-white/5 border border-white/10">✓ Verified Coaches</span><span class="px-3 py-2 rounded-full bg-white/5 border border-white/10">Portable VII ID</span><span class="px-3 py-2 rounded-full bg-white/5 border border-white/10">Private Member Access</span></div><p id="registryStatus" class="text-xs font-mono text-[#8E9299] mt-5">CONNECTING TO REGISTRY...</p></div></section><section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14"><p class="text-[11px] uppercase tracking-widest text-[#D4FF00] font-bold mb-1">Active Directory</p><h2 class="font-editorial text-4xl sm:text-5xl mb-2">VERIFIED COACHES</h2><p class="text-xs text-[#8E9299] mb-8">Only approved public identity details are shown. Certificates and private contact details are not displayed.</p><div id="resultsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"><div class="col-span-full text-center py-12 text-[#8E9299]">LOADING VERIFIED TRAINERS...</div></div></section>`;
+ const grid=$("resultsGrid"),status=$("registryStatus");let rows;
+ try{rows=await loadPublicTrainers();}catch(error){console.error(error);status.textContent="REGISTRY CONNECTION ERROR";grid.innerHTML=`<div class="col-span-full glass-surface rounded-2xl p-8 text-center"><p class="text-red-400 font-bold mb-2">Unable to load trainer profiles.</p><p class="text-sm text-[#8E9299]">${escapeHTML(error.message||"Check your Supabase connection and permissions.")}</p></div>`;return;}
+ const q=String(query||"").trim().toLowerCase();rows=rows.filter(t=>[t.trainer_name,t.vii_id,t.gym_name,t.specialization].join(" ").toLowerCase().includes(q));
+ status.textContent=`LIVE SUPABASE • ${publicTrainers.length} APPROVED PUBLIC PROFILES`;
+ if(!rows.length){grid.innerHTML=`<div class="col-span-full text-center py-14 rounded-2xl glass-surface text-[#8E9299] text-sm">${q?`No approved trainers matched "${escapeHTML(query)}".`:"No approved trainer profiles are available yet."}</div>`;return;}
+ grid.innerHTML=rows.map(t=>{const name=escapeHTML(t.trainer_name||"Trainer"),id=escapeHTML(t.vii_id||""),gym=escapeHTML(t.gym_name||"Independent Trainer"),specialty=escapeHTML(t.specialization||"Personal Training"),photo=t.profile_photo_url?`<img src="${escapeHTML(t.profile_photo_url)}" alt="${name}" class="w-full h-full object-cover">`:`<span class="font-editorial text-3xl text-[#D4FF00]">${escapeHTML(getInitials(t.trainer_name))}</span>`;
+ return `<article onclick="openTrainerProfile('${id}')" class="group glass-surface rounded-2xl p-6 cursor-pointer hover:border-[#D4FF00] hover:-translate-y-1 transition-all"><div class="flex items-center gap-4"><div class="w-16 h-16 rounded-xl bg-[#070708] border border-white/15 overflow-hidden flex items-center justify-center shrink-0">${photo}</div><div class="min-w-0 flex-1"><h3 class="font-display font-bold text-xl text-white group-hover:text-[#D4FF00]">${name}</h3><span class="font-mono text-xs text-[#D4FF00]">${id}</span><p class="text-xs text-[#8E9299] mt-1">${gym}</p></div><span class="text-[10px] font-bold uppercase text-[#F5B942] border border-[#F5B942]/30 rounded-full px-2 py-1">✓ Verified</span></div><div class="mt-5 grid grid-cols-2 gap-3"><div class="bg-[#070708] rounded-xl p-3"><p class="text-[10px] text-[#8E9299] uppercase">Experience</p><p class="text-sm font-bold text-white mt-1">${Number(t.experience_years||0)} years</p></div><div class="bg-[#070708] rounded-xl p-3"><p class="text-[10px] text-[#8E9299] uppercase">Specialization</p><p class="text-sm font-bold text-[#D4FF00] mt-1">${specialty}</p></div></div><div class="mt-5 flex justify-between text-xs font-bold uppercase tracking-widest text-[#8E9299] group-hover:text-[#D4FF00]"><span>Public VII Identity</span><span>View Profile →</span></div></article>`;}).join("");
+ }catch(error){renderErrorBanner(error);}
 }
-
-const q=String(query||"").trim().toLowerCase();
-rows=rows.filter(t=>[
-t.trainer_name,t.vii_id,t.gym_name,t.specialization
-].join(" ").toLowerCase().includes(q));
-
-status.textContent=`LIVE SUPABASE • ${publicTrainers.length} APPROVED PUBLIC PROFILES`;
-
-if(!rows.length){
-grid.innerHTML=`
-<div class="col-span-full text-center py-14 rounded-2xl glass-surface text-[#8E9299] text-sm">
-${q?`No approved trainers matched "${escapeHTML(query)}".`:"No approved trainer profiles are available yet."}
-</div>`;
-return;
-}
-
-grid.innerHTML=rows.map(t=>{
-const name=escapeHTML(t.trainer_name||"Trainer");
-const id=escapeHTML(t.vii_id||"");
-const gym=escapeHTML(t.gym_name||"Independent Trainer");
-const specialty=escapeHTML(t.specialization||"Personal Training");
-const photo=t.profile_photo_url
-?`<img src="${escapeHTML(t.profile_photo_url)}" alt="${name}" class="w-full h-full object-cover">`
-:`<span class="font-editorial text-3xl text-[#D4FF00]">${escapeHTML(getInitials(t.trainer_name))}</span>`;
-
-return`
-<article onclick="openTrainerProfile('${id}')" class="group glass-surface rounded-2xl p-6 cursor-pointer hover:border-[#D4FF00] hover:-translate-y-1 transition-all">
-<div class="flex items-center gap-4">
-<div class="w-16 h-16 rounded-xl bg-[#070708] border border-white/15 overflow-hidden flex items-center justify-center shrink-0">${photo}</div>
-<div class="min-w-0 flex-1">
-<h3 class="font-display font-bold text-xl text-white group-hover:text-[#D4FF00]">${name}</h3>
-<span class="font-mono text-xs text-[#D4FF00]">${id}</span>
-<p class="text-xs text-[#8E9299] mt-1">${gym}</p>
-</div>
-<span class="text-[10px] font-bold uppercase text-[#F5B942] border border-[#F5B942]/30 rounded-full px-2 py-1">✓ Verified</span>
-</div>
-<div class="mt-5 grid grid-cols-2 gap-3">
-<div class="bg-[#070708] rounded-xl p-3">
-<p class="text-[10px] text-[#8E9299] uppercase">Experience</p>
-<p class="text-sm font-bold text-white mt-1">${Number(t.experience_years||0)} years</p>
-</div>
-<div class="bg-[#070708] rounded-xl p-3">
-<p class="text-[10px] text-[#8E9299] uppercase">Specialization</p>
-<p class="text-sm font-bold text-[#D4FF00] mt-1">${specialty}</p>
-</div>
-</div>
-<div class="mt-5 flex justify-between text-xs font-bold uppercase tracking-widest text-[#8E9299] group-hover:text-[#D4FF00]">
-<span>Public VII Identity</span><span>View Profile →</span>
-</div>
-</article>`;
-}).join("");
-
-}catch(error){renderErrorBanner(error)}
-}
-
-function runSearch(){
-const input=document.getElementById("searchInput");
-renderSearch(input?input.value:"");
-}
-
-/* =========================================================
-   PUBLIC TRAINER PROFILE
-========================================================= */
-
+function runSearch(){const input=$("searchInput");renderSearch(input?input.value:"");}
 function openTrainerProfile(viiId){
-const trainer=publicTrainers.find(t=>t.vii_id===viiId);
-
-if(!trainer){
-renderSearch("");
-return;
+ if(!currentUser){renderAuth("login");return;}
+ const t=publicTrainers.find(x=>x.vii_id===viiId);if(!t){renderSearch("");return;}
+ const name=escapeHTML(t.trainer_name||"Trainer"),id=escapeHTML(t.vii_id||""),gym=escapeHTML(t.gym_name||"Independent Trainer"),specialty=escapeHTML(t.specialization||"Personal Training"),bio=escapeHTML(t.bio||"Professional fitness trainer."),exp=Number(t.experience_years||0),photo=t.profile_photo_url?`<img src="${escapeHTML(t.profile_photo_url)}" alt="${name}" class="w-full h-full object-cover">`:`<span class="font-editorial text-7xl text-[#D4FF00]">${escapeHTML(getInitials(t.trainer_name))}</span>`;
+ const url=`${location.origin}${location.pathname}?id=${encodeURIComponent(t.vii_id)}`;history.pushState({viiProfile:true},"",url);updateTabStyles("search");
+ app.innerHTML=`<section class="max-w-5xl mx-auto px-4 sm:px-6 pt-32 animate-fade-up"><button onclick="goBackToDirectory()" class="mb-6 text-sm font-bold text-[#D4FF00]">← Back to Trainer Directory</button><div class="glass-surface rounded-3xl overflow-hidden"><div class="hero-bg p-8 sm:p-12"><div class="flex flex-col sm:flex-row items-center sm:items-end gap-7"><div class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border-2 border-[#D4FF00] bg-[#070708] flex items-center justify-center shrink-0">${photo}</div><div class="text-center sm:text-left"><span class="inline-flex px-3 py-1 rounded-full bg-[#F5B942]/15 border border-[#F5B942]/40 text-[#F5B942] text-xs font-bold uppercase tracking-widest mb-3">✓ VII Verified Identity</span><h1 class="font-editorial text-5xl sm:text-7xl">${name}</h1><p class="font-mono text-[#D4FF00] text-sm mt-2">${id}</p><p class="text-[#8E9299] text-sm mt-2">${gym}</p></div></div></div><div class="p-6 sm:p-10 space-y-7"><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div class="bg-[#070708] rounded-2xl p-5 border border-white/10"><p class="text-xs uppercase tracking-widest text-[#8E9299]">Professional Experience</p><p class="font-editorial text-4xl text-[#D4FF00] mt-2">${exp} YEARS</p></div><div class="bg-[#070708] rounded-2xl p-5 border border-white/10"><p class="text-xs uppercase tracking-widest text-[#8E9299]">Specialization</p><p class="font-display text-xl font-bold mt-2">${specialty}</p></div></div><div><h2 class="font-editorial text-3xl mb-3">ABOUT THE TRAINER</h2><p class="text-sm sm:text-base text-[#8E9299] leading-relaxed">${bio}</p></div><div class="border-t border-white/10 pt-6"><p class="text-xs uppercase tracking-widest text-[#8E9299] mb-3">Public VII Identity Link</p><div class="flex flex-col sm:flex-row gap-3"><input id="publicProfileLink" readonly value="${escapeHTML(url)}" class="flex-1 min-w-0 bg-[#070708] border border-white/15 rounded-xl px-4 py-3 text-xs font-mono text-[#D4FF00]"><button onclick="copyPublicProfileLink()" class="px-6 py-3 rounded-xl bg-[#D4FF00] text-[#070708] font-bold text-xs uppercase">Copy Profile Link</button></div><p id="profileCopyMessage" class="text-xs text-[#D4FF00] mt-2"></p></div><p class="text-[11px] text-[#8E9299] border-t border-white/10 pt-5">VII verifies trainer identity. Certificates and private information are not part of this public profile.</p></div></div></section>`;
 }
-
-const name=escapeHTML(trainer.trainer_name||"Trainer");
-const id=escapeHTML(trainer.vii_id||"");
-const gym=escapeHTML(trainer.gym_name||"Independent Trainer");
-const specialty=escapeHTML(trainer.specialization||"Personal Training");
-const bio=escapeHTML(trainer.bio||"Professional fitness trainer.");
-const experience=Number(trainer.experience_years||0);
-const photo=trainer.profile_photo_url
-?`<img src="${escapeHTML(trainer.profile_photo_url)}" alt="${name}" class="w-full h-full object-cover">`
-:`<span class="font-editorial text-7xl text-[#D4FF00]">${escapeHTML(getInitials(trainer.trainer_name))}</span>`;
-
-const profileUrl=`${location.origin}${location.pathname}?id=${encodeURIComponent(trainer.vii_id)}`;
-
-history.pushState({viiProfile:true},"",profileUrl);
-updateTabStyles("search");
-
-app.innerHTML=`
-<section class="max-w-5xl mx-auto px-4 sm:px-6 pt-32 animate-fade-up">
-<button onclick="goBackToDirectory()" class="mb-6 text-sm font-bold text-[#D4FF00]">← Back to Trainer Directory</button>
-<div class="glass-surface rounded-3xl overflow-hidden">
-<div class="hero-bg p-8 sm:p-12">
-<div class="flex flex-col sm:flex-row items-center sm:items-end gap-7">
-<div class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border-2 border-[#D4FF00] bg-[#070708] flex items-center justify-center shrink-0">${photo}</div>
-<div class="text-center sm:text-left">
-<span class="inline-flex px-3 py-1 rounded-full bg-[#F5B942]/15 border border-[#F5B942]/40 text-[#F5B942] text-xs font-bold uppercase tracking-widest mb-3">✓ VII Verified Identity</span>
-<h1 class="font-editorial text-5xl sm:text-7xl">${name}</h1>
-<p class="font-mono text-[#D4FF00] text-sm mt-2">${id}</p>
-<p class="text-[#8E9299] text-sm mt-2">${gym}</p>
-</div>
-</div>
-</div>
-<div class="p-6 sm:p-10 space-y-7">
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<div class="bg-[#070708] rounded-2xl p-5 border border-white/10">
-<p class="text-xs uppercase tracking-widest text-[#8E9299]">Professional Experience</p>
-<p class="font-editorial text-4xl text-[#D4FF00] mt-2">${experience} YEARS</p>
-</div>
-<div class="bg-[#070708] rounded-2xl p-5 border border-white/10">
-<p class="text-xs uppercase tracking-widest text-[#8E9299]">Specialization</p>
-<p class="font-display text-xl font-bold mt-2">${specialty}</p>
-</div>
-</div>
-<div>
-<h2 class="font-editorial text-3xl mb-3">ABOUT THE TRAINER</h2>
-<p class="text-sm sm:text-base text-[#8E9299] leading-relaxed">${bio}</p>
-</div>
-<div class="border-t border-white/10 pt-6">
-<p class="text-xs uppercase tracking-widest text-[#8E9299] mb-3">Public VII Identity Link</p>
-<div class="flex flex-col sm:flex-row gap-3">
-<input id="publicProfileLink" readonly value="${escapeHTML(profileUrl)}" class="flex-1 min-w-0 bg-[#070708] border border-white/15 rounded-xl px-4 py-3 text-xs font-mono text-[#D4FF00]">
-<button onclick="copyPublicProfileLink()" class="px-6 py-3 rounded-xl bg-[#D4FF00] text-[#070708] font-bold text-xs uppercase">Copy Profile Link</button>
-</div>
-<p id="profileCopyMessage" class="text-xs text-[#D4FF00] mt-2"></p>
-</div>
-<p class="text-[11px] text-[#8E9299] border-t border-white/10 pt-5">VII verifies trainer identity. Public profile information is displayed according to VII registry approval.</p>
-</div>
-</div>
-</section>`;
-}
-
-function goBackToDirectory(){
-history.pushState({},"",location.pathname);
-showTab("search");
-}
-
-function copyPublicProfileLink(){
-const input=document.getElementById("publicProfileLink");
-const message=document.getElementById("profileCopyMessage");
-if(!input)return;
-input.select();
-input.setSelectionRange(0,99999);
-const copied=document.execCommand("copy");
-if(message)message.textContent=copied?"✓ Profile link copied successfully.":"Please copy the link manually.";
-}
-
-/* =========================================================
-   CLIENT PORTAL
-========================================================= */
-
-function compute90Day(startDate){
-const start=new Date(`${startDate}T00:00:00`);
-const now=new Date(`${new Date().toISOString().slice(0,10)}T00:00:00`);
-if(Number.isNaN(start.getTime()))return{day:1,pct:1,badge:"START",milestone:"Set your start date."};
-const day=Math.max(1,Math.min(90,Math.floor((now-start)/86400000)+1));
-const pct=Math.round(day/90*100);
-if(day>=90)return{day,pct,badge:"FINISHER",milestone:"90-day mission complete!"};
-if(day>=60)return{day,pct,badge:"PHASE III",milestone:"Final 30 days: stay consistent."};
-if(day>=30)return{day,pct,badge:"PHASE II",milestone:"Month 1 unlocked. Review your progress."};
-return{day,pct,badge:"PHASE I",milestone:"Build daily consistency."};
-}
-
+function goBackToDirectory(){history.pushState({},"",location.pathname);showTab("search");}
+async function copyTextFrom(id,msgId){const el=$(id),msg=$(msgId);if(!el)return;try{await navigator.clipboard.writeText(el.value);if(msg)msg.textContent="✓ Link copied.";}catch(e){el.select();el.setSelectionRange(0,99999);if(msg)msg.textContent="Please copy the selected link manually.";}}
+function copyPublicProfileLink(){copyTextFrom("publicProfileLink","profileCopyMessage");}
+function compute90Day(startDate){const start=new Date(`${startDate}T00:00:00`),now=new Date(`${new Date().toISOString().slice(0,10)}T00:00:00`);if(Number.isNaN(start.getTime()))return{day:1,pct:1,milestone:"Set your start date."};const day=Math.max(1,Math.min(90,Math.floor((now-start)/86400000)+1)),pct=Math.round(day/90*100);return{day,pct,milestone:day>=90?"90-day mission complete!":day>=60?"Final 30 days: stay consistent.":day>=30?"Month 1 unlocked. Review your progress.":"Build daily consistency."};}
 function renderClientPortal(){
-try{
-const state=loadState();
-const latest=state.checkIns[0]||{};
-const prog=compute90Day(state.startDate);
-const coach=state.selectedTrainer;
-
-app.innerHTML=`
-<div class="max-w-6xl mx-auto px-4 sm:px-6 pt-28 space-y-6 animate-fade-up">
-<section class="glass-surface rounded-2xl p-6 sm:p-8">
-<div class="flex flex-wrap items-start justify-between gap-4 mb-6">
-<div>
-<p class="text-[11px] uppercase tracking-widest text-[#D4FF00] font-bold">Client Portal</p>
-<h2 class="font-editorial text-4xl sm:text-5xl">90-DAY <span class="text-stroke-lime">MISSION</span></h2>
-<p class="text-sm text-[#8E9299] mt-2">Linked Coach: <span class="text-white font-semibold">${escapeHTML(coach.full_name)}</span> <span class="font-mono text-xs text-[#D4FF00]">${escapeHTML(coach.vii_id)}</span></p>
-</div>
-<div class="flex items-center gap-2 bg-[#070708] border border-white/15 rounded-xl px-3 py-2">
-<label for="startDateInput" class="text-[11px] uppercase font-bold text-[#8E9299]">Start Date</label>
-<input id="startDateInput" type="date" value="${escapeHTML(state.startDate)}" onchange="updateStartDate(this.value)" class="bg-transparent text-xs text-white">
-</div>
-</div>
-
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7">
-${[
-["Weight",latest.weight?latest.weight+" kg":"--"],
-["Steps",latest.steps?Number(latest.steps).toLocaleString():"--"],
-["Water",latest.water?latest.water+" ml":"--"],
-["Protein",latest.protein?latest.protein+" g":"--"]
-].map(x=>`<div class="bg-[#070708] border border-white/10 rounded-xl p-4"><div class="text-[10px] uppercase text-[#8E9299] font-bold">${x[0]}</div><div class="font-display text-2xl font-bold mt-1">${escapeHTML(x[1])}</div></div>`).join("")}
-</div>
-
-<div class="flex flex-wrap justify-between gap-2 mb-2">
-<span class="font-editorial text-3xl">DAY ${prog.day} / 90</span>
-<span class="font-mono text-xs text-[#D4FF00]">${prog.pct}% COMPLETE</span>
-</div>
-<div class="h-3 w-full rounded-full bg-black overflow-hidden border border-white/10">
-<div class="h-full rounded-full bg-gradient-to-r from-[#D4FF00] to-[#F5B942]" style="width:${prog.pct}%"></div>
-</div>
-<p class="text-xs text-[#8E9299] mt-2">${escapeHTML(prog.milestone)}</p>
-</section>
-
-<section class="glass-surface rounded-2xl p-6 sm:p-8">
-<h3 class="font-editorial text-3xl mb-1">DAILY CHECK-IN</h3>
-<p class="text-xs text-[#8E9299] mb-5">Log your daily fitness information.</p>
-<form onsubmit="saveCheckIn(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-${[
-["ciWeight","Morning Weight (kg)","number","0.1",latest.weight],
-["ciSteps","Steps","number","1",latest.steps],
-["ciWater","Water (ml)","number","1",latest.water],
-["ciProtein","Protein (g)","number","1",latest.protein],
-["ciSleep","Sleep (hours)","number","0.5",latest.sleep]
-].map(x=>`<div><label class="block text-[11px] uppercase font-bold text-[#8E9299] mb-1.5">${x[1]}</label><input id="${x[0]}" type="${x[2]}" step="${x[3]}" value="${escapeHTML(x[4]||"")}" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#070708] border border-white/15 text-white text-sm"></div>`).join("")}
-<div><label class="block text-[11px] uppercase font-bold text-[#8E9299] mb-1.5">Workout Completed?</label><select id="ciWorkout" class="w-full px-3.5 py-2.5 rounded-xl bg-[#070708] border border-white/15 text-white text-sm"><option ${latest.workout==="Yes"?"selected":""}>Yes</option><option ${latest.workout==="No"?"selected":""}>No</option></select></div>
-<div class="sm:col-span-2 lg:col-span-3">
-<label class="block text-[11px] uppercase font-bold text-[#8E9299] mb-1.5">Notes</label>
-<textarea id="ciNotes" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-[#070708] border border-white/15 text-white text-sm">${escapeHTML(latest.notes||"")}</textarea>
-</div>
-<div class="sm:col-span-2 lg:col-span-3 flex items-center gap-3">
-<button type="submit" class="px-6 py-2.5 rounded-full bg-[#D4FF00] text-black font-bold text-sm">Save Check-In</button>
-<span class="text-xs text-[#D4FF00]">${escapeHTML(state.activeNotice)}</span>
-</div>
-</form>
-</section>
-
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-<section class="glass-surface rounded-2xl p-6">
-<h3 class="font-editorial text-3xl mb-1">MEAL & MACRO LOGGER</h3>
-<p class="text-xs text-[#8E9299] mb-4">Track meals, calories and protein.</p>
-<form onsubmit="addMeal(event)" class="grid grid-cols-2 gap-3">
-<div><label class="text-[11px] text-[#8E9299]">Meal Type</label><select id="mealType" class="w-full p-3 mt-1 rounded-xl bg-[#070708] border border-white/15 text-white text-sm"><option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option></select></div>
-<div><label class="text-[11px] text-[#8E9299]">Food</label><input id="mealFood" required class="w-full p-3 mt-1 rounded-xl bg-[#070708] border border-white/15 text-white text-sm"></div>
-<div><label class="text-[11px] text-[#8E9299]">Calories</label><input id="mealCal" type="number" min="0" required class="w-full p-3 mt-1 rounded-xl bg-[#070708] border border-white/15 text-white text-sm"></div>
-<div><label class="text-[11px] text-[#8E9299]">Protein (g)</label><input id="mealPro" type="number" min="0" required class="w-full p-3 mt-1 rounded-xl bg-[#070708] border border-white/15 text-white text-sm"></div>
-<button class="col-span-2 px-5 py-2.5 rounded-full bg-[#D4FF00] text-black font-bold text-xs">+ Add Meal</button>
-</form>
-<div class="mt-5 space-y-2 max-h-60 overflow-y-auto">
-${state.meals.length?state.meals.map(m=>`<div class="flex justify-between gap-3 p-3 rounded-xl bg-[#070708] border border-white/10"><div><div class="text-[10px] font-bold text-[#D4FF00]">${escapeHTML(m.type)}</div><div class="text-sm">${escapeHTML(m.food)}</div></div><div class="text-right font-mono text-xs">${Number(m.cal)} kcal<br><span class="text-[#F5B942]">${Number(m.pro)}g protein</span></div></div>`).join(""):`<p class="text-xs text-[#8E9299] text-center py-5">No meals logged yet.</p>`}
-</div>
-</section>
-
-<section class="glass-surface rounded-2xl p-6">
-<h3 class="font-editorial text-3xl mb-1">TRANSFORMATION QUEUE</h3>
-<p class="text-xs text-[#8E9299] mb-4">JPG, PNG or WEBP up to 5 MB. Consent required.</p>
-<form onsubmit="addPhoto(event)" class="space-y-3">
-<select id="photoType" class="w-full p-3 rounded-xl bg-[#070708] border border-white/15 text-white text-sm"><option>Before</option><option>After</option></select>
-<input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" required class="w-full text-xs">
-<label class="flex items-start gap-2 text-xs text-[#8E9299]"><input id="photoConsent" type="checkbox" required class="accent-[#D4FF00]"><span>I consent to publication after trainer approval.</span></label>
-<button class="px-5 py-2.5 rounded-full bg-[#D4FF00] text-black font-bold text-xs">Queue Photo</button>
-<span id="photoMsg" class="text-xs"></span>
-</form>
-<div class="mt-5 space-y-2 max-h-60 overflow-y-auto">
-${state.photos.length?state.photos.map(p=>`<div class="flex justify-between p-3 rounded-xl bg-[#070708] border border-white/10"><div><span class="text-xs font-bold">${escapeHTML(p.type)}</span><p class="text-xs text-[#8E9299]">${escapeHTML(p.name)}</p></div><span class="text-[10px] text-[#F5B942]">${escapeHTML(p.status)}</span></div>`).join(""):`<p class="text-xs text-[#8E9299] text-center py-5">No photos queued yet.</p>`}
-</div>
-</section>
-</div>
-</div>`;
-}catch(e){renderErrorBanner(e)}
+ if(!(currentRole==="client"||currentRole==="admin")){showTab("search");return;}
+ try{const s=loadState(),latest=s.checkIns[0]||{},p=compute90Day(s.startDate),coach=s.selectedTrainer;
+ app.innerHTML=`<div class="max-w-6xl mx-auto px-4 sm:px-6 pt-28 space-y-6 animate-fade-up"><section class="glass-surface rounded-2xl p-6 sm:p-8"><div class="flex flex-wrap items-start justify-between gap-4 mb-6"><div><p class="text-[11px] uppercase tracking-widest text-[#D4FF00] font-bold">Client Portal</p><h2 class="font-editorial text-4xl sm:text-5xl">90-DAY <span class="text-stroke-lime">MISSION</span></h2><p class="text-sm text-[#8E9299] mt-2">Linked Coach: <span class="text-white font-semibold">${escapeHTML(coach.full_name)}</span> <span class="font-mono text-xs text-[#D4FF00]">${escapeHTML(coach.vii_id)}</span></p></div><div class="flex items-center gap-2 bg-[#070708] border border-white/15 rounded-xl px-3 py-2"><label for="startDateInput" class="text-[11px] uppercase font-bold text-[#8E9299]">Start Date</label><input id="startDateInput" type="date" value="${escapeHTML(s.startDate)}" onchange="updateStartDate(this.value)" class="bg-transparent text-xs text-white"></div></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7">${[["Weight",latest.weight?latest.weight+" kg":"--"],["Steps",latest.steps?Number(latest.steps).toLocaleString():"--"],["Water",latest.water?latest.water+" ml":"--"],["Protein",latest.protein?latest.protein+" g":"--"]].map(x=>`<div class="bg-[#070708] border border-white/10 rounded-xl p-4"><div class="text-[10px] uppercase text-[#8E9299] font-bold">${x[0]}</div><div class="font-display text-2xl font-bold mt-1">${escapeHTML(x[1])}</div></div>`).join("")}</div><div class="flex flex-wrap justify-between gap-2 mb-2"><span class="font-editorial text-3xl">DAY ${p.day} / 90</span><span class="font-mono text-xs text-[#D4FF00]">${p.pct}% COMPLETE</span></div><div class="h-3 w-full rounded-full bg-black overflow-hidden border border-white/10"><div class="h-full rounded-full bg-gradient-to-r from-[#D4FF00] to-[#F5B942]" style="width:${p.pct}%"></div></div><p class="text-xs text-[#8E9299] mt-2">${escapeHTML(p.milestone)}</p></section>
+ <section class="glass-surface rounded-2xl p-6 sm:p-8"><h3 class="font-editorial text-3xl mb-1">DAILY CHECK-IN</h3><p class="text-xs text-[#8E9299] mb-5">Log your daily fitness information.</p><form onsubmit="saveCheckIn(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${[["ciWeight","Morning Weight (kg)","0.1",latest.weight],["ciSteps","Steps","1",latest.steps],["ciWater","Water (ml)","1",latest.water],["ciProtein","Protein (g)","1",latest.protein],["ciSleep","Sleep (hours)","0.5",latest.sleep]].map(x=>`<div><label class="block text-[11px] uppercase font-bold text-[#8E9299] mb-1.5">${x[1]}</label><input id="${x[0]}" type="number" step="${x[2]}" min="0" value="${escapeHTML(x[3]||"")}" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#070708] border border-white/15 text-white text-sm"></div>`).join("")}<div><label class="block text-[11px] uppercase font-bold text-[#8E9299] mb-1.5">Workout Completed?</label><select id="ciWorkout" class="w-full px-3.5 py-2.5 rounded-xl bg-[#070708] border border-white/15 text-white text-sm"><option ${latest.workout==="Yes"?"selected":""}>Yes</option><option ${latest.workout==="No"?"selected":""}>No</option></select></div><div class="sm:col-span-2 lg:col-span-3"><label class="block text-[11px] uppercase font-bold text-[#8E9299] mb-1.5">Notes</label><textarea id="ciNotes" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-[#070708] border border-white/15 text-white text-sm">${escapeHTML(latest.notes||"")}</textarea></div><div class="sm:col-span-2 lg:col-span-3 flex items-center gap-3"><button class="px-6 py-2.5 rounded-full bg-[#D4FF00] text-black font-bold text-sm">Save Check-In</button><span class="text-xs text-[#D4FF00]">${escapeHTML(s.activeNotice)}</span></div></form></section>
+ <div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><section class="glass-surface rounded-2xl p-6"><h3 class="font-editorial text-3xl mb-1">MEAL & MACRO LOGGER</h3><p class="text-xs text-[#8E9299] mb-4">Track meals, calories and protein.</p><form onsubmit="addMeal(event)" class="grid grid-cols-2 gap-3"><div><label class="text-[11px] text-[#8E9299]">Meal Type</label><select id="mealType" class="w-full p-3 mt-1 rounded-xl bg-[#070708] border border-white/15 text-white text-sm"><option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option></select></div><div><label class="text-[11px] text-[#8E9299]">Food</label><input id="mealFood" required class="w-full p-3 mt-1 rounded-xl bg-[#070708] border border-white/15 text-white text-sm"></div><div><label class="text-[11px] text-[#8E9299]">Calories</label><input id="mealCal" type="number" min="0" required class="w-full p-3 mt-1 rounded-xl bg-[#070708] border border-white/15 text-white text-sm"></div><div><label class="text-[11px] text-[#8E9299]">Protein (g)</label><input id="mealPro" type="number" min="0" required class="w-full p-3 mt-1 rounded-xl bg-[#070708] border border-white/15 text-white text-sm"></div><button class="col-span-2 px-5 py-2.5 rounded-full bg-[#D4FF00] text-black font-bold text-xs">+ Add Meal</button></form><div class="mt-5 space-y-2 max-h-60 overflow-y-auto">${s.meals.length?s.meals.map(m=>`<div class="flex justify-between gap-3 p-3 rounded-xl bg-[#070708] border border-white/10"><div><div class="text-[10px] font-bold text-[#D4FF00]">${escapeHTML(m.type)}</div><div class="text-sm">${escapeHTML(m.food)}</div></div><div class="text-right font-mono text-xs">${Number(m.cal)} kcal<br><span class="text-[#F5B942]">${Number(m.pro)}g protein</span></div></div>`).join(""):`<p class="text-xs text-[#8E9299] text-center py-5">No meals logged yet.</p>`}</div></section>
+ <section class="glass-surface rounded-2xl p-6"><h3 class="font-editorial text-3xl mb-1">TRANSFORMATION QUEUE</h3><p class="text-xs text-[#8E9299] mb-4">JPG, PNG or WEBP up to 5 MB. Consent required.</p><form onsubmit="addPhoto(event)" class="space-y-3"><select id="photoType" class="w-full p-3 rounded-xl bg-[#070708] border border-white/15 text-white text-sm"><option>Before</option><option>After</option></select><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" required class="w-full text-xs"><label class="flex items-start gap-2 text-xs text-[#8E9299]"><input id="photoConsent" type="checkbox" required class="accent-[#D4FF00]"><span>I consent to publication after trainer approval.</span></label><button class="px-5 py-2.5 rounded-full bg-[#D4FF00] text-black font-bold text-xs">Queue Photo</button><span id="photoMsg" class="text-xs"></span></form><div class="mt-5 space-y-2 max-h-60 overflow-y-auto">${s.photos.length?s.photos.map(x=>`<div class="flex justify-between p-3 rounded-xl bg-[#070708] border border-white/10"><div><span class="text-xs font-bold">${escapeHTML(x.type)}</span><p class="text-xs text-[#8E9299]">${escapeHTML(x.name)}</p></div><span class="text-[10px] text-[#F5B942]">${escapeHTML(x.status)}</span></div>`).join(""):`<p class="text-xs text-[#8E9299] text-center py-5">No photos queued yet.</p>`}</div></section></div></div>`;
+ }catch(e){renderErrorBanner(e);}
 }
-
-function updateStartDate(val){
-const state=loadState();
-state.startDate=val||getDefaultState().startDate;
-saveState(state);
-renderClientPortal();
-}
-
-function saveCheckIn(e){
-e.preventDefault();
-const state=loadState();
-state.checkIns.unshift({
-date:new Date().toISOString().slice(0,10),
-weight:document.getElementById("ciWeight").value,
-steps:document.getElementById("ciSteps").value,
-water:document.getElementById("ciWater").value,
-protein:document.getElementById("ciProtein").value,
-sleep:document.getElementById("ciSleep").value,
-workout:document.getElementById("ciWorkout").value,
-notes:document.getElementById("ciNotes").value.trim()
-});
-state.activeNotice="✓ Check-in saved.";
-saveState(state);
-renderClientPortal();
-}
-
-function addMeal(e){
-e.preventDefault();
-const state=loadState();
-state.meals.unshift({
-type:document.getElementById("mealType").value,
-food:document.getElementById("mealFood").value.trim(),
-cal:document.getElementById("mealCal").value,
-pro:document.getElementById("mealPro").value
-});
-saveState(state);
-renderClientPortal();
-}
-
-function addPhoto(e){
-e.preventDefault();
-const input=document.getElementById("photoFile");
-const file=input.files[0];
-const msg=document.getElementById("photoMsg");
-if(!file)return;
-
-if(!ALLOWED_PHOTO_TYPES.includes(file.type)){
-msg.textContent="Invalid image format.";
-msg.className="text-xs text-red-400";
-return;
-}
-if(file.size>MAX_PHOTO_BYTES){
-msg.textContent="File exceeds 5 MB.";
-msg.className="text-xs text-red-400";
-return;
-}
-const state=loadState();
-state.photos.unshift({
-type:document.getElementById("photoType").value,
-name:file.name,
-status:"Pending Coach Approval"
-});
-saveState(state);
-renderClientPortal();
-}
-
-/* =========================================================
-   TRAINER DASHBOARD
-========================================================= */
-
+function updateStartDate(v){const s=loadState();s.startDate=v||getDefaultState().startDate;saveState(s);renderClientPortal();}
+function saveCheckIn(e){e.preventDefault();const s=loadState();s.checkIns.unshift({date:new Date().toISOString().slice(0,10),weight:$("ciWeight").value,steps:$("ciSteps").value,water:$("ciWater").value,protein:$("ciProtein").value,sleep:$("ciSleep").value,workout:$("ciWorkout").value,notes:$("ciNotes").value.trim()});s.activeNotice="✓ Check-in saved.";saveState(s);renderClientPortal();}
+function addMeal(e){e.preventDefault();const s=loadState();s.meals.unshift({type:$("mealType").value,food:$("mealFood").value.trim(),cal:$("mealCal").value,pro:$("mealPro").value});saveState(s);renderClientPortal();}
+function addPhoto(e){e.preventDefault();const f=$("photoFile").files[0],msg=$("photoMsg");if(!f)return;if(!ALLOWED_PHOTO_TYPES.includes(f.type)){msg.textContent="Invalid image format.";msg.className="text-xs text-red-400";return;}if(f.size>MAX_PHOTO_BYTES){msg.textContent="File exceeds 5 MB.";msg.className="text-xs text-red-400";return;}const s=loadState();s.photos.unshift({type:$("photoType").value,name:f.name,status:"Pending Coach Approval"});saveState(s);renderClientPortal();}
 function renderDashboard(){
-try{
-const state=loadState();
-const coach=state.selectedTrainer;
-const shareUrl=`${location.origin}${location.pathname}?id=${encodeURIComponent(coach.vii_id)}`;
-
-app.innerHTML=`
-<div class="max-w-6xl mx-auto px-4 sm:px-6 pt-28 space-y-6 animate-fade-up">
-<section class="glass-surface rounded-2xl p-6 sm:p-8">
-<p class="text-[11px] uppercase tracking-widest text-[#D4FF00] font-bold">Trainer Workspace</p>
-<h2 class="font-editorial text-4xl sm:text-5xl">COMMAND <span class="text-stroke-lime">CENTER</span></h2>
-<p class="text-xs text-[#D4FF00] mt-3">${escapeHTML(coach.full_name)} • ${escapeHTML(coach.vii_id)}</p>
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
-<div class="bg-[#070708] border border-white/10 rounded-xl p-5"><p class="text-[10px] uppercase text-[#8E9299]">Active Clients</p><div class="font-editorial text-5xl mt-1">${Number(coach.total_clients||0)}</div></div>
-<div class="bg-[#070708] border border-[#D4FF00]/25 rounded-xl p-5"><p class="text-[10px] uppercase text-[#8E9299]">Sessions Logged</p><div class="font-editorial text-5xl text-[#D4FF00] mt-1">${Number(state.trainerSessions||0)}</div></div>
-<div class="bg-[#070708] border border-white/10 rounded-xl p-5"><p class="text-[10px] uppercase text-[#8E9299]">Client Check-Ins</p><div class="font-editorial text-5xl text-[#F5B942] mt-1">${state.checkIns.length}</div></div>
-</div>
-</section>
-
-<section class="glass-surface rounded-2xl p-6 sm:p-8">
-<h3 class="font-editorial text-3xl mb-1">SHAREABLE VII ID LINK</h3>
-<p class="text-xs text-[#8E9299] mb-4">Share your public trainer identity on WhatsApp or Instagram.</p>
-<div class="flex flex-col sm:flex-row gap-2">
-<input id="shareLinkInput" readonly value="${escapeHTML(shareUrl)}" class="flex-1 px-4 py-3 rounded-xl bg-[#070708] border border-white/15 font-mono text-xs text-[#D4FF00]">
-<button onclick="copyShareLink()" class="px-6 py-3 rounded-xl bg-[#D4FF00] text-black font-bold text-xs">Copy Link</button>
-</div>
-<p id="copyMsg" class="text-xs text-[#D4FF00] mt-2"></p>
-</section>
-
-<section class="glass-surface rounded-2xl p-6 sm:p-8">
-<h3 class="font-editorial text-3xl mb-1">LOG COMPLETED SESSION</h3>
-<p class="text-xs text-[#8E9299] mb-4">Record completed training sessions.</p>
-<input id="sessionNotes" placeholder="Session notes..." class="w-full px-4 py-3 rounded-xl bg-[#070708] border border-white/15 text-white text-sm">
-<button onclick="logSession()" class="mt-4 px-6 py-3 rounded-full bg-[#D4FF00] text-black font-bold text-xs">+ Log Completed Session</button>
-<p id="sessionMsg" class="text-xs text-[#D4FF00] mt-2">${escapeHTML(state.sessionNotice)}</p>
-<div class="mt-7 space-y-2">
-<h4 class="text-[11px] font-bold uppercase tracking-widest text-[#8E9299]">Recent Session History</h4>
-${state.sessionLogs.length?state.sessionLogs.map(log=>`<div class="flex justify-between gap-3 p-3 rounded-xl bg-[#070708] border border-white/10"><span class="text-sm">${escapeHTML(log.note)}</span><span class="font-mono text-xs text-[#8E9299]">${escapeHTML(log.date)}</span></div>`).join(""):`<p class="text-xs text-[#8E9299]">No sessions logged yet.</p>`}
-</div>
-</section>
-</div>`;
-}catch(e){renderErrorBanner(e)}
+ if(!(currentRole==="trainer"||currentRole==="admin")){showTab("search");return;}
+ try{const s=loadState(),coach=s.selectedTrainer,url=`${location.origin}${location.pathname}?id=${encodeURIComponent(coach.vii_id)}`;
+ app.innerHTML=`<div class="max-w-6xl mx-auto px-4 sm:px-6 pt-28 space-y-6 animate-fade-up"><section class="glass-surface rounded-2xl p-6 sm:p-8"><p class="text-[11px] uppercase tracking-widest text-[#D4FF00] font-bold">Trainer Workspace</p><h2 class="font-editorial text-4xl sm:text-5xl">COMMAND <span class="text-stroke-lime">CENTER</span></h2><p class="text-xs text-[#D4FF00] mt-3">${escapeHTML(currentUser?.user_metadata?.full_name||currentUser?.email||coach.full_name)} • Trainer account</p><div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6"><div class="bg-[#070708] border border-white/10 rounded-xl p-5"><p class="text-[10px] uppercase text-[#8E9299]">Active Clients</p><div class="font-editorial text-5xl mt-1">${Number(coach.total_clients||0)}</div></div><div class="bg-[#070708] border border-[#D4FF00]/25 rounded-xl p-5"><p class="text-[10px] uppercase text-[#8E9299]">Sessions Logged</p><div class="font-editorial text-5xl text-[#D4FF00] mt-1">${Number(s.trainerSessions||0)}</div></div><div class="bg-[#070708] border border-white/10 rounded-xl p-5"><p class="text-[10px] uppercase text-[#8E9299]">Client Check-Ins</p><div class="font-editorial text-5xl text-[#F5B942] mt-1">${s.checkIns.length}</div></div></div></section><section class="glass-surface rounded-2xl p-6 sm:p-8"><h3 class="font-editorial text-3xl mb-1">SHAREABLE VII ID LINK</h3><p class="text-xs text-[#8E9299] mb-4">Share an approved public trainer identity link.</p><div class="flex flex-col sm:flex-row gap-2"><input id="shareLinkInput" readonly value="${escapeHTML(url)}" class="flex-1 px-4 py-3 rounded-xl bg-[#070708] border border-white/15 font-mono text-xs text-[#D4FF00]"><button onclick="copyShareLink()" class="px-6 py-3 rounded-xl bg-[#D4FF00] text-black font-bold text-xs">Copy Link</button></div><p id="copyMsg" class="text-xs text-[#D4FF00] mt-2"></p></section><section class="glass-surface rounded-2xl p-6 sm:p-8"><h3 class="font-editorial text-3xl mb-1">LOG COMPLETED SESSION</h3><p class="text-xs text-[#8E9299] mb-4">Record completed training sessions on this device.</p><input id="sessionNotes" placeholder="Session notes..." class="w-full px-4 py-3 rounded-xl bg-[#070708] border border-white/15 text-white text-sm"><button onclick="logSession()" class="mt-4 px-6 py-3 rounded-full bg-[#D4FF00] text-black font-bold text-xs">+ Log Completed Session</button><p id="sessionMsg" class="text-xs text-[#D4FF00] mt-2">${escapeHTML(s.sessionNotice)}</p><div class="mt-7 space-y-2"><h4 class="text-[11px] font-bold uppercase tracking-widest text-[#8E9299]">Recent Session History</h4>${s.sessionLogs.length?s.sessionLogs.map(l=>`<div class="flex justify-between gap-3 p-3 rounded-xl bg-[#070708] border border-white/10"><span class="text-sm">${escapeHTML(l.note)}</span><span class="font-mono text-xs text-[#8E9299]">${escapeHTML(l.date)}</span></div>`).join(""):`<p class="text-xs text-[#8E9299]">No sessions logged yet.</p>`}</div></section></div>`;
+ }catch(e){renderErrorBanner(e);}
 }
-
-function logSession(){
-const input=document.getElementById("sessionNotes");
-const note=input&&input.value.trim()?input.value.trim():"Personal training session completed";
-const state=loadState();
-state.trainerSessions=Number(state.trainerSessions||0)+1;
-state.sessionLogs.unshift({note,date:new Date().toISOString().slice(0,10)});
-state.sessionNotice="✓ Session logged.";
-saveState(state);
-renderDashboard();
-}
-
-function copyShareLink(){
-const input=document.getElementById("shareLinkInput");
-const msg=document.getElementById("copyMsg");
-if(!input)return;
-input.select();
-input.setSelectionRange(0,99999);
-const copied=document.execCommand("copy");
-if(msg)msg.textContent=copied?"✓ Link copied.":"Please copy manually.";
-}
-
-/* =========================================================
-   START WEBSITE AND DIRECT PROFILE LINKS
-========================================================= */
-
+function logSession(){const note=$("sessionNotes")?.value.trim()||"Personal training session completed",s=loadState();s.trainerSessions=Number(s.trainerSessions||0)+1;s.sessionLogs.unshift({note,date:new Date().toISOString().slice(0,10)});s.sessionNotice="✓ Session logged.";saveState(s);renderDashboard();}
+function copyShareLink(){copyTextFrom("shareLinkInput","copyMsg");}
+window.addEventListener("popstate",()=>{if(!currentUser){renderAuth("login");return;}const id=new URLSearchParams(location.search).get("id");if(id){const t=publicTrainers.find(x=>x.vii_id===id);if(t)openTrainerProfile(id);else showTab("search");}else showTab("search");});
 async function bootVII(){
-updateTabStyles("search");
-const params=new URLSearchParams(location.search);
-const requestedId=params.get("id");
-
-await renderSearch("");
-
-if(requestedId){
-const trainer=publicTrainers.find(t=>t.vii_id===requestedId);
-if(trainer){
-openTrainerProfile(requestedId);
-}else{
-app.insertAdjacentHTML("afterbegin",`
-<div class="max-w-5xl mx-auto px-4 pt-28">
-<p class="text-center text-sm text-[#F5B942]">This VII profile is unavailable or has not been approved for public viewing.</p>
-</div>`);
+ if(!db){renderAuth("login","Supabase library could not load. Refresh the page and try again.");return;}
+ const hash=new URLSearchParams(location.hash.replace(/^#/,""));
+ if(hash.get("type")==="recovery"){recoveryMode=true;renderAuth("reset");return;}
+ const {data:{session},error}=await db.auth.getSession();
+ if(error){renderAuth("login",error.message);return;}
+ if(session?.user){await enterApp(session.user);}else renderAuth("login");
+ db.auth.onAuthStateChange(async(event,session)=>{
+  if(event==="PASSWORD_RECOVERY"){recoveryMode=true;renderAuth("reset");return;}
+  if(event==="SIGNED_OUT"){currentUser=null;currentRole=null;setShell(false);renderAuth("login");return;}
+  if(event==="SIGNED_IN"&&session?.user&&!currentUser){await enterApp(session.user);}
+ });
 }
-}
-}
-
-window.addEventListener("popstate",()=>{
-const id=new URLSearchParams(location.search).get("id");
-if(id){
-if(publicTrainers.length)openTrainerProfile(id);
-else bootVII();
-}else{
-showTab("search");
-}
-});
-
 bootVII();
 </script>
-
 </body>
 </html>
