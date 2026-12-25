@@ -13,20 +13,14 @@
 <header class="fixed top-3 left-0 right-0 z-40 px-3 sm:px-6"><nav class="max-w-6xl mx-auto glass-surface rounded-full px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-2xl">
 <button onclick="showTab('search')" class="flex items-center gap-2.5"><span class="w-9 h-9 rounded-full bg-[#D4FF00] text-black font-editorial text-2xl grid place-items-center">VII</span><span class="text-left leading-tight"><b class="font-display text-base tracking-wide">VII</b><small class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[.13em] text-[#D4FF00]">Global Verified Trainer Identity</small></span></button>
 <div id="navTabs" class="flex flex-wrap items-center gap-1"><button id="tabSearch" onclick="showTab('search')" class="btn">Discover Trainers</button><button id="tabClient" onclick="showTab('client')" class="btn2">90-Day Transformation</button><button id="tabTrainer" onclick="showTab('trainer')" class="btn2 hidden">Trainer Command Center</button><button id="tabAdmin" onclick="showTab('admin')" class="btn2 hidden">Verification Control</button></div>
-<div id="navAuth" class="flex items-center gap-2"><button class="btn2" onclick="showAuth('login')">Secure Sign In</button><button class="btn" onclick="showAuth('signup')">Become a Verified Trainer</button></div>
+<div id="navAuth" class="flex items-center gap-2"><button class="btn2" onclick="showAuth('login')">🔐 Trainer Login</button><button class="btn" onclick="showAuth('signup')">Become a Verified Trainer</button></div>
 <div id="navUser" class="hidden items-center gap-2"><span id="userLabel" class="hidden sm:inline text-[10px] muted max-w-32 truncate"></span><button onclick="logout()" class="btn2">Sign Out</button></div>
 </nav></header>
 <main id="app" class="w-full"></main>
-<footer class="max-w-6xl mx-auto px-4 sm:px-6 mt-16 pt-8 border-t border-white/10">
-  <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs muted">
-    <div class="flex items-center gap-2"><span class="font-editorial text-xl tracking-widest text-white">VII</span><span class="text-white/20">|</span><span>The Global Standard for Verified Fitness Professionals</span></div>
-    <p>© <span id="year"></span> VII — Global Verified Trainer Identity</p>
-  </div>
-  <div class="mt-8 pt-6 pb-2 border-t border-white/5 text-center">
-    <p class="font-mono text-[10px] uppercase tracking-[.28em] text-[#8E9299]">An independent vision. A global standard.</p>
-    <p class="font-display font-bold text-lg sm:text-xl tracking-wide text-white mt-2">CREATED &amp; DEVELOPED BY <span class="text-[#D4FF00]">RAGHAV</span></p>
-    <p class="text-[10px] uppercase tracking-[.2em] text-[#8E9299] mt-1">Founder &amp; Creator of VII</p>
-  </div>
+<footer class="max-w-6xl mx-auto px-4 sm:px-6 mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#8E9299]">
+  <div class="flex items-center gap-2"><span class="font-editorial text-xl tracking-widest text-white">VII</span><span class="text-white/20">|</span><span>The Global Standard for Verified Fitness Professionals</span></div>
+  <p>© <span id="year"></span> VII — Global Verified Trainer Identity</p>
+  <p class="text-[#D4FF00]">Founder &amp; Creator — Raghav</p>
 </footer>
 <script>
 const SUPABASE_URL='https://htfgqzngcwieaudnsbyn.supabase.co';
