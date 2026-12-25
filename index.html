@@ -4,281 +4,372 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VII — Verified Fitness Identity</title>
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            viiBg: '#070a0f',
+            viiCard: '#101620',
+            viiCardHover: '#151d2b',
+            viiBorder: '#202a3b',
+            viiGreen: '#22c55e',
+            viiBlue: '#38bdf8',
+            viiMuted: '#8b9bb4'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Supabase JS v2 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    :root {
-      --bg: #070a0f;
-      --card: #101620;
-      --card-hover: #151d2b;
-      --border: #202a3b;
-      --text: #f4f7fb;
-      --muted: #8b9bb4;
-      --accent: #22c55e;
-      --accent-glow: rgba(34, 197, 94, 0.18);
-      --accent-soft: rgba(34, 197, 94, 0.12);
-      --blue: #38bdf8;
-      --gold: #fbbf24;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(34, 197, 94, 0.11), transparent 70%),
-        var(--bg);
-      color: var(--text);
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      min-height: 100vh;
-      padding-bottom: 72px;
-      -webkit-font-smoothing: antialiased;
-    }
-    h1, h2, h3, .brand, .stat-num {
-      font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
-      letter-spacing: -0.02em;
-    }
-    header {
-      border-bottom: 1px solid rgba(32, 42, 59, 0.8);
-      background: rgba(7, 10, 15, 0.88);
-      position: sticky; top: 0; z-index: 10;
-      backdrop-filter: blur(14px);
-    }
-    .nav {
-      max-width: 1120px; margin: 0 auto; padding: 15px 22px;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 12px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 21px; cursor: pointer; }
-    .brand-badge {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #031f0e; padding: 5px 10px; border-radius: 9px;
-      font-size: 13px; font-weight: 800; letter-spacing: 0.06em;
-    }
-    .tagline { font-size: 12.5px; color: var(--muted); font-weight: 500; }
-    .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 36px 22px 28px; }
-    .hero { text-align: center; margin-bottom: 34px; }
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 999px;
-      margin-bottom: 18px; background: var(--accent-soft); color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.24);
-    }
-    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
-    .hero h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.08; max-width: 740px; margin: 0 auto 14px; }
-    .hero h1 .grad {
-      background: linear-gradient(90deg, #4ade80 0%, #22c55e 45%, #38bdf8 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .hero p { color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 580px; margin: 0 auto 26px; }
-    .search-box {
-      max-width: 640px; margin: 0 auto; display: flex; gap: 10px;
-      background: var(--card); border: 1px solid var(--border);
-      padding: 8px 8px 8px 16px; border-radius: 16px;
-    }
-    .search-box:focus-within { border-color: rgba(34, 197, 94, 0.65); box-shadow: 0 0 0 4px var(--accent-glow); }
-    .search-box input {
-      flex: 1; background: transparent; border: none; color: var(--text);
-      font-family: inherit; font-size: 15px; padding: 8px 4px; outline: none;
-    }
-    .btn {
-      background: linear-gradient(135deg, #22c55e, #16a34a); color: #031f0e;
-      border: none; font-weight: 700; font-family: inherit;
-      padding: 11px 20px; border-radius: 11px; cursor: pointer; font-size: 14px;
-    }
-    .btn-outline {
-      background: transparent; color: var(--text); border: 1px solid var(--border);
-      font-family: inherit; font-weight: 600; padding: 8px 15px; border-radius: 10px; cursor: pointer; font-size: 13px;
-    }
-    .btn-active { border-color: rgba(34, 197, 94, 0.55); color: #4ade80; background: var(--accent-soft); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-top: 24px; }
-    .card, .section-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 22px; margin-bottom: 18px;
-    }
-    .card { margin-bottom: 0; transition: 0.2s; }
-    .card.clickable { cursor: pointer; }
-    .card.clickable:hover { border-color: rgba(34, 197, 94, 0.55); background: var(--card-hover); transform: translateY(-2px); }
-    .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .avatar {
-      width: 52px; height: 52px; border-radius: 14px;
-      background: linear-gradient(135deg, #22c55e, #0ea5e9);
-      display: flex; align-items: center; justify-content: center;
-      font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 19px; color: #fff;
-    }
-    .trainer-name { font-size: 18px; font-weight: 700; }
-    .vii-id { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); margin-top: 3px; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700;
-      text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
-      background: var(--accent-soft); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.22);
-    }
-    .stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px;
-      margin: 18px 0 4px; padding: 14px; background: var(--bg);
-      border: 1px solid rgba(32, 42, 59, 0.65); border-radius: 14px; text-align: center;
-    }
-    .stat-num { font-size: 20px; font-weight: 700; }
-    .star { color: var(--gold); }
-    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .full { grid-column: 1 / -1; }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
-    .field input, .field select, .field textarea {
-      width: 100%; padding: 11px 13px; border-radius: 11px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 14px;
-    }
-    .progress-track { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; margin: 12px 0 8px; border: 1px solid var(--border); }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #38bdf8); width: 0%; transition: width 0.25s; }
-    .msg { margin-top: 10px; font-size: 13px; color: #4ade80; min-height: 18px; }
-    .list-item { padding: 12px 14px; border: 1px solid var(--border); background: var(--bg); border-radius: 12px; margin-top: 10px; }
-    .muted { color: var(--muted); font-size: 13.5px; }
-    .err-banner { padding: 16px; border-radius: 14px; border: 1px solid rgba(248,113,113,0.4); background: rgba(248,113,113,0.08); color: #fca5a5; }
-    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } .full { grid-column: auto; } }
-  </style>
 </head>
-<body>
-  <header>
-    <div class="nav">
-      <div class="brand" onclick="showTab('search')">
-        <span class="brand-badge">VII</span>
-        <span>VII</span>
-        <span class="tagline">Verified Fitness Identity</span>
+<body class="bg-[#070a0f] text-[#f4f7fb] font-sans min-h-screen antialiased pb-16 selection:bg-[#22c55e]/30 selection:text-white"
+      style="background-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(34, 197, 94, 0.12), transparent 70%);">
+
+  <!-- Sticky Top Navbar -->
+  <header class="sticky top-0 z-40 border-b border-[#202a3b]/80 bg-[#070a0f]/90 backdrop-blur-md">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <button type="button" onclick="showTab('search')" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <span class="inline-flex items-center justify-center bg-gradient-to-br from-[#22c55e] to-[#16a34a] text-[#031f0e] px-2.5 py-1 rounded-lg font-display font-bold text-sm tracking-wider shadow-lg shadow-[#22c55e]/20">
+          VII
+        </span>
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-2">
+          <span class="font-display font-bold text-lg tracking-tight text-white">VII</span>
+          <span class="text-xs text-[#8b9bb4] font-medium hidden sm:inline">Verified Fitness Identity</span>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="tabSearch" type="button" onclick="showTab('search')"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer">
+          Find a Trainer
+        </button>
+        <button id="tabClient" type="button" onclick="showTab('client')"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer">
+          Client Portal
+        </button>
+        <button id="tabDashboard" type="button" onclick="showTab('dashboard')"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer">
+          Trainer Dashboard
+        </button>
       </div>
-      <div class="nav-actions">
-        <button class="btn-outline btn-active" id="tabSearch" onclick="showTab('search')">Find a Trainer</button>
-        <button class="btn-outline" id="tabClient" onclick="showTab('client')">Client Portal</button>
-        <button class="btn-outline" id="tabDashboard" onclick="showTab('dashboard')">Trainer Dashboard</button>
-      </div>
-    </div>
+    </nav>
   </header>
 
-  <main class="container" id="app"></main>
+  <!-- Main Dynamic Content -->
+  <main id="app" class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10"></main>
 
   <script>
+    /* =========================================================================
+       Configuration & Fallback Data
+       ========================================================================= */
     const SUPABASE_URL = "https://htfgqzngcwieaudnsbyn.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_eBdUkTZ5H6yuHtRBcec-vA_SITVIfaw";
-    const STORAGE_KEY = "vii_fit_world_state_v2";
+    const STORAGE_KEY = "vii_verified_identity_state_v1";
     const ALLOWED_PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
-    const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+    const MAX_PHOTO_BYTES = 5 * 1024 * 1024; // 5 MB
 
-    const app = document.getElementById("app");
+    const SAMPLE_TRAINERS = [
+      {
+        full_name: "Arjun Rao",
+        vii_id: "VII-1001",
+        city: "Bengaluru",
+        current_gym: "IronCore Studio, Indiranagar",
+        is_id_verified: true,
+        total_clients: 48,
+        total_sessions: 1420,
+        avg_rating: 4.9,
+        total_reviews: 37,
+        specialty: "Fat Loss & Strength"
+      },
+      {
+        full_name: "Priya Nair",
+        vii_id: "VII-1002",
+        city: "Bengaluru",
+        current_gym: "Pulse Athletics, Koramangala",
+        is_id_verified: true,
+        total_clients: 36,
+        total_sessions: 980,
+        avg_rating: 4.8,
+        total_reviews: 29,
+        specialty: "Body Recomposition & Mobility"
+      },
+      {
+        full_name: "Rohan Menon",
+        vii_id: "VII-1003",
+        city: "Mumbai",
+        current_gym: "Peak Performance Lab",
+        is_id_verified: true,
+        total_clients: 29,
+        total_sessions: 760,
+        avg_rating: 4.9,
+        total_reviews: 21,
+        specialty: "Hypertrophy & Conditioning"
+      }
+    ];
+
+    // Safe Supabase Initialization
     let db = null;
     try {
       if (window.supabase && typeof window.supabase.createClient === "function") {
         db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       }
-    } catch (e) {
+    } catch (err) {
       db = null;
     }
 
-    const defaultState = () => ({
-      startDate: new Date(Date.now() - 13 * 86400000).toISOString().slice(0, 10),
-      trainerSessions: 1,
-      checkIns: [],
-      meals: [],
-      photos: [],
-      lastNotice: ""
-    });
+    const app = document.getElementById("app");
 
-    let memoryState = defaultState();
+    /* =========================================================================
+       State Management (localStorage with safe in-memory fallback)
+       ========================================================================= */
+    function getDefaultState() {
+      const start = new Date(Date.now() - 13 * 86400000).toISOString().slice(0, 10);
+      return {
+        selectedTrainer: { full_name: "Arjun Rao", vii_id: "VII-1001" },
+        startDate: start,
+        trainerSessions: 1420,
+        sessionLogs: [
+          { note: "Lower body strength & hip mobility block", date: new Date().toISOString().slice(0, 10) }
+        ],
+        checkIns: [],
+        meals: [],
+        photos: [],
+        activeNotice: "",
+        sessionNotice: ""
+      };
+    }
+
+    let memoryState = getDefaultState();
 
     function loadState() {
       try {
         const raw = window.localStorage.getItem(STORAGE_KEY);
         if (!raw) return { ...memoryState };
-        memoryState = { ...defaultState(), ...JSON.parse(raw) };
+        const parsed = JSON.parse(raw);
+        memoryState = { ...getDefaultState(), ...parsed };
         return { ...memoryState };
-      } catch {
+      } catch (err) {
         return { ...memoryState };
       }
     }
 
     function saveState(next) {
-      memoryState = { ...defaultState(), ...next };
+      memoryState = { ...getDefaultState(), ...next };
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(memoryState));
-      } catch {}
+      } catch (err) {
+        // Ignore storage quota or private mode restrictions
+      }
     }
 
     function escapeHTML(val) {
-      return String(val ?? "").replace(/[&<>"']/g, c => ({
-        "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
-      }[c]));
+      return String(val ?? "").replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    function getInitials(name) {
+      return String(name || "V")
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(w => w[0].toUpperCase())
+        .join("") || "V";
+    }
+
+    /* =========================================================================
+       Navigation & Tab Switching
+       ========================================================================= */
+    function updateTabStyles(activeTab) {
+      const map = {
+        search: "tabSearch",
+        client: "tabClient",
+        dashboard: "tabDashboard"
+      };
+      Object.entries(map).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (key === activeTab) {
+          el.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[#22c55e]/60 bg-[#22c55e]/15 text-[#4ade80] transition-all cursor-pointer";
+        } else {
+          el.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[#202a3b] bg-transparent text-[#8b9bb4] hover:text-white hover:border-[#38bdf8]/40 transition-all cursor-pointer";
+        }
+      });
     }
 
     function showTab(tab) {
       try {
-        ["search", "client", "dashboard"].forEach(id => {
-          const btnId = id === "search" ? "tabSearch" : id === "client" ? "tabClient" : "tabDashboard";
-          const el = document.getElementById(btnId);
-          if (el) el.classList.toggle("btn-active", id === tab);
-        });
-        if (tab === "client") renderClientPortal();
-        else if (tab === "dashboard") renderDashboard();
-        else renderSearch();
+        updateTabStyles(tab);
+        if (tab === "client") {
+          renderClientPortal();
+        } else if (tab === "dashboard") {
+          renderDashboard();
+        } else {
+          renderSearch("");
+        }
       } catch (err) {
-        app.innerHTML = `<div class="err-banner">UI error: ${escapeHTML(err && err.message ? err.message : err)}</div>`;
+        renderErrorFallback(err);
       }
     }
 
-    async function renderSearch(query = "") {
+    function renderErrorFallback(err) {
+      if (!app) return;
       app.innerHTML = `
-        <div class="hero">
-          <div class="status-pill"><span class="status-dot"></span>Live Verified Registry</div>
-          <h1>Verify Any Trainer <span class="grad">Before You Train</span></h1>
-          <p>Search verified trainers by <b>Name</b>, <b>Mobile Number</b>, or <b>VII ID</b>, then track client progress inside the same ecosystem.</p>
-          <div class="search-box">
-            <input id="searchInput" type="text" value="${escapeHTML(query)}" placeholder="Try VII-1001, Arjun, or 9876543210" onkeydown="if(event.key==='Enter') runSearch()" />
-            <button class="btn" onclick="runSearch()">Search</button>
-          </div>
+        <div class="rounded-2xl border border-red-500/40 bg-red-500/10 p-6 text-red-200 max-w-xl mx-auto">
+          <h2 class="font-display text-xl font-bold mb-2">Something went wrong</h2>
+          <p class="text-sm text-red-300/90 mb-4">${escapeHTML(err && err.message ? err.message : err)}</p>
+          <button type="button" onclick="showTab('search')" class="px-4 py-2 rounded-xl bg-[#22c55e] text-[#031f0e] font-bold text-sm cursor-pointer">
+            Reload View
+          </button>
         </div>
-        <div class="grid" id="resultsGrid"><p class="muted" style="grid-column:1/-1;text-align:center;">Loading verified trainers...</p></div>
       `;
+    }
 
-      const grid = document.getElementById("resultsGrid");
-      if (!db) {
-        grid.innerHTML = `<div class="err-banner" style="grid-column:1/-1;">Supabase client did not load. Check script blocking or refresh.</div>`;
-        return;
-      }
+    /* =========================================================================
+       TAB 1: Find a Trainer
+       ========================================================================= */
+    function filterSampleTrainers(query) {
+      const q = String(query || "").trim().toLowerCase();
+      if (!q) return SAMPLE_TRAINERS;
+      return SAMPLE_TRAINERS.filter(t =>
+        t.full_name.toLowerCase().includes(q) ||
+        t.vii_id.toLowerCase().includes(q) ||
+        (t.city || "").toLowerCase().includes(q) ||
+        (t.current_gym || "").toLowerCase().includes(q)
+      );
+    }
 
+    async function renderSearch(query = "") {
       try {
-        const { data, error } = await db.rpc("search_trainers", { search_term: query.trim() });
-        if (error) {
-          grid.innerHTML = `<div class="err-banner" style="grid-column:1/-1;">Error: ${escapeHTML(error.message)}</div>`;
-          return;
+        app.innerHTML = `
+          <section class="text-center max-w-3xl mx-auto mb-10">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#22c55e]/10 border border-[#22c55e]/25 text-[#4ade80] text-xs font-semibold mb-5">
+              <span class="w-2 h-2 rounded-full bg-[#22c55e] animate-pulse"></span>
+              Live Verified Trainer Registry
+            </div>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight mb-4">
+              Verify Any Trainer
+              <span class="bg-gradient-to-r from-[#4ade80] via-[#22c55e] to-[#38bdf8] bg-clip-text text-transparent">
+                Before You Train
+              </span>
+            </h1>
+            <p class="text-[#8b9bb4] text-sm sm:text-base max-w-xl mx-auto mb-7 leading-relaxed">
+              Search verified personal trainers by <span class="text-white font-medium">Name</span>, <span class="text-white font-medium">Mobile Number</span>, or <span class="text-white font-medium">VII ID</span>. Click any trainer card to open their Client Portal.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2.5 bg-[#101620] border border-[#202a3b] focus-within:border-[#22c55e]/70 p-2 rounded-2xl max-w-xl mx-auto shadow-xl shadow-black/30 transition-all">
+              <input id="searchInput" type="text" value="${escapeHTML(query)}"
+                     placeholder="Try VII-1001, Arjun Rao, or Priya Nair"
+                     onkeydown="if(event.key==='Enter') runSearch()"
+                     class="flex-1 bg-transparent px-3.5 py-2.5 text-sm sm:text-base text-white placeholder-[#8b9bb4]/70 focus:outline-none" />
+              <button type="button" onclick="runSearch()"
+                      class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#22c55e] to-[#16a34a] text-[#031f0e] font-bold text-sm hover:opacity-95 transition cursor-pointer">
+                Search
+              </button>
+            </div>
+            <p id="registryStatus" class="text-xs text-[#8b9bb4] mt-3"></p>
+          </section>
+
+          <section id="resultsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="col-span-full text-center py-8 text-[#8b9bb4] text-sm">Loading verified trainers...</div>
+          </section>
+        `;
+
+        const grid = document.getElementById("resultsGrid");
+        const statusEl = document.getElementById("registryStatus");
+        let rows = [];
+        let usedFallback = false;
+
+        if (db) {
+          try {
+            const { data, error } = await db.rpc("search_trainers", { search_term: query.trim() });
+            if (!error && Array.isArray(data) && data.length > 0) {
+              rows = data;
+              if (statusEl) statusEl.textContent = `Showing ${rows.length} live verified trainer${rows.length === 1 ? "" : "s"} from Supabase.`;
+            } else {
+              rows = filterSampleTrainers(query);
+              usedFallback = true;
+            }
+          } catch (netErr) {
+            rows = filterSampleTrainers(query);
+            usedFallback = true;
+          }
+        } else {
+          rows = filterSampleTrainers(query);
+          usedFallback = true;
         }
-        const rows = Array.isArray(data) ? data : [];
+
+        if (usedFallback && statusEl) {
+          statusEl.textContent = `Live registry offline — showing ${rows.length} sample verified trainer${rows.length === 1 ? "" : "s"}.`;
+        }
+
+        if (!grid) return;
         if (!rows.length) {
-          grid.innerHTML = `<p class="muted" style="grid-column:1/-1;text-align:center;">No trainers found for "${escapeHTML(query)}".</p>`;
+          grid.innerHTML = `<div class="col-span-full text-center py-10 rounded-2xl bg-[#101620] border border-[#202a3b] text-[#8b9bb4] text-sm">No trainers found matching "${escapeHTML(query)}".</div>`;
           return;
         }
+
         grid.innerHTML = rows.map(t => {
-          const name = String(t.full_name || "Trainer");
-          const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join("").toUpperCase() || "V";
+          const safeName = escapeHTML(t.full_name || "Trainer");
+          const safeId = escapeHTML(t.vii_id || "VII-0000");
+          const gymLabel = escapeHTML(t.current_gym || t.city || "Independent Coach");
+          const initials = escapeHTML(getInitials(t.full_name));
+          const clients = Number(t.total_clients || 0);
+          const sessions = Number(t.total_sessions || 0);
+          const rating = Number(t.avg_rating || 0).toFixed(1);
+          const reviews = Number(t.total_reviews || 0);
+
           return `
-            <div class="card clickable" onclick="showTab('client')">
-              <div class="row">
-                <div style="display:flex;gap:13px;align-items:center;">
-                  <div class="avatar">${escapeHTML(initials)}</div>
-                  <div>
-                    <div class="trainer-name">${escapeHTML(name)}</div>
-                    <div class="vii-id">${escapeHTML(t.vii_id || "")} • ${escapeHTML(t.current_gym || t.city || "Independent")}</div>
+            <article onclick="selectTrainer('${safeName.replace(/'/g, "\\'")}', '${safeId.replace(/'/g, "\\'")}')"
+                     class="group bg-[#101620] hover:bg-[#151d2b] border border-[#202a3b] hover:border-[#22c55e]/60 rounded-2xl p-5 transition-all duration-200 cursor-pointer flex flex-col justify-between shadow-lg shadow-black/20">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#22c55e] to-[#38bdf8] flex items-center justify-center font-display font-bold text-white text-lg shrink-0">
+                    ${initials}
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="font-display font-bold text-white text-base sm:text-lg truncate group-hover:text-[#4ade80] transition-colors">${safeName}</h3>
+                    <p class="font-mono text-xs text-[#38bdf8] mt-0.5 truncate">${safeId}</p>
+                    <p class="text-xs text-[#8b9bb4] mt-0.5 truncate">${gymLabel}</p>
                   </div>
                 </div>
-                ${t.is_id_verified ? '<span class="badge">✓ Verified</span>' : ""}
+                ${t.is_id_verified ? `<span class="shrink-0 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full bg-[#22c55e]/15 text-[#4ade80] border border-[#22c55e]/25">✓ Verified</span>` : ""}
               </div>
-              <div class="stats">
-                <div><div class="stat-num">${Number(t.total_clients || 0)}</div><div class="stat-lbl">Clients</div></div>
-                <div><div class="stat-num">${Number(t.total_sessions || 0)}</div><div class="stat-lbl">Sessions</div></div>
-                <div><div class="stat-num"><span class="star">★</span> ${Number(t.avg_rating || 0).toFixed(1)}</div><div class="stat-lbl">${Number(t.total_reviews || 0)} Reviews</div></div>
+
+              <div class="grid grid-cols-3 gap-2 mt-5 p-3 rounded-xl bg-[#070a0f] border border-[#202a3b]/80 text-center">
+                <div>
+                  <div class="font-display font-bold text-base sm:text-lg text-white">${clients}</div>
+                  <div class="text-[10px] uppercase tracking-wider text-[#8b9bb4] font-semibold">Clients</div>
+                </div>
+                <div>
+                  <div class="font-display font-bold text-base sm:text-lg text-white">${sessions.toLocaleString()}</div>
+                  <div class="text-[10px] uppercase tracking-wider text-[#8b9bb4] font-semibold">Sessions</div>
+                </div>
+                <div>
+                  <div class="font-display font-bold text-base sm:text-lg text-white"><span class="text-amber-400">★</span> ${rating}</div>
+                  <div class="text-[10px] uppercase tracking-wider text-[#8b9bb4] font-semibold">${reviews} Rev</div>
+                </div>
               </div>
-            </div>
+            </article>
           `;
         }).join("");
       } catch (err) {
-        grid.innerHTML = `<div class="err-banner" style="grid-column:1/-1;">Network error: ${escapeHTML(err && err.message ? err.message : err)}</div>`;
+        renderErrorFallback(err);
       }
     }
 
@@ -287,98 +378,259 @@
       renderSearch(inp ? inp.value : "");
     }
 
+    function selectTrainer(name, viiId) {
+      const state = loadState();
+      state.selectedTrainer = { full_name: name, vii_id: viiId };
+      saveState(state);
+      showTab("client");
+    }
+
+    /* =========================================================================
+       TAB 2: Client Portal
+       ========================================================================= */
     function compute90Day(startDate) {
       const start = new Date(`${startDate}T00:00:00`);
       const now = new Date(`${new Date().toISOString().slice(0, 10)}T00:00:00`);
-      if (Number.isNaN(start.getTime())) return { day: 1, pct: 1, note: "Set a start date to track." };
-      const day = Math.max(1, Math.min(90, Math.floor((now - start) / 86400000) + 1));
+      if (Number.isNaN(start.getTime())) {
+        return { day: 1, pct: 1, milestone: "Set your start date to begin tracking your 90-day mission." };
+      }
+      const rawDay = Math.floor((now - start) / 86400000) + 1;
+      const day = Math.max(1, Math.min(90, rawDay));
       const pct = Math.round((day / 90) * 100);
-      const note = day >= 90 ? "90-day cycle complete." : day >= 60 ? "Final third: lock in check-ins." : day >= 30 ? "Month 1 done: review photos." : "Consistency builds your verified record.";
-      return { day, pct, note };
+      let milestone = "Every day counts. Keep logging your check-ins to build verified consistency.";
+      if (day >= 90) milestone = "90-day cycle complete! Review your final transformation photos with your coach.";
+      else if (day >= 60) milestone = "Day 60+ milestone: Final stretch—dial in sleep, protein, and daily steps.";
+      else if (day >= 30) milestone = "Day 30+ milestone: Month 1 complete! Time to compare progress photos.";
+      else if (day >= 14) milestone = "Two weeks strong! Momentum is building.";
+      else if (day >= 7) milestone = "First week completed. Great start!";
+      return { day, pct, milestone };
     }
 
     function renderClientPortal() {
-      const state = loadState();
-      const latest = state.checkIns[0] || {};
-      const prog = compute90Day(state.startDate);
+      try {
+        const state = loadState();
+        const latest = state.checkIns[0] || {};
+        const prog = compute90Day(state.startDate);
+        const coach = state.selectedTrainer || { full_name: "Arjun Rao", vii_id: "VII-1001" };
 
-      app.innerHTML = `
-        <div class="section-card">
-          <div class="row">
-            <div>
-              <h2>Client Progress Portal</h2>
-              <p class="muted">Linked to Coach: <b>Arjun Rao (VII-1001)</b></p>
+        app.innerHTML = `
+          <div class="space-y-6">
+            <!-- 90-Day Transformation Card -->
+            <section class="bg-[#101620] border border-[#202a3b] rounded-2xl p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                <div>
+                  <h2 class="font-display text-2xl font-bold text-white">Client Progress Portal</h2>
+                  <p class="text-sm text-[#8b9bb4] mt-1">
+                    Coached by <span class="text-white font-semibold">${escapeHTML(coach.full_name)}</span>
+                    <span class="font-mono text-xs text-[#38bdf8] ml-1.5 px-2 py-0.5 rounded-md bg-[#38bdf8]/10 border border-[#38bdf8]/25">${escapeHTML(coach.vii_id)}</span>
+                  </p>
+                </div>
+                <div class="flex items-center gap-2.5 bg-[#070a0f] border border-[#202a3b] rounded-xl px-3 py-2">
+                  <label for="startDateInput" class="text-xs font-semibold text-[#8b9bb4] whitespace-nowrap">Start Date</label>
+                  <input id="startDateInput" type="date" value="${escapeHTML(state.startDate)}"
+                         onchange="updateStartDate(this.value)"
+                         class="bg-transparent text-xs sm:text-sm text-white font-mono focus:outline-none cursor-pointer" />
+                </div>
+              </div>
+
+              <!-- Summary Stats -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                <div class="bg-[#070a0f] border border-[#202a3b] rounded-xl p-3.5 text-center">
+                  <div class="font-display text-xl sm:text-2xl font-bold text-white">${latest.weight ? `${escapeHTML(latest.weight)} kg` : "--"}</div>
+                  <div class="text-[11px] uppercase tracking-wider text-[#8b9bb4] font-semibold mt-1">Weight</div>
+                </div>
+                <div class="bg-[#070a0f] border border-[#202a3b] rounded-xl p-3.5 text-center">
+                  <div class="font-display text-xl sm:text-2xl font-bold text-[#38bdf8]">${latest.steps ? Number(latest.steps).toLocaleString() : "--"}</div>
+                  <div class="text-[11px] uppercase tracking-wider text-[#8b9bb4] font-semibold mt-1">Steps</div>
+                </div>
+                <div class="bg-[#070a0f] border border-[#202a3b] rounded-xl p-3.5 text-center">
+                  <div class="font-display text-xl sm:text-2xl font-bold text-white">${latest.water ? `${escapeHTML(latest.water)} ml` : "--"}</div>
+                  <div class="text-[11px] uppercase tracking-wider text-[#8b9bb4] font-semibold mt-1">Water</div>
+                </div>
+                <div class="bg-[#070a0f] border border-[#202a3b] rounded-xl p-3.5 text-center">
+                  <div class="font-display text-xl sm:text-2xl font-bold text-[#4ade80]">${latest.protein ? `${escapeHTML(latest.protein)} g` : "--"}</div>
+                  <div class="text-[11px] uppercase tracking-wider text-[#8b9bb4] font-semibold mt-1">Protein</div>
+                </div>
+              </div>
+
+              <!-- Progress Bar -->
+              <div>
+                <div class="flex items-center justify-between text-sm mb-2">
+                  <span class="font-display font-bold text-white tracking-wide">DAY ${prog.day} / 90</span>
+                  <span class="font-mono text-xs font-semibold text-[#4ade80]">${prog.pct}% complete</span>
+                </div>
+                <div class="h-3.5 w-full rounded-full bg-[#070a0f] border border-[#202a3b] overflow-hidden">
+                  <div class="h-full rounded-full bg-gradient-to-r from-[#22c55e] to-[#38bdf8] transition-all duration-500" style="width:${prog.pct}%;"></div>
+                </div>
+                <p class="text-xs sm:text-sm text-[#8b9bb4] mt-2.5">${escapeHTML(prog.milestone)}</p>
+              </div>
+            </section>
+
+            <!-- Daily Check-In Form -->
+            <section class="bg-[#101620] border border-[#202a3b] rounded-2xl p-5 sm:p-6">
+              <h3 class="font-display text-xl font-bold text-white mb-1">Daily Check-In</h3>
+              <p class="text-xs text-[#8b9bb4] mb-5">Log your daily metrics so your trainer sees verified progress.</p>
+              <form onsubmit="saveCheckIn(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-[#8b9bb4] mb-1.5">Morning Weight (kg)</label>
+                  <input id="ciWeight" type="number" step="0.1" min="1" max="500" value="${escapeHTML(latest.weight || "")}" required
+                         class="w-full px-3.5 py-2.5 rounded-xl bg-[#070a0f] border border-[#202a3b] text-white text-sm focus:border-[#22c55e] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#8b9bb4] mb-1.5">Steps</label>
+                  <input id="ciSteps" type="number" min="0" max="100000" value="${escapeHTML(latest.steps || "")}" required
+                         class="w-full px-3.5 py-2.5 rounded-xl bg-[#070a0f] border border-[#202a3b] text-white text-sm focus:border-[#22c55e] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#8b9bb4] mb-1.5">Water (ml)</label>
+                  <input id="ciWater" type="number" min="0" max="15000" value="${escapeHTML(latest.water || "")}" required
+                         class="w-full px-3.5 py-2.5 rounded-xl bg-[#070a0f] border border-[#202a3b] text-white text-sm focus:border-[#22c55e] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#8b9bb4] mb-1.5">Protein (g)</label>
+                  <input id="ciProtein" type="number" min="0" max="1000" value="${escapeHTML(latest.protein || "")}" required
+                         class="w-full px-3.5 py-2.5 rounded-xl bg-[#070a0f] border border-[#202a3b] text-white text-sm focus:border-[#22c55e] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#8b9bb4] mb-1.5">Sleep (hours)</label>
+                  <input id="ciSleep" type="number" step="0.5" min="0" max="24" value="${escapeHTML(latest.sleep || "")}"
+                         class="w-full px-3.5 py-2.5 rounded-xl bg-[#070a0f] border border-[#202a3b] text-white text-sm focus:border-[#22c55e] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#8b9bb4] mb-1.5">Workout Completed?</label>
+                  <select id="ciWorkout" class="w-full px-3.5 py-2.5 rounded-xl bg-[#070a0f] border border-[#202a3b] text-white text-sm focus:border-[#22c55e] focus:outline-none">
+                    <option value="Yes"${latest.workout === "Yes" ? " selected" : ""}>Yes</option>
+                    <option value="No"${latest.workout === "No" ? " selected" : ""}>No</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2 lg:col-span-3">
+                  <label class="block text-xs font-semibold text-[#8b9bb4] mb-1.5">Notes</label>
+                  <textarea id="ciNotes" rows="2" placeholder="Energy levels, soreness, PRs, recovery notes..."
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-[#070a0f] border border-[#202a3b] text-white text-sm focus:border-[#22c55e] focus:outline-none">${escapeHTML(latest.notes || "")}</textarea>
+                </div>
+                <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center gap-3">
+                  <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#22c55e] to-[#16a34a] text-[#031f0e] font-bold text-sm hover:opacity-95 transition cursor-pointer">
+                    Save Check-In
+                  </button>
+                  <span id="ciMsg" class="text-xs sm:text-sm font-medium text-[#4ade80]">${escapeHTML(state.activeNotice || "")}</span>
+                </div>
+              </form>
+            </section>
+
+            <!-- Meal & Macro Logger + Photo Queue Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <!-- Meal & Macro Logger -->
+              <section class="bg-[#101620] border border-[#202a3b] rounded-2xl p-5 sm:p-6 flex flex-col">
+                <h3 class="font-display text-xl font-bold text-white mb-1">Meal & Macro Logger</h3>
+                <p class="text-xs text-[#8b9bb4] mb-4">Track meals, calories, and protein intake for the day.</p>
+                <form onsubmit="addMeal(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-[#8b9bb4] mb-1">Meal Type</label>
+                    <select id="mealType" class="w-full px-3 py-2.5 rounded-xl bg-[#070a0f] border border-[#202a3b] text-white text-sm focus:border-[#22c55e] focus:outline-none">
+                      <option>Breakfast</option>
+                      <option>Lunch</option>
+                      <option>Snacks</option>
+                      <option>Dinner</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-[#8b9bb4] mb-1">Food</label>
+                    <input id="mealFood" type="text" required placeholder="e.g., Paneer bowl & rice"
+                           class="w-full px-3 py-2.5 rounded-xl bg-[#070a0f] border border-[#202a3b] text-white text-sm focus:border-[#22c55e] focus:outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-[#8b9bb4] mb-1">Calories</label>
+                    <input id="mealCal" type="number" min="0" required placeholder="550"
+                           class="w-full px-3 py-2.5 rounded-xl bg-[#070a0f] border border-[#202a3b] text-white text-sm focus:border-[#22c55e] focus:outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-[#8b9bb4] mb-1">Protein (g)</label>
+                    <input id="mealPro" type="number" min="0" required placeholder="38"
+                           class="w-full px-3 py-2.5 rounded-xl bg-[#070a0f] border border-[#202a3b] text-white text-sm focus:border-[#22c55e] focus:outline-none" />
+                  </div>
+                  <div class="sm:col-span-2 mt-1">
+                    <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#38bdf8] text-[#041b27] font-bold text-sm hover:opacity-95 transition cursor-pointer">
+                      + Add Meal
+                    </button>
+                  </div>
+                </form>
+
+                <div class="mt-5 space-y-2.5 max-h-60 overflow-y-auto pr-1">
+                  ${state.meals.length
+                    ? state.meals.map(m => `
+                      <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#070a0f] border border-[#202a3b]">
+                        <div class="min-w-0">
+                          <div class="text-xs font-bold text-[#38bdf8] uppercase tracking-wider">${escapeHTML(m.type)}</div>
+                          <div class="text-sm text-white truncate">${escapeHTML(m.food)}</div>
+                        </div>
+                        <div class="text-right shrink-0 font-mono text-xs text-[#8b9bb4]">
+                          <div class="text-white font-semibold">${Number(m.cal)} kcal</div>
+                          <div class="text-[#4ade80]">${Number(m.pro)}g pro</div>
+                        </div>
+                      </div>
+                    `).join("")
+                    : `<p class="text-xs text-[#8b9bb4] py-4 text-center border border-dashed border-[#202a3b] rounded-xl">No meals logged yet today.</p>`}
+                </div>
+              </section>
+
+              <!-- Before & After Transformation Photo Queue -->
+              <section class="bg-[#101620] border border-[#202a3b] rounded-2xl p-5 sm:p-6 flex flex-col">
+                <h3 class="font-display text-xl font-bold text-white mb-1">Before & After Photo Queue</h3>
+                <p class="text-xs text-[#8b9bb4] mb-4">JPG, PNG, or WEBP up to 5 MB. Client consent is required before public portfolio display.</p>
+                <form onsubmit="addPhoto(event)" class="space-y-3">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs font-semibold text-[#8b9bb4] mb-1">Photo Type</label>
+                      <select id="photoType" class="w-full px-3 py-2.5 rounded-xl bg-[#070a0f] border border-[#202a3b] text-white text-sm focus:border-[#22c55e] focus:outline-none">
+                        <option value="Before">Before</option>
+                        <option value="After">After</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-[#8b9bb4] mb-1">Select Image</label>
+                      <input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" required
+                             class="w-full px-2.5 py-2 rounded-xl bg-[#070a0f] border border-[#202a3b] text-xs text-[#8b9bb4] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#22c55e]/20 file:text-[#4ade80]" />
+                    </div>
+                  </div>
+                  <label class="flex items-start gap-2.5 text-xs text-[#8b9bb4] cursor-pointer pt-1">
+                    <input id="photoConsent" type="checkbox" required class="mt-0.5 accent-[#22c55e] w-4 h-4 rounded" />
+                    <span>I consent to share this transformation on my trainer's verified VII portfolio after coach approval.</span>
+                  </label>
+                  <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#22c55e] to-[#16a34a] text-[#031f0e] font-bold text-sm hover:opacity-95 transition cursor-pointer">
+                      Queue Photo
+                    </button>
+                    <span id="photoMsg" class="text-xs font-medium"></span>
+                  </div>
+                </form>
+
+                <div class="mt-5 space-y-2.5 max-h-60 overflow-y-auto pr-1">
+                  ${state.photos.length
+                    ? state.photos.map(p => `
+                      <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#070a0f] border border-[#202a3b]">
+                        <div class="min-w-0">
+                          <span class="text-xs font-bold text-white">${escapeHTML(p.type)}</span>
+                          <p class="text-xs text-[#8b9bb4] truncate font-mono">${escapeHTML(p.name)}</p>
+                        </div>
+                        <span class="shrink-0 text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                          ${escapeHTML(p.status)}
+                        </span>
+                      </div>
+                    `).join("")
+                    : `<p class="text-xs text-[#8b9bb4] py-4 text-center border border-dashed border-[#202a3b] rounded-xl">No transformation photos queued yet.</p>`}
+                </div>
+              </section>
             </div>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <label class="muted" for="startDateInput">Start Date</label>
-              <input id="startDateInput" type="date" value="${escapeHTML(state.startDate)}" onchange="updateStartDate(this.value)" style="padding:8px 10px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);" />
-            </div>
           </div>
-          <div class="stats">
-            <div><div class="stat-num">${latest.weight ? `${escapeHTML(latest.weight)} kg` : "--"}</div><div class="stat-lbl">Weight</div></div>
-            <div><div class="stat-num">${latest.steps ? Number(latest.steps).toLocaleString() : "--"}</div><div class="stat-lbl">Steps</div></div>
-            <div><div class="stat-num">${latest.water ? `${escapeHTML(latest.water)} ml` : "--"}</div><div class="stat-lbl">Water</div></div>
-            <div><div class="stat-num">${latest.protein ? `${escapeHTML(latest.protein)} g` : "--"}</div><div class="stat-lbl">Protein</div></div>
-          </div>
-          <div style="margin-top:16px;">
-            <div class="row"><b>DAY ${prog.day} / 90</b><span class="muted">${prog.pct}%</span></div>
-            <div class="progress-track"><div class="progress-fill" style="width:${prog.pct}%;"></div></div>
-            <p class="muted">${prog.note}</p>
-          </div>
-        </div>
-
-        <div class="section-card">
-          <h3 style="margin-bottom:12px;">Daily Check-In</h3>
-          <form id="checkInForm" class="form-grid" onsubmit="saveCheckIn(event)">
-            <div class="field"><label>Morning Weight (kg)</label><input id="ciWeight" type="number" step="0.1" value="${escapeHTML(latest.weight || "")}" required /></div>
-            <div class="field"><label>Steps</label><input id="ciSteps" type="number" value="${escapeHTML(latest.steps || "")}" required /></div>
-            <div class="field"><label>Water (ml)</label><input id="ciWater" type="number" value="${escapeHTML(latest.water || "")}" required /></div>
-            <div class="field"><label>Protein (g)</label><input id="ciProtein" type="number" value="${escapeHTML(latest.protein || "")}" required /></div>
-            <div class="field"><label>Sleep (hours)</label><input id="ciSleep" type="number" step="0.5" value="${escapeHTML(latest.sleep || "")}" /></div>
-            <div class="field"><label>Workout Completed?</label><select id="ciWorkout"><option value="Yes"${latest.workout === "Yes" ? " selected" : ""}>Yes</option><option value="No"${latest.workout === "No" ? " selected" : ""}>No</option></select></div>
-            <div class="field full"><label>Notes</label><textarea id="ciNotes" rows="2" placeholder="Energy, recovery, form cues...">${escapeHTML(latest.notes || "")}</textarea></div>
-            <div class="full"><button class="btn" type="submit">Save Check-In</button><div class="msg" id="ciMsg">${escapeHTML(state.lastNotice)}</div></div>
-          </form>
-        </div>
-
-        <div class="section-card">
-          <h3 style="margin-bottom:12px;">Meal & Macro Logger</h3>
-          <form id="mealForm" class="form-grid" onsubmit="addMeal(event)">
-            <div class="field"><label>Meal</label><select id="mealType"><option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option></select></div>
-            <div class="field"><label>Food</label><input id="mealFood" type="text" placeholder="e.g., Chicken bowl + rice" required /></div>
-            <div class="field"><label>Calories</label><input id="mealCal" type="number" required /></div>
-            <div class="field"><label>Protein (g)</label><input id="mealPro" type="number" required /></div>
-            <div class="full"><button class="btn" type="submit">Add Meal</button></div>
-          </form>
-          <div id="mealHistory">
-            ${state.meals.length ? state.meals.map(m => `<div class="list-item"><b>${escapeHTML(m.type)}</b> — ${escapeHTML(m.food)} <span class="muted">(${Number(m.cal)} kcal • ${Number(m.pro)}g protein)</span></div>`).join("") : '<p class="muted" style="margin-top:10px;">No meals logged yet.</p>'}
-          </div>
-        </div>
-
-        <div class="section-card">
-          <h3 style="margin-bottom:8px;">Before & After Transformation Proof</h3>
-          <p class="muted" style="margin-bottom:12px;">JPG, PNG, or WEBP up to 5 MB. Consent is required before public display.</p>
-          <form id="photoForm" onsubmit="addPhoto(event)">
-            <div class="form-grid">
-              <div class="field"><label>Type</label><select id="photoType"><option value="Before">Before</option><option value="After">After</option></select></div>
-              <div class="field"><label>Photo File</label><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" required /></div>
-            </div>
-            <label style="display:flex;gap:8px;align-items:center;margin-bottom:12px;" class="muted">
-              <input id="photoConsent" type="checkbox" required /> I consent to share this transformation on my trainer's VII portfolio after approval.
-            </label>
-            <button class="btn" type="submit">Queue Transformation Photo</button>
-            <div class="msg" id="photoMsg"></div>
-          </form>
-          <div id="photoQueue">
-            ${state.photos.map(p => `<div class="list-item"><b>${escapeHTML(p.type)}</b>: ${escapeHTML(p.name)} <span class="badge" style="margin-left:8px;">${escapeHTML(p.status)}</span></div>`).join("")}
-          </div>
-        </div>
-      `;
+        `;
+      } catch (err) {
+        renderErrorFallback(err);
+      }
     }
 
     function updateStartDate(val) {
       const state = loadState();
-      state.startDate = val || defaultState().startDate;
+      state.startDate = val || getDefaultState().startDate;
       saveState(state);
       renderClientPortal();
     }
@@ -396,7 +648,7 @@
         workout: document.getElementById("ciWorkout").value,
         notes: document.getElementById("ciNotes").value.trim()
       });
-      state.lastNotice = "✓ Check-in saved.";
+      state.activeNotice = "✓ Check-in saved to your progress log.";
       saveState(state);
       renderClientPortal();
     }
@@ -416,61 +668,128 @@
 
     function addPhoto(e) {
       e.preventDefault();
-      const file = document.getElementById("photoFile").files[0];
+      const fileInput = document.getElementById("photoFile");
       const msg = document.getElementById("photoMsg");
+      const file = fileInput && fileInput.files ? fileInput.files[0] : null;
       if (!file) return;
+
       if (!ALLOWED_PHOTO_TYPES.includes(file.type)) {
-        msg.style.color = "#f87171";
-        msg.textContent = "Use JPG, PNG, or WEBP.";
+        if (msg) {
+          msg.className = "text-xs font-medium text-red-400";
+          msg.textContent = "Invalid format. Please choose JPG, PNG, or WEBP.";
+        }
         return;
       }
       if (file.size > MAX_PHOTO_BYTES) {
-        msg.style.color = "#f87171";
-        msg.textContent = "File must be 5 MB or smaller.";
+        if (msg) {
+          msg.className = "text-xs font-medium text-red-400";
+          msg.textContent = "File is too large. Maximum size is 5 MB.";
+        }
         return;
       }
+
       const state = loadState();
-      state.photos.unshift({ type: document.getElementById("photoType").value, name: file.name, status: "Pending Coach Approval" });
+      state.photos.unshift({
+        type: document.getElementById("photoType").value,
+        name: file.name,
+        status: "Pending Approval"
+      });
       saveState(state);
       renderClientPortal();
-      const nextMsg = document.getElementById("photoMsg");
-      if (nextMsg) nextMsg.textContent = "✓ Queued with client consent.";
+      const updatedMsg = document.getElementById("photoMsg");
+      if (updatedMsg) {
+        updatedMsg.className = "text-xs font-medium text-[#4ade80]";
+        updatedMsg.textContent = "✓ Photo queued with client consent.";
+      }
     }
 
+    /* =========================================================================
+       TAB 3: Trainer Dashboard
+       ========================================================================= */
     function renderDashboard() {
-      const state = loadState();
-      app.innerHTML = `
-        <div class="section-card">
-          <div class="row">
-            <div>
-              <h2>Trainer Workspace</h2>
-              <p class="muted">Track active client check-ins and log completed sessions.</p>
-            </div>
-            <span class="badge">Arjun Rao • VII-1001</span>
+      try {
+        const state = loadState();
+        const coach = state.selectedTrainer || { full_name: "Arjun Rao", vii_id: "VII-1001" };
+
+        app.innerHTML = `
+          <div class="space-y-6">
+            <section class="bg-[#101620] border border-[#202a3b] rounded-2xl p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div>
+                  <h2 class="font-display text-2xl font-bold text-white">Trainer Dashboard</h2>
+                  <p class="text-sm text-[#8b9bb4] mt-1">Manage active clients, check-ins, and verified session logs.</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#22c55e]/10 border border-[#22c55e]/30 font-mono text-xs font-semibold text-[#4ade80]">
+                  ${escapeHTML(coach.full_name)} • ${escapeHTML(coach.vii_id)}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-[#070a0f] border border-[#202a3b] rounded-xl p-4 text-center">
+                  <div class="font-display text-3xl font-bold text-white">48</div>
+                  <div class="text-xs uppercase tracking-wider text-[#8b9bb4] font-semibold mt-1">Active Clients</div>
+                </div>
+                <div class="bg-[#070a0f] border border-[#202a3b] rounded-xl p-4 text-center">
+                  <div class="font-display text-3xl font-bold text-[#4ade80]">${Number(state.trainerSessions).toLocaleString()}</div>
+                  <div class="text-xs uppercase tracking-wider text-[#8b9bb4] font-semibold mt-1">Sessions Logged</div>
+                </div>
+                <div class="bg-[#070a0f] border border-[#202a3b] rounded-xl p-4 text-center">
+                  <div class="font-display text-3xl font-bold text-[#38bdf8]">${state.checkIns.length}</div>
+                  <div class="text-xs uppercase tracking-wider text-[#8b9bb4] font-semibold mt-1">Client Check-Ins</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="bg-[#101620] border border-[#202a3b] rounded-2xl p-5 sm:p-6">
+              <h3 class="font-display text-xl font-bold text-white mb-1">Log Completed Session</h3>
+              <p class="text-xs text-[#8b9bb4] mb-4">Record a completed training session to keep your verified VII career stats up to date.</p>
+              <div class="space-y-3">
+                <div>
+                  <label for="sessionNotes" class="block text-xs font-semibold text-[#8b9bb4] mb-1.5">Session Notes</label>
+                  <input id="sessionNotes" type="text" placeholder="e.g., Upper body hypertrophy + core finisher"
+                         class="w-full px-3.5 py-2.5 rounded-xl bg-[#070a0f] border border-[#202a3b] text-white text-sm focus:border-[#22c55e] focus:outline-none" />
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                  <button type="button" onclick="logSession()"
+                          class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#22c55e] to-[#16a34a] text-[#031f0e] font-bold text-sm hover:opacity-95 transition cursor-pointer">
+                    + Log Completed Session
+                  </button>
+                  <span id="sessionMsg" class="text-xs sm:text-sm font-medium text-[#4ade80]">${escapeHTML(state.sessionNotice || "")}</span>
+                </div>
+              </div>
+
+              <div class="mt-6 space-y-2.5">
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-[#8b9bb4]">Recent Session History</h4>
+                ${state.sessionLogs.map(log => `
+                  <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#070a0f] border border-[#202a3b]">
+                    <span class="text-sm text-white">${escapeHTML(log.note)}</span>
+                    <span class="font-mono text-xs text-[#8b9bb4] shrink-0">${escapeHTML(log.date)}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </section>
           </div>
-          <div class="stats">
-            <div><div class="stat-num">1</div><div class="stat-lbl">Active Clients</div></div>
-            <div><div class="stat-num">${Number(state.trainerSessions)}</div><div class="stat-lbl">Sessions Logged</div></div>
-            <div><div class="stat-num">${state.checkIns.length}</div><div class="stat-lbl">Client Check-Ins</div></div>
-          </div>
-        </div>
-        <div class="section-card">
-          <h3 style="margin-bottom:12px;">Log Completed Session</h3>
-          <div class="field"><label>Session Notes</label><input id="sessionNotes" type="text" placeholder="e.g., Lower body strength + mobility" /></div>
-          <button class="btn" onclick="logSession()">+ Log Completed Session</button>
-          <div class="msg" id="sessionMsg">${escapeHTML(state.lastNotice)}</div>
-        </div>
-      `;
+        `;
+      } catch (err) {
+        renderErrorFallback(err);
+      }
     }
 
     function logSession() {
+      const inp = document.getElementById("sessionNotes");
+      const note = inp && inp.value.trim() ? inp.value.trim() : "Personal training session completed";
       const state = loadState();
-      state.trainerSessions += 1;
-      state.lastNotice = "✓ Session counter updated.";
+      state.trainerSessions = Number(state.trainerSessions || 0) + 1;
+      state.sessionLogs.unshift({
+        note,
+        date: new Date().toISOString().slice(0, 10)
+      });
+      state.sessionNotice = "✓ Session logged and verified counter updated.";
       saveState(state);
       renderDashboard();
     }
 
+    // Boot App Safely
     showTab("search");
   </script>
 </body>
