@@ -2,842 +2,251 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VII — Global Verified Fitness Network</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root{
---bg:#080b09;--panel:#111812;--line:#29362c;
---green:#c5f36a;--white:#f3f5f1;--muted:#9ba89c;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;background:#080b09f5;z-index:10}
-.logo{font:900 38px 'Barlow Condensed';color:var(--green);letter-spacing:-2px}
-.logo small{display:block;color:#a5b1a5;font:700 9px 'DM Sans';letter-spacing:2px}
-nav{display:flex;gap:20px;align-items:center}
-nav button{background:none;border:0;color:#dce5dc;font-size:12px}
-button.primary{background:var(--green);color:#11170d;border:0;padding:12px 18px;font-weight:900;font-size:11px;letter-spacing:1px}
-button.secondary{background:transparent;color:white;border:1px solid #52614f;padding:11px 16px;font-size:11px}
-button.danger{background:#391d1d;color:#ffaaaa;border:1px solid #754040;padding:9px 12px}
-button:disabled{opacity:.5;cursor:not-allowed}
-main{max-width:1150px;width:92%;margin:auto;min-height:75vh}
-section{padding:55px 0}
-.hero{min-height:570px;display:flex;align-items:center;justify-content:space-between;gap:30px}
-.hero h1{font:900 clamp(55px,8vw,100px)/.85 'Barlow Condensed';margin:20px 0}
-.hero h1 em,.page-title em{font-style:normal;color:var(--green)}
-.hero p{max-width:470px;color:var(--muted);line-height:1.8}
-.eyebrow{font-size:10px;letter-spacing:3px;color:var(--green);font-weight:800}
-.hero-mark{font:900 170px 'Barlow Condensed';color:var(--green);border:1px solid #506747;border-radius:50%;width:280px;height:280px;display:grid;place-items:center;box-shadow:0 0 70px #c5f36a19}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
-.page-title{font:900 65px/.9 'Barlow Condensed';margin:15px 0}
-.page-description{color:var(--muted);max-width:650px;line-height:1.7}
-.view{display:none}.view.active{display:block}
-.panel{background:var(--panel);border:1px solid var(--line);padding:23px;margin:15px 0}
-.panel h2{font:800 28px 'Barlow Condensed';margin:8px 0 16px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.grid.two{grid-template-columns:repeat(2,1fr)}
-.card{background:var(--panel);border:1px solid var(--line);padding:20px}
-.card h3{font:800 24px 'Barlow Condensed';margin:8px 0}
-.card p{font-size:12px;color:var(--muted);line-height:1.6}
-label{display:block;color:#aeb9ae;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:12px}
-input,textarea,select{display:block;width:100%;margin-top:7px;background:#090e0a;color:white;border:1px solid #374538;padding:12px;outline:none;border-radius:2px}
-input:focus,textarea:focus,select:focus{border-color:var(--green)}
-textarea{resize:vertical}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.full{grid-column:1/-1}
-.tabs{display:flex;gap:5px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:25px 0}
-.tabs button{background:none;color:var(--muted);border:0;padding:13px;font-size:10px;letter-spacing:1px}
-.tabs button.active{color:var(--green);border-bottom:2px solid var(--green)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.stat{background:var(--panel);padding:18px;border:1px solid var(--line)}
-.stat b{display:block;color:var(--green);font:800 32px 'Barlow Condensed'}
-.stat span{font-size:9px;color:var(--muted);letter-spacing:1px}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:12px}
-td,th{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
-th{color:var(--green);font-size:9px;letter-spacing:1px}
-.badge{font-size:9px;color:var(--green);letter-spacing:1px}
-.notice{color:var(--muted);font-size:12px;padding:12px;border:1px dashed #3b493c;margin-top:12px;white-space:pre-wrap}
-footer{border-top:1px solid var(--line);padding:25px 4%;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:10px}
-.modal{position:fixed;inset:0;background:#000d;z-index:30;display:grid;place-items:center;padding:15px}
-.modal.hidden{display:none}
-.modal-box{width:min(500px,100%);max-height:90vh;overflow:auto;background:#111812;border:1px solid #586b4e;padding:28px;position:relative}
-.close{position:absolute;right:12px;top:8px;background:none;border:0;color:white;font-size:25px}
-#toast{position:fixed;bottom:20px;right:20px;background:var(--green);color:#10160d;padding:13px 18px;font-size:12px;font-weight:800;z-index:60;display:none;max-width:90%}
-.hidden{display:none!important}
-@media(max-width:760px){
- header{padding:0 4%;height:auto;min-height:70px;flex-wrap:wrap}
- nav{gap:8px;flex-wrap:wrap;padding:8px 0}
- nav button{font-size:10px}
- .hero{min-height:auto;padding:70px 0;display:block}
- .hero-mark{width:170px;height:170px;font-size:100px;margin:45px auto}
- .grid{grid-template-columns:1fr 1fr}
- .stats{grid-template-columns:1fr 1fr}
- .page-title{font-size:48px}
-}
-@media(max-width:480px){
- .grid,.grid.two,.form-grid{grid-template-columns:1fr}
- .full{grid-column:auto}
- footer{display:block}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b09">
+  <title>VII — The Global Verified Fitness Professional Network</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js" defer></script>
 </head>
-
 <body>
-
-<header>
- <div class="logo">VII<small>GLOBAL VERIFIED FITNESS NETWORK</small></div>
- <nav>
-  <button onclick="showView('home')">HOME</button>
-  <button onclick="showView('directory')">TRAINERS</button>
-  <button onclick="showView('challenge')">90 DAYS</button>
-  <button id="workspaceButton" class="hidden" onclick="openWorkspace()">DASHBOARD</button>
-  <button id="loginButton" onclick="openAuth()">LOGIN</button>
-  <button id="logoutButton" class="hidden" onclick="logout()">LOGOUT</button>
- </nav>
-</header>
-
-<main>
-
-<!-- HOME -->
-<div id="home" class="view active">
- <section class="hero">
-  <div>
-   <div class="eyebrow">THE GLOBAL FITNESS PROFESSIONAL NETWORK</div>
-   <h1>TRAINING BUILDS<br><em>STRENGTH.</em><br>IDENTITY BUILDS<br><em>LEGACY.</em></h1>
-   <p>One trusted identity for every fitness professional. One connected platform for every fitness journey.</p>
-   <div class="actions">
-    <button class="primary" onclick="showView('directory')">EXPLORE TRAINERS ↗</button>
-    <button class="secondary" onclick="joinTrainer()">BECOME A VII TRAINER</button>
-   </div>
-  </div>
-  <div class="hero-mark">VII</div>
- </section>
-
- <section>
-  <div class="eyebrow">THE VII STANDARD</div>
-  <h2 class="page-title">MORE THAN A <em>PROFILE.</em></h2>
-  <div class="grid">
-   <div class="card"><div class="badge">01 — IDENTITY</div><h3>PERMANENT VII ID</h3><p>A professional identity designed to remain with a trainer throughout their career.</p></div>
-   <div class="card"><div class="badge">02 — CREDIBILITY</div><h3>VERIFIED TRAINERS</h3><p>Professional documents and qualifications reviewed independently by administrators.</p></div>
-   <div class="card"><div class="badge">03 — PROGRESS</div><h3>FITNESS JOURNEY</h3><p>Connected trainer tools, client records and personal progress tracking.</p></div>
-  </div>
- </section>
-</div>
-
-<!-- DIRECTORY -->
-<div id="directory" class="view">
- <section>
-  <div class="eyebrow">GLOBAL TRAINER DIRECTORY</div>
-  <h1 class="page-title">FIND YOUR <em>TRAINER.</em></h1>
-  <p class="page-description">Discover public VII professional profiles.</p>
-  <div class="grid two">
-   <input id="searchText" placeholder="Search trainer or VII ID">
-   <input id="searchCountry" placeholder="Country">
-  </div>
-  <div class="actions"><button class="primary" onclick="loadDirectory()">SEARCH TRAINERS</button></div>
-  <div id="directoryResults" class="grid" style="margin-top:25px"></div>
- </section>
-</div>
-
-<!-- CHALLENGE -->
-<div id="challenge" class="view">
- <section>
-  <div class="eyebrow">PERSONAL PROGRESS</div>
-  <h1 class="page-title">90 DAYS. <em>REAL CHANGE.</em></h1>
-  <p class="page-description">Record your daily fitness activity and follow your progress. Your records are private to your account.</p>
-  <div class="panel">
-   <h2>MY CHALLENGE</h2>
-   <button class="primary" onclick="startChallenge()">START / OPEN MY CHALLENGE</button>
-   <div id="challengeStatus" class="notice">Log in to start your challenge.</div>
-  </div>
-  <div class="panel">
-   <h2>DAILY CHECK-IN</h2>
-   <form id="challengeForm" class="form-grid">
-    <label>Date<input name="log_date" type="date" required></label>
-    <label>Weight (kg)<input name="weight_kg" type="number" step=".1"></label>
-    <label>Workout completed<select name="workout_completed"><option value="true">Yes</option><option value="false">No</option></select></label>
-    <label>Water (litres)<input name="water_litres" type="number" step=".1"></label>
-    <label class="full">Notes<textarea name="notes"></textarea></label>
-    <button class="primary full">SAVE CHECK-IN</button>
-   </form>
-  </div>
-  <div class="panel">
-   <h2>MY RECENT HISTORY</h2>
-   <div id="challengeHistory">Your check-in history will appear here.</div>
-  </div>
- </section>
-</div>
-
-<!-- TRAINER WORKSPACE -->
-<div id="trainer" class="view">
- <section>
-  <div class="eyebrow">PRIVATE PROFESSIONAL WORKSPACE</div>
-  <h1 class="page-title">TRAINER <em>DASHBOARD.</em></h1>
-  <p id="trainerIdentity" class="page-description"></p>
-  <div id="trainerId" class="badge"></div>
-  <div class="tabs" id="trainerTabs">
-   <button class="active" onclick="trainerTab('overview',this)">OVERVIEW</button>
-   <button onclick="trainerTab('profile',this)">PROFILE</button>
-   <button onclick="trainerTab('clients',this)">CLIENTS</button>
-   <button onclick="trainerTab('sessions',this)">SESSIONS</button>
-   <button onclick="trainerTab('plans',this)">PLANS</button>
-   <button onclick="trainerTab('reviews',this)">REVIEWS</button>
-  </div>
-  <div id="trainerContent"></div>
- </section>
-</div>
-
-<!-- ADMIN -->
-<div id="admin" class="view">
- <section>
-  <div class="eyebrow">VII PLATFORM CONTROL</div>
-  <h1 class="page-title">ADMIN <em>CONSOLE.</em></h1>
-  <p class="page-description">Manage applications, professional verification and platform reviews.</p>
-  <div class="tabs" id="adminTabs">
-   <button class="active" onclick="adminTab('applications',this)">APPLICATIONS</button>
-   <button onclick="adminTab('trainers',this)">TRAINERS</button>
-   <button onclick="adminTab('reviews',this)">REVIEWS</button>
-   <button onclick="adminTab('activity',this)">ACTIVITY</button>
-  </div>
-  <div id="adminContent"></div>
- </section>
-</div>
-
-</main>
-
-<footer>
- <div class="logo">VII<small>GLOBAL VERIFIED</small></div>
- <span>© <span id="year"></span> VII NETWORK</span>
- <span>IDENTITY · CREDIBILITY · PROGRESS</span>
-</footer>
-
-<!-- LOGIN -->
-<div id="authModal" class="modal hidden">
- <div class="modal-box">
-  <button class="close" onclick="closeModal('authModal')">×</button>
-  <div class="eyebrow">WELCOME TO VII</div>
-  <h2 class="page-title" style="font-size:38px">YOUR <em>ACCOUNT.</em></h2>
-  <form id="authForm">
-   <label>Email<input name="email" type="email" required></label>
-   <label>Password<input name="password" type="password" minlength="8" required></label>
-   <button id="authSubmit" class="primary" style="width:100%">LOGIN</button>
-  </form>
-  <div class="actions">
-   <button class="secondary" onclick="setAuthMode('signup')">CREATE ACCOUNT</button>
-   <button class="secondary" onclick="resetPassword()">FORGOT PASSWORD</button>
-  </div>
-  <div id="authMessage" class="notice"></div>
- </div>
-</div>
-
-<!-- APPLICATION -->
-<div id="applicationModal" class="modal hidden">
- <div class="modal-box">
-  <button class="close" onclick="closeModal('applicationModal')">×</button>
-  <div class="eyebrow">PROFESSIONAL APPLICATION</div>
-  <h2 class="page-title" style="font-size:38px">JOIN <em>VII.</em></h2>
-  <form id="applicationForm">
-   <label>Full name<input name="full_name" required></label>
-   <label>Email<input name="email" type="email" required></label>
-   <label>Phone<input name="phone"></label>
-   <label>Country<input name="country" required></label>
-   <label>City<input name="city"></label>
-   <label>Experience years<input name="experience_years" type="number" min="0"></label>
-   <label>Qualification<input name="qualification"></label>
-   <label>Certifications<textarea name="certification_details"></textarea></label>
-   <label>Specialisations — comma separated<input name="specialisations"></label>
-   <label>Professional biography<textarea name="biography"></textarea></label>
-   <label>Experience description<textarea name="experience_description"></textarea></label>
-   <button class="primary" style="width:100%">SUBMIT APPLICATION</button>
-  </form>
-  <div id="applicationMessage" class="notice"></div>
- </div>
-</div>
-
-<div id="toast"></div>
-
-<script>
-// VII SUPABASE CONFIGURATION
-const SUPABASE_URL = "https://htfgqzngcwieaudnsbyn.supabase.co";
-const SUPABASE_KEY = "sb_publishable_eBdUkTZ5H6yuHtRBcec-vA_SITVIfaw";
-
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
-let user = null;
-let profile = null;
-let trainer = null;
-let challengeId = null;
-let authMode = "login";
-
-const $ = id => document.getElementById(id);
-const today = new Date().toISOString().slice(0,10);
-
-function escapeHTML(value){
- return String(value ?? "").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function toast(message){
- $("toast").textContent=message;
- $("toast").style.display="block";
- setTimeout(()=>$("toast").style.display="none",3500);
-}
-
-function showMessage(id,message){
- $(id).textContent=message;
-}
-
-function showView(id){
- document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
- $(id).classList.add("active");
- window.scrollTo({top:0,behavior:"smooth"});
- if(id==="directory")loadDirectory();
- if(id==="challenge")loadChallengeHistory();
- if(id==="trainer")openTrainerWorkspace();
- if(id==="admin")adminTab("applications",document.querySelector("#adminTabs button"));
-}
-
-function openAuth(){
- authMode="login";
- $("authSubmit").textContent="LOGIN";
- $("authModal").classList.remove("hidden");
-}
-
-function setAuthMode(mode){
- authMode=mode;
- $("authSubmit").textContent=mode==="signup"?"CREATE ACCOUNT":"LOGIN";
- $("authMessage").textContent="";
-}
-
-function closeModal(id){$(id).classList.add("hidden");}
-
-async function query(promise){
- const {data,error}=await promise;
- if(error)throw error;
- return data;
-}
-
-async function refreshUser(){
- const {data:{session}}=await db.auth.getSession();
- user=session?.user||null;
- profile=null;
- trainer=null;
-
- if(user){
-  try{
-   profile=await query(db.from("profiles").select("*").eq("id",user.id).maybeSingle());
-  }catch(e){console.warn("Profile lookup:",e.message);}
-
-  try{
-   trainer=await query(db.from("trainer_profiles").select("*").eq("user_id",user.id).maybeSingle());
-  }catch(e){console.warn("Trainer lookup:",e.message);}
- }
-
- $("loginButton").classList.toggle("hidden",!!user);
- $("logoutButton").classList.toggle("hidden",!user);
- $("workspaceButton").classList.toggle("hidden",!user);
- $("workspaceButton").textContent=profile?.role==="admin"?"ADMIN CONSOLE":"DASHBOARD";
-}
-
-async function openWorkspace(){
- if(!user){openAuth();return;}
- await refreshUser();
- if(profile?.role==="admin")showView("admin");
- else showView("trainer");
-}
-
-async function logout(){
- await db.auth.signOut();
- user=null;profile=null;trainer=null;
- await refreshUser();
- showView("home");
- toast("Logged out.");
-}
-
-$("authForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const f=new FormData(e.target);
- const email=f.get("email"),password=f.get("password");
-
- try{
-  if(authMode==="signup"){
-   const {data,error}=await db.auth.signUp({email,password});
-   if(error)throw error;
-   if(!data.session){
-    showMessage("authMessage","Account created. Check your email to confirm your address.");
-    return;
-   }
-  }else{
-   const {error}=await db.auth.signInWithPassword({email,password});
-   if(error)throw error;
-  }
-
-  closeModal("authModal");
-  await refreshUser();
-  toast("Welcome to VII.");
- }catch(err){
-  showMessage("authMessage",err.message);
- }
-});
-
-async function resetPassword(){
- const email=$("authForm").elements.email.value;
- if(!email){showMessage("authMessage","Enter your email first.");return;}
- try{
-  const {error}=await db.auth.resetPasswordForEmail(email);
-  if(error)throw error;
-  showMessage("authMessage","Password reset email sent.");
- }catch(e){showMessage("authMessage",e.message);}
-}
-
-async function joinTrainer(){
- if(!user){setAuthMode("signup");openAuth();return;}
- $("applicationModal").classList.remove("hidden");
-}
-
-$("applicationForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!user){openAuth();return;}
- const f=new FormData(e.target);
-
- try{
-  const row={
-   user_id:user.id,
-   full_name:f.get("full_name"),
-   email:f.get("email"),
-   phone:f.get("phone"),
-   country:f.get("country"),
-   city:f.get("city"),
-   experience_years:Number(f.get("experience_years")||0),
-   qualification:f.get("qualification"),
-   certification_details:f.get("certification_details"),
-   specialisations:String(f.get("specialisations")||"").split(",").map(x=>x.trim()).filter(Boolean),
-   biography:f.get("biography"),
-   experience_description:f.get("experience_description"),
-   application_status:"pending"
-  };
-
-  await query(db.from("trainer_applications").insert(row));
-  showMessage("applicationMessage","Application submitted successfully. Wait for VII admin verification.");
-  toast("Application submitted.");
- }catch(err){showMessage("applicationMessage",err.message);}
-});
-
-// PUBLIC TRAINER DIRECTORY
-async function loadDirectory(){
- const host=$("directoryResults");
- host.innerHTML='<div class="notice">Loading trainers…</div>';
-
- try{
-  let q=db.from("trainer_profiles")
-   .select("id,vii_trainer_id,vii_id,full_name,country,city,public_bio,public_specialisations,verification_status,is_public")
-   .eq("is_public",true)
-   .eq("verification_status","verified")
-   .limit(60);
-
-  const term=$("searchText").value.trim();
-  const country=$("searchCountry").value.trim();
-
-  if(country)q=q.ilike("country","%"+country+"%");
-  if(term)q=q.or("full_name.ilike.%"+term+"%,vii_trainer_id.ilike.%"+term+"%,vii_id.ilike.%"+term+"%");
-
-  const rows=await query(q);
-
-  if(!rows.length){
-   host.innerHTML='<div class="notice">No public verified trainers found.</div>';
-   return;
-  }
-
-  host.innerHTML=rows.map(t=>`
-   <article class="card">
-    <div class="badge">✓ VERIFIED VII PROFESSIONAL</div>
-    <h3>${escapeHTML(t.full_name||"VII Trainer")}</h3>
-    <p>${escapeHTML(t.vii_trainer_id||t.vii_id||"VII ID pending")}</p>
-    <p>${escapeHTML([t.city,t.country].filter(Boolean).join(", "))}</p>
-    <p>${escapeHTML(t.public_bio||"Fitness professional")}</p>
-    <p>${escapeHTML((t.public_specialisations||[]).join(", "))}</p>
-   </article>`).join("");
- }catch(e){
-  host.innerHTML='<div class="notice">Directory error: '+escapeHTML(e.message)+'</div>';
- }
-}
-
-// TRAINER DASHBOARD
-async function openTrainerWorkspace(){
- if(!user){openAuth();return;}
- await refreshUser();
- $("trainerIdentity").textContent=profile?.full_name||user.email;
-
- if(profile?.role==="admin"){showView("admin");return;}
-
- if(!trainer){
-  $("trainerId").textContent="VII ID — APPLICATION PENDING";
-  $("trainerContent").innerHTML=`
-   <div class="panel">
-    <h2>WELCOME TO VII</h2>
-    <p>Your trainer profile has not been activated yet.</p>
-    <button class="primary" onclick="joinTrainer()">SUBMIT TRAINER APPLICATION</button>
-   </div>`;
-  return;
- }
-
- $("trainerId").textContent="PERMANENT ID: "+(trainer.vii_trainer_id||trainer.vii_id||"PENDING");
- trainerTab("overview",document.querySelector("#trainerTabs button"));
-}
-
-async function trainerTab(tab,button){
- if(button){
-  document.querySelectorAll("#trainerTabs button").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
- }
- const host=$("trainerContent");
- if(!trainer){host.innerHTML='<div class="notice">Trainer profile is not active yet.</div>';return;}
-
- try{
-  if(tab==="overview"){
-   const clients=await query(db.from("clients").select("id",{count:"exact",head:true}).eq("trainer_id",trainer.id));
-   const sessions=await query(db.from("pt_sessions").select("id",{count:"exact",head:true}).eq("trainer_id",trainer.id));
-
-   host.innerHTML=`
-   <div class="stats">
-    <div class="stat"><b>${clients?.length??0}</b><span>CLIENT RECORDS</span></div>
-    <div class="stat"><b>${sessions?.length??0}</b><span>SESSION RECORDS</span></div>
-    <div class="stat"><b>${escapeHTML(trainer.verification_status||"pending")}</b><span>VERIFICATION</span></div>
-    <div class="stat"><b>${escapeHTML(trainer.membership_status||"inactive")}</b><span>MEMBERSHIP</span></div>
-   </div>
-   <div class="panel"><h2>YOUR PROFESSIONAL WORKSPACE</h2>
-   <p>Manage your professional profile, clients, sessions, workout and diet plans.</p></div>`;
-  }
-
-  if(tab==="profile"){
-   host.innerHTML=`
-   <div class="panel"><h2>EDIT PROFESSIONAL PROFILE</h2>
-   <form id="trainerProfileForm" class="form-grid">
-    <label>Full name<input name="full_name" value="${escapeHTML(trainer.full_name||"")}"></label>
-    <label>Country<input name="country" value="${escapeHTML(trainer.country||"")}"></label>
-    <label>City<input name="city" value="${escapeHTML(trainer.city||"")}"></label>
-    <label>Experience years<input name="experience_years" type="number" value="${escapeHTML(trainer.experience_years||0)}"></label>
-    <label class="full">Public biography<textarea name="public_bio">${escapeHTML(trainer.public_bio||"")}</textarea></label>
-    <label class="full">Specialisations<input name="public_specialisations" value="${escapeHTML((trainer.public_specialisations||[]).join(", "))}"></label>
-    <label><input type="checkbox" name="is_public" ${trainer.is_public?"checked":""}> Make profile public</label>
-    <button class="primary full">SAVE PROFILE</button>
-   </form></div>`;
-
-   $("trainerProfileForm").onsubmit=async e=>{
-    e.preventDefault();
-    const f=new FormData(e.target);
-    const update={
-     full_name:f.get("full_name"),
-     country:f.get("country"),
-     city:f.get("city"),
-     experience_years:Number(f.get("experience_years")||0),
-     public_bio:f.get("public_bio"),
-     public_specialisations:String(f.get("public_specialisations")||"").split(",").map(x=>x.trim()).filter(Boolean),
-     is_public:f.get("is_public")==="on"
-    };
-    try{
-     await query(db.from("trainer_profiles").update(update).eq("id",trainer.id));
-     trainer={...trainer,...update};
-     toast("Profile saved.");
-    }catch(err){toast(err.message);}
-   };
-  }
-
-  if(tab==="clients"){
-   const rows=await query(db.from("clients").select("*").eq("trainer_id",trainer.id).order("created_at",{ascending:false}));
-
-   host.innerHTML=`
-   <div class="panel"><h2>ADD CLIENT</h2>
-   <form id="clientForm" class="form-grid">
-    <label>Client name<input name="full_name" required></label>
-    <label>Email<input name="email" type="email"></label>
-    <label>Phone<input name="phone"></label>
-    <label>Start date<input name="start_date" type="date" value="${today}"></label>
-    <button class="primary full">ADD CLIENT</button>
-   </form></div>
-   <div class="panel table-wrap"><table><thead><tr><th>NAME</th><th>EMAIL</th><th>PHONE</th><th>STATUS</th></tr></thead>
-   <tbody>${rows.map(r=>`<tr><td>${escapeHTML(r.full_name)}</td><td>${escapeHTML(r.email)}</td><td>${escapeHTML(r.phone)}</td><td>${escapeHTML(r.client_status)}</td></tr>`).join("")||"<tr><td colspan='4'>No clients yet.</td></tr>"}</tbody></table></div>`;
-
-   $("clientForm").onsubmit=async e=>{
-    e.preventDefault();const f=new FormData(e.target);
-    try{
-     await query(db.from("clients").insert({
-      trainer_id:trainer.id,
-      full_name:f.get("full_name"),
-      email:f.get("email"),
-      phone:f.get("phone"),
-      start_date:f.get("start_date"),
-      client_status:"active"
-     }));
-     toast("Client added.");trainerTab("clients");
-    }catch(err){toast(err.message);}
-   };
-  }
-
-  if(tab==="sessions"){
-   const clients=await query(db.from("clients").select("id,full_name").eq("trainer_id",trainer.id));
-   const rows=await query(db.from("pt_sessions").select("*").eq("trainer_id",trainer.id).order("session_date",{ascending:false}).limit(50));
-
-   host.innerHTML=`
-   <div class="panel"><h2>RECORD TRAINING SESSION</h2>
-   <form id="sessionForm" class="form-grid">
-    <label>Client<select name="client_id">${clients.map(c=>`<option value="${c.id}">${escapeHTML(c.full_name)}</option>`).join("")}</select></label>
-    <label>Date<input name="session_date" type="date" value="${today}"></label>
-    <label>Duration minutes<input name="duration_minutes" type="number" value="60"></label>
-    <label>Status<select name="session_status"><option value="completed">Completed</option><option value="scheduled">Scheduled</option><option value="cancelled">Cancelled</option></select></label>
-    <label class="full">Notes<textarea name="notes"></textarea></label>
-    <button class="primary full">SAVE SESSION</button>
-   </form></div>
-   <div class="panel table-wrap"><table><thead><tr><th>DATE</th><th>CLIENT</th><th>DURATION</th><th>STATUS</th></tr></thead><tbody>
-   ${rows.map(r=>`<tr><td>${escapeHTML(r.session_date)}</td><td>${escapeHTML(clients.find(c=>c.id===r.client_id)?.full_name||"Client")}</td><td>${escapeHTML(r.duration_minutes)} min</td><td>${escapeHTML(r.session_status)}</td></tr>`).join("")||"<tr><td colspan='4'>No sessions.</td></tr>"}
-   </tbody></table></div>`;
-
-   $("sessionForm").onsubmit=async e=>{
-    e.preventDefault();const f=new FormData(e.target);
-    try{
-     await query(db.from("pt_sessions").insert({
-      trainer_id:trainer.id,
-      client_id:f.get("client_id"),
-      session_date:f.get("session_date"),
-      duration_minutes:Number(f.get("duration_minutes")||60),
-      session_status:f.get("session_status"),
-      notes:f.get("notes")
-     }));
-     toast("Session saved.");trainerTab("sessions");
-    }catch(err){toast(err.message);}
-   };
-  }
-
-  if(tab==="plans"){
-   const clients=await query(db.from("clients").select("id,full_name").eq("trainer_id",trainer.id));
-   const options=clients.map(c=>`<option value="${c.id}">${escapeHTML(c.full_name)}</option>`).join("");
-
-   host.innerHTML=`
-   <div class="panel"><h2>WORKOUT PROGRAMME</h2>
-   <form id="workoutForm" class="form-grid">
-    <label>Client<select name="client_id">${options}</select></label>
-    <label>Programme title<input name="title" required></label>
-    <label>Start date<input name="start_date" type="date"></label>
-    <label>End date<input name="end_date" type="date"></label>
-    <label class="full">Description<textarea name="description"></textarea></label>
-    <button class="primary full">SAVE WORKOUT</button>
-   </form></div>
-   <div class="panel"><h2>DIET PLAN</h2>
-   <form id="dietForm" class="form-grid">
-    <label>Client<select name="client_id">${options}</select></label>
-    <label>Plan title<input name="plan_title" required></label>
-    <label>Calorie target<input name="calorie_target" type="number"></label>
-    <label>Protein target (g)<input name="protein_target_g" type="number"></label>
-    <label class="full">Notes<textarea name="notes"></textarea></label>
-    <button class="primary full">SAVE DIET PLAN</button>
-   </form></div>`;
-
-   $("workoutForm").onsubmit=async e=>{
-    e.preventDefault();const f=new FormData(e.target);
-    try{
-     await query(db.from("workout_programmes").insert({
-      trainer_id:trainer.id,client_id:f.get("client_id"),
-      title:f.get("title"),start_date:f.get("start_date")||null,
-      end_date:f.get("end_date")||null,description:f.get("description")
-     }));
-     toast("Workout saved.");
-    }catch(err){toast(err.message);}
-   };
-
-   $("dietForm").onsubmit=async e=>{
-    e.preventDefault();const f=new FormData(e.target);
-    try{
-     await query(db.from("diet_plans").insert({
-      trainer_id:trainer.id,user_id:user.id,client_id:f.get("client_id"),
-      plan_title:f.get("plan_title"),
-      calorie_target:Number(f.get("calorie_target")||0),
-      protein_target_g:Number(f.get("protein_target_g")||0),
-      notes:f.get("notes"),is_active:true
-     }));
-     toast("Diet plan saved.");
-    }catch(err){toast(err.message);}
-   };
-  }
-
-  if(tab==="reviews"){
-   const rows=await query(db.from("vii_trainer_reviews").select("*").eq("trainer_id",trainer.id).order("created_at",{ascending:false}));
-   host.innerHTML='<div class="panel"><h2>TRAINER REVIEWS</h2>'+
-   (rows.map(r=>`<div class="card"><b>${"★".repeat(r.rating)}</b><p>${escapeHTML(r.review_text)}</p><p>Status: ${escapeHTML(r.status)}</p><p>Reply: ${escapeHTML(r.trainer_reply||"No reply")}</p></div>`).join("")||"<p>No reviews yet.</p>")+'</div>';
-  }
-
- }catch(err){
-  host.innerHTML='<div class="notice">Unable to load this section: '+escapeHTML(err.message)+'</div>';
- }
-}
-
-// 90 DAY CHALLENGE
-async function startChallenge(){
- if(!user){openAuth();return;}
- try{
-  let row=await query(db.from("vii_challenge_entries").select("*").eq("user_id",user.id).eq("status","active").maybeSingle());
-  if(!row){
-   row=await query(db.from("vii_challenge_entries").insert({user_id:user.id,start_date:today,status:"active"}).select().single());
-  }
-  challengeId=row.id;
-  showMessage("challengeStatus","Your challenge is active. Start date: "+row.start_date);
-  loadChallengeHistory();
- }catch(e){showMessage("challengeStatus",e.message);}
-}
-
-$("challengeForm").elements.log_date.value=today;
-
-$("challengeForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!user){openAuth();return;}
- try{
-  if(!challengeId){
-   const entry=await query(db.from("vii_challenge_entries").select("id").eq("user_id",user.id).eq("status","active").maybeSingle());
-   challengeId=entry?.id;
-  }
-  if(!challengeId)throw new Error("Start your challenge first.");
-
-  const f=new FormData(e.target);
-  await query(db.from("vii_challenge_daily_logs").upsert({
-   challenge_id:challengeId,
-   user_id:user.id,
-   log_date:f.get("log_date"),
-   weight_kg:f.get("weight_kg")?Number(f.get("weight_kg")):null,
-   workout_completed:f.get("workout_completed")==="true",
-   water_litres:f.get("water_litres")?Number(f.get("water_litres")):null,
-   notes:f.get("notes")
-  },{onConflict:"challenge_id,log_date"}));
-
-  toast("Daily check-in saved.");
-  loadChallengeHistory();
- }catch(err){toast(err.message);}
-});
-
-async function loadChallengeHistory(){
- if(!user){$("challengeHistory").textContent="Log in to see your private progress.";return;}
- try{
-  const entry=await query(db.from("vii_challenge_entries").select("*").eq("user_id",user.id).order("created_at",{ascending:false}).limit(1).maybeSingle());
-  if(!entry){$("challengeHistory").textContent="No challenge started.";return;}
-  challengeId=entry.id;
-
-  const logs=await query(db.from("vii_challenge_daily_logs").select("*").eq("challenge_id",entry.id).order("log_date",{ascending:false}).limit(30));
-  $("challengeHistory").innerHTML=`
-  <div class="notice">Start date: ${escapeHTML(entry.start_date)} · ${escapeHTML(entry.status)}</div>
-  <div class="table-wrap"><table><thead><tr><th>DATE</th><th>WEIGHT</th><th>WORKOUT</th><th>WATER</th></tr></thead><tbody>
-  ${logs.map(l=>`<tr><td>${escapeHTML(l.log_date)}</td><td>${escapeHTML(l.weight_kg??"—")}</td><td>${l.workout_completed?"Yes":"No"}</td><td>${escapeHTML(l.water_litres??"—")}</td></tr>`).join("")||"<tr><td colspan='4'>No check-ins yet.</td></tr>"}
-  </tbody></table></div>`;
- }catch(e){$("challengeHistory").textContent="Challenge history error: "+e.message;}
-}
-
-// ADMIN CONSOLE
-async function adminTab(tab,button){
- if(!user){openAuth();return;}
- await refreshUser();
- if(profile?.role!=="admin"){
-  $("adminContent").innerHTML='<div class="notice">Admin access required. Log in using your Supabase admin account.</div>';
-  return;
- }
- if(button){
-  document.querySelectorAll("#adminTabs button").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
- }
- const host=$("adminContent");
-
- try{
-  if(tab==="applications"){
-   const rows=await query(db.from("trainer_applications").select("*").order("submitted_at",{ascending:false}).limit(100));
-
-   host.innerHTML=rows.map(r=>`
-   <div class="panel">
-    <div class="badge">${escapeHTML(r.application_status)}</div>
-    <h2>${escapeHTML(r.full_name)}</h2>
-    <p>${escapeHTML(r.email)} · ${escapeHTML(r.phone)}</p>
-    <p>${escapeHTML([r.city,r.country].filter(Boolean).join(", "))}</p>
-    <p>Experience: ${escapeHTML(r.experience_years)} years</p>
-    <p>Qualification: ${escapeHTML(r.qualification)}</p>
-    <p>${escapeHTML(r.certification_details)}</p>
-    <label>Admin notes<input id="note-${r.id}" value="${escapeHTML(r.admin_notes||"")}"></label>
-    <div class="actions">
-     <button class="primary" onclick="processApplication('${r.id}','approved')">APPROVE & VERIFY</button>
-     <button class="danger" onclick="processApplication('${r.id}','rejected')">REJECT</button>
+  <header class="navbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">VII</span>
+      <span class="brand-text">GLOBAL VERIFIED<br>FITNESS IDENTITY</span>
+    </a>
+    <nav>
+      <a href="#directory">Find Trainers</a>
+      <a href="#challenge">90 Day Challenge</a>
+      <a href="#about">About VII</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-outline" id="loginBtn">Login</button>
+      <button class="btn btn-primary" id="signupBtn">Join VII</button>
     </div>
-   </div>`).join("")||'<div class="notice">No applications found.</div>';
-  }
+  </header>
 
-  if(tab==="trainers"){
-   const rows=await query(db.from("trainer_profiles").select("id,vii_trainer_id,vii_id,full_name,country,city,verification_status,membership_status,is_public").order("created_at",{ascending:false}).limit(100));
-   host.innerHTML='<div class="panel table-wrap"><table><thead><tr><th>VII ID</th><th>NAME</th><th>LOCATION</th><th>VERIFICATION</th><th>MEMBERSHIP</th><th>PUBLIC</th></tr></thead><tbody>'+
-   rows.map(r=>`<tr><td>${escapeHTML(r.vii_trainer_id||r.vii_id)}</td><td>${escapeHTML(r.full_name)}</td><td>${escapeHTML([r.city,r.country].filter(Boolean).join(", "))}</td><td>${escapeHTML(r.verification_status)}</td><td>${escapeHTML(r.membership_status)}</td><td>${r.is_public?"Yes":"No"}</td></tr>`).join("")+
-   '</tbody></table></div>';
-  }
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="live-dot"></span> THE FUTURE OF FITNESS PROFESSIONAL IDENTITY</div>
+        <h1>YOUR CAREER.<br>YOUR IDENTITY.<br><span>YOUR LEGACY.</span></h1>
+        <p>One global identity for every verified fitness professional. Build your reputation, showcase your achievements and connect with the world.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-large" id="heroJoin">BECOME A VII TRAINER ↗</button>
+          <a class="btn btn-outline btn-large" href="#directory">EXPLORE TRAINERS</a>
+        </div>
+        <div class="hero-note">ONE PROFESSIONAL. ONE PERMANENT ID. WORLDWIDE.</div>
+      </div>
+      <div class="hero-visual">
+        <div class="identity-card">
+          <div class="identity-top"><span>VII / VERIFIED IDENTITY</span><span class="verified">● VERIFIED</span></div>
+          <div class="identity-symbol">VII</div>
+          <div class="identity-caption">GLOBAL FITNESS PROFESSIONAL</div>
+          <div class="identity-line"></div>
+          <div class="identity-bottom"><span>PERMANENT IDENTITY</span><strong>VII • WORLDWIDE</strong></div>
+        </div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+      </div>
+    </section>
 
-  if(tab==="reviews"){
-   const rows=await query(db.from("vii_trainer_reviews").select("*").order("created_at",{ascending:false}).limit(100));
-   host.innerHTML=rows.map(r=>`
-   <div class="panel">
-    <b>${"★".repeat(r.rating)}</b>
-    <p>${escapeHTML(r.review_text)}</p>
-    <p>Status: ${escapeHTML(r.status)}</p>
-    <button class="primary" onclick="moderateReview('${r.id}','approved')">APPROVE</button>
-    <button class="danger" onclick="moderateReview('${r.id}','rejected')">REJECT</button>
-   </div>`).join("")||'<div class="notice">No reviews found.</div>';
-  }
+    <section class="stats-strip">
+      <div><strong>01</strong><span>ONE PERMANENT ID</span></div>
+      <div><strong>GLOBAL</strong><span>CAREER RECOGNITION</span></div>
+      <div><strong>VERIFIED</strong><span>PROFESSIONAL CREDENTIALS</span></div>
+      <div><strong>90 DAYS</strong><span>REAL TRANSFORMATION</span></div>
+    </section>
 
-  if(tab==="activity"){
-   const rows=await query(db.from("vii_admin_activity_logs").select("*").order("created_at",{ascending:false}).limit(100));
-   host.innerHTML='<div class="panel table-wrap"><table><thead><tr><th>DATE</th><th>ACTION</th></tr></thead><tbody>'+
-   rows.map(r=>`<tr><td>${escapeHTML(r.created_at)}</td><td>${escapeHTML(r.action_type||r.action||"Activity")}</td></tr>`).join("")+
-   '</tbody></table></div>';
-  }
- }catch(e){
-  host.innerHTML='<div class="notice">Admin section error: '+escapeHTML(e.message)+'</div>';
- }
-}
+    <section class="section" id="directory">
+      <div class="section-heading">
+        <div><div class="eyebrow">GLOBAL PROFESSIONAL NETWORK</div><h2>FIND YOUR <span>TRAINER.</span></h2></div>
+        <p>Discover fitness professionals and explore their public VII identity profiles.</p>
+      </div>
+      <div class="search-bar">
+        <input id="trainerSearch" type="search" placeholder="Search by trainer name, city or speciality">
+        <button class="btn btn-primary" id="searchTrainers">SEARCH</button>
+      </div>
+      <div id="trainerResults" class="trainer-grid">
+        <div class="empty-state">Search for verified fitness professionals.</div>
+      </div>
+    </section>
 
-async function processApplication(id,decision){
- const note=$("note-"+id)?.value||null;
- if(!confirm("Confirm "+decision+" for this application?"))return;
- try{
-  await query(db.rpc("vii_process_trainer_application",{
-   p_application_id:id,
-   p_decision:decision,
-   p_admin_notes:note
-  }));
-  toast("Application decision saved.");
-  adminTab("applications",document.querySelector("#adminTabs button"));
- }catch(e){toast("Approval error: "+e.message);}
-}
+    <section class="challenge-section" id="challenge">
+      <div class="challenge-copy">
+        <div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
+        <h2>90 DAYS.<br><span>ONE TRANSFORMATION.</span></h2>
+        <p>Set your goal. Track your daily progress. Record your milestones. Build a transformation journey with your fitness professional.</p>
+        <button class="btn btn-primary btn-large" id="challengeBtn">START YOUR CHALLENGE ↗</button>
+      </div>
+      <div class="challenge-numbers">
+        <div><strong>01</strong><span>DAY 1 · BASELINE</span></div>
+        <div><strong>30</strong><span>DAY 30 · PROGRESS</span></div>
+        <div><strong>60</strong><span>DAY 60 · CONSISTENCY</span></div>
+        <div><strong>90</strong><span>DAY 90 · TRANSFORMATION</span></div>
+      </div>
+    </section>
 
-async function moderateReview(id,status){
- try{
-  await query(db.from("vii_trainer_reviews").update({
-   status:status,
-   moderated_by:user.id,
-   moderated_at:new Date().toISOString()
-  }).eq("id",id));
-  toast("Review updated.");
-  adminTab("reviews",document.querySelectorAll("#adminTabs button")[2]);
- }catch(e){toast(e.message);}
-}
+    <section class="section" id="about">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE VII STANDARD</div><h2>MORE THAN A <span>CERTIFICATE.</span></h2></div>
+        <p>A professional identity built around trust, verified achievements and long-term career recognition.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><span>01</span><h3>PERMANENT IDENTITY</h3><p>Your VII identity stays with you throughout your professional career.</p></article>
+        <article class="feature-card"><span>02</span><h3>VERIFIED PROFESSIONALS</h3><p>Credential verification is separate from membership payment.</p></article>
+        <article class="feature-card"><span>03</span><h3>CAREER PORTFOLIO</h3><p>Showcase qualifications, experience, achievements and reviews.</p></article>
+        <article class="feature-card"><span>04</span><h3>CLIENT TRANSFORMATIONS</h3><p>Track progress with privacy and client consent at the centre.</p></article>
+      </div>
+    </section>
 
-// AUTH SESSION
-db.auth.onAuthStateChange((_event,session)=>{
- user=session?.user||null;
- setTimeout(async()=>{
-  await refreshUser();
- },0);
-});
+    <section class="cta-section">
+      <div class="eyebrow">YOUR PROFESSIONAL JOURNEY STARTS HERE</div>
+      <h2>BUILD YOUR <span>GLOBAL IDENTITY.</span></h2>
+      <button class="btn btn-primary btn-large" id="bottomJoin">JOIN THE VII NETWORK ↗</button>
+    </section>
+  </main>
 
-$("year").textContent=new Date().getFullYear();
+  <footer>
+    <a class="brand" href="#"><span class="brand-mark">VII</span><span class="brand-text">GLOBAL VERIFIED<br>FITNESS IDENTITY</span></a>
+    <p>One identity. One standard. A global fitness community.</p>
+    <span>VII · Founded and created by Raghav</span>
+  </footer>
 
-refreshUser();
-</script>
+  <div class="modal" id="authModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeAuth">×</button>
+      <div class="brand-mark">VII</div>
+      <h2 id="authTitle">WELCOME TO VII</h2>
+      <p id="authDescription">Sign in to your global fitness identity.</p>
+      <form id="authForm">
+        <label id="nameLabel" class="hidden">Full name</label>
+        <input id="authName" class="hidden" type="text" placeholder="Your full name">
+        <label>Email address</label>
+        <input id="authEmail" type="email" placeholder="Enter your email" required>
+        <label>Password</label>
+        <input id="authPassword" type="password" placeholder="Enter your password" required minlength="6">
+        <button class="btn btn-primary full-width" id="authSubmit" type="submit">LOGIN</button>
+      </form>
+      <button class="text-button" id="forgotPassword">Forgot password?</button>
+      <p class="auth-switch" id="authSwitch">New to VII? <button id="switchAuth">Create account</button></p>
+      <p id="authMessage" class="message"></p>
+    </div>
+  </div>
+
+  <section class="workspace hidden" id="workspace">
+    <div class="workspace-header">
+      <div><div class="eyebrow">VII PROFESSIONAL WORKSPACE</div><h2>YOUR DASHBOARD</h2></div>
+      <button class="btn btn-outline" id="logoutBtn">LOG OUT</button>
+    </div>
+    <div class="workspace-layout">
+      <aside class="workspace-sidebar">
+        <button class="side-link active" data-tab="overview">Overview</button>
+        <button class="side-link" data-tab="profile">My Profile</button>
+        <button class="side-link" data-tab="application">Trainer Application</button>
+        <button class="side-link" data-tab="clients">Clients</button>
+        <button class="side-link" data-tab="sessions">PT Sessions</button>
+        <button class="side-link" data-tab="programmes">Workout & Diet</button>
+        <button class="side-link" data-tab="reviews">Reviews</button>
+        <button class="side-link hidden" data-tab="admin" id="adminNav">Admin Panel</button>
+      </aside>
+      <div class="workspace-main">
+        <div class="workspace-panel" id="panel-overview">
+          <h3>WELCOME TO YOUR VII WORKSPACE</h3>
+          <p id="welcomeText">Your professional journey starts here.</p>
+          <div id="accountSummary" class="summary-grid"></div>
+        </div>
+        <div class="workspace-panel hidden" id="panel-profile">
+          <h3>MY PROFESSIONAL PROFILE</h3>
+          <form id="profileForm" class="data-form">
+            <label>Full name</label><input id="profileName" required>
+            <label>Phone</label><input id="profilePhone">
+            <label>Country</label><input id="profileCountry">
+            <label>City</label><input id="profileCity">
+            <label>Professional bio</label><textarea id="profileBio"></textarea>
+            <label>Specialisations (comma separated)</label><input id="profileSpecialisations">
+            <label>Current gym</label><input id="profileGym">
+            <label>Years of experience</label><input id="profileExperience" type="number" min="0">
+            <button class="btn btn-primary">SAVE PROFILE</button>
+          </form>
+        </div>
+        <div class="workspace-panel hidden" id="panel-application">
+          <h3>TRAINER VERIFICATION APPLICATION</h3>
+          <p>Submit your professional details for review. Membership payment does not guarantee verification.</p>
+          <form id="applicationForm" class="data-form">
+            <label>Full name</label><input id="appName" required>
+            <label>Phone</label><input id="appPhone">
+            <label>Country</label><input id="appCountry" required>
+            <label>City</label><input id="appCity" required>
+            <label>Qualification</label><input id="appQualification" required>
+            <label>Certification details</label><textarea id="appCertifications"></textarea>
+            <label>Years of experience</label><input id="appExperience" type="number" min="0">
+            <label>Professional biography</label><textarea id="appBio"></textarea>
+            <label>Specialisations (comma separated)</label><input id="appSpecialisations">
+            <button class="btn btn-primary">SUBMIT APPLICATION</button>
+          </form>
+          <p id="applicationMessage" class="message"></p>
+        </div>
+        <div class="workspace-panel hidden" id="panel-clients">
+          <h3>CLIENT MANAGEMENT</h3>
+          <form id="clientForm" class="inline-form">
+            <input id="clientName" placeholder="Client full name" required>
+            <input id="clientEmail" type="email" placeholder="Client email">
+            <input id="clientPhone" placeholder="Phone">
+            <button class="btn btn-primary">ADD CLIENT</button>
+          </form>
+          <div id="clientList"></div>
+        </div>
+        <div class="workspace-panel hidden" id="panel-sessions">
+          <h3>PERSONAL TRAINING SESSIONS</h3>
+          <form id="sessionForm" class="inline-form">
+            <select id="sessionClient" required><option value="">Select client</option></select>
+            <input id="sessionDate" type="date" required>
+            <input id="sessionDuration" type="number" placeholder="Minutes" value="60">
+            <select id="sessionStatus"><option value="completed">Completed</option><option value="scheduled">Scheduled</option><option value="cancelled">Cancelled</option></select>
+            <button class="btn btn-primary">SAVE SESSION</button>
+          </form>
+          <div id="sessionList"></div>
+        </div>
+        <div class="workspace-panel hidden" id="panel-programmes">
+          <h3>WORKOUT PROGRAMME</h3>
+          <form id="workoutForm" class="data-form">
+            <label>Client</label><select id="workoutClient" required><option value="">Select client</option></select>
+            <label>Programme title</label><input id="workoutTitle" required>
+            <label>Description</label><textarea id="workoutDescription"></textarea>
+            <label>Start date</label><input id="workoutStart" type="date">
+            <label>End date</label><input id="workoutEnd" type="date">
+            <button class="btn btn-primary">SAVE WORKOUT</button>
+          </form>
+          <div class="divider"></div>
+          <h3>DIET PLAN</h3>
+          <form id="dietForm" class="data-form">
+            <label>Client</label><select id="dietClient" required><option value="">Select client</option></select>
+            <label>Plan title</label><input id="dietTitle" required>
+            <label>Daily calorie target</label><input id="dietCalories" type="number">
+            <label>Protein target (g)</label><input id="dietProtein" type="number">
+            <label>Plan details</label><textarea id="dietDetails"></textarea>
+            <button class="btn btn-primary">SAVE DIET PLAN</button>
+          </form>
+        </div>
+        <div class="workspace-panel hidden" id="panel-reviews">
+          <h3>PROFESSIONAL REVIEWS</h3>
+          <div id="reviewList"></div>
+        </div>
+        <div class="workspace-panel hidden" id="panel-admin">
+          <h3>GLOBAL ADMINISTRATION</h3>
+          <p>Restricted to authorised VII administrators.</p>
+          <div id="adminApplications"></div>
+          <div id="adminActivity"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast"></div>
 </body>
 </html>
