@@ -7,7 +7,7 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
 const $ = id => document.getElementById(id);
 let currentUser=null, profile=null, trainerProfile=null, ownApplication=null, clientCache=[], authMode="login", activeTab="overview", toastTimer=null, pendingEnrolmentTarget=null;
 const today=new Date().toISOString().slice(0,10);
-const role=()=>profile?.role||"client";
+const role=()=>profile?.role||"unknown";
 const isAdmin=()=>role()==="admin";
 const isTrainer=()=>role()==="trainer" || profile?.account_type==="trainer" || !!trainerProfile || !!ownApplication;
 const isVerifiedTrainer=()=>role()==="trainer" && trainerProfile?.verification_status==="verified";
@@ -38,13 +38,28 @@ async function refreshSession(){
     db.from("trainer_applications").select("*").eq("user_id",currentUser.id).order("submitted_at",{ascending:false}).limit(1).maybeSingle()
   ]);
   if(p.error)console.warn("Profile read:",p.error.message);if(t.error)console.warn("Trainer profile read:",t.error.message);if(a.error)console.warn("Application read:",a.error.message);
-  profile=p.data||{id:currentUser.id,email:currentUser.email,role:"client"};trainerProfile=t.data||null;ownApplication=a.data||null;
+  profile=p.data||null;trainerProfile=t.data||null;ownApplication=a.data||null;
+
+  // Defence-in-depth: verify administrator status from the database function.
+  // Never silently downgrade a missing/failed profile lookup to a client account.
+  if(!profile || profile.role!=="admin"){
+    const adminCheck=await db.rpc("is_vii_admin");
+    if(!adminCheck.error && adminCheck.data===true){
+      profile={...(profile||{}),id:currentUser.id,email:currentUser.email,role:"admin"};
+    }
+  }
+
   if(isAdmin())document.querySelectorAll(".admin-only").forEach(x=>x.classList.remove("hidden"));
   else if(isTrainer())document.querySelectorAll(".trainer-only").forEach(x=>x.classList.remove("hidden"));
-  else document.querySelectorAll(".client-only").forEach(x=>x.classList.remove("hidden"));
+  else if(role()==="client")document.querySelectorAll(".client-only").forEach(x=>x.classList.remove("hidden"));
+
 }
 async function openWorkspace(){if(!currentUser){openAuth("login");return;}await refreshSession();
   const admin=isAdmin(),trainer=isTrainer();
+  if(!admin && !trainer && role()!=="client"){
+    toast("Your VII account profile is not ready. Please contact VII administration.",true);
+    return;
+  }
   $("workspaceTitle").innerHTML=admin?'GLOBAL <em>ADMIN.</em>':trainer?'TRAINER <em>WORKSPACE.</em>':'CLIENT <em>DASHBOARD.</em>';
   $("workspaceSubtitle").textContent=currentUser.email;
   $("metricViiId").textContent=trainerProfile?.vii_id||trainerProfile?.vii_trainer_id||(ownApplication?"Pending verification":"—");
