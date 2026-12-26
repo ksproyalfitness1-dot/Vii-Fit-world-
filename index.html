@@ -2,251 +2,491 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b09">
-  <title>VII — The Global Verified Fitness Professional Network</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a09">
+<title>VII — Global Verified Fitness Identity</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080a09;--panel:#111512;--panel2:#171d19;--lime:#c7ff3d;--text:#f5f7f3;--muted:#929c93;--border:#29332c;--red:#ff6464;--green:#75e6a3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button,a{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+.navbar{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;background:#080a09ed;backdrop-filter:blur(14px);z-index:20}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{font-family:"Barlow Condensed",sans-serif;font-size:42px;font-weight:900;color:var(--lime);letter-spacing:-3px}
+.brand-text{font-size:9px;line-height:1.4;letter-spacing:1.6px;font-weight:800}
+nav{display:flex;gap:30px;color:#c4cbc4;font-size:12px;font-weight:700}
+nav a:hover{color:var(--lime)}
+.nav-actions{display:flex;gap:10px}
+.btn{border:1px solid var(--border);padding:12px 18px;background:transparent;color:var(--text);font-size:11px;font-weight:800;letter-spacing:.7px;border-radius:4px;transition:.2s}
+.btn:hover{border-color:var(--lime);color:var(--lime)}
+.btn-primary{background:var(--lime);border-color:var(--lime);color:#10140a}
+.btn-primary:hover{background:#dcff80;color:#10140a}
+.btn-large{padding:16px 23px}
+.full{width:100%}
+.hero{min-height:610px;padding:90px 9%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;overflow:hidden}
+.eyebrow{color:var(--lime);font-size:10px;font-weight:800;letter-spacing:2.5px;margin-bottom:18px}
+.hero h1,.challenge h2,.section h2,.cta h2{font-family:"Barlow Condensed",sans-serif;font-size:clamp(55px,7vw,94px);line-height:.88;margin:0;font-weight:900;letter-spacing:-1px}
+h1 span,h2 span{color:var(--lime)}
+.hero p,.challenge p,.section-intro{color:var(--muted);font-size:14px;line-height:1.9;max-width:520px;margin:26px 0}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{font-size:9px;letter-spacing:2px;color:#778078;margin-top:35px}
+.hero-visual{min-height:360px;display:grid;place-items:center;position:relative}
+.identity-card{position:relative;z-index:2;width:min(100%,370px);padding:26px;background:linear-gradient(145deg,#1a241c,#0d110e);border:1px solid #4a5945;box-shadow:0 20px 80px #000;border-radius:8px;transform:rotate(-4deg)}
+.identity-top,.identity-bottom{display:flex;justify-content:space-between;font-size:8px;letter-spacing:1.4px;color:#a4aea3}
+.verified{color:var(--lime)}
+.identity-symbol{text-align:center;font-family:"Barlow Condensed";font-size:145px;font-weight:900;line-height:1.2;color:var(--lime);letter-spacing:-12px}
+.identity-caption{text-align:center;font-size:10px;letter-spacing:3px;font-weight:800}
+.identity-line{height:1px;background:#44513e;margin:25px 0}
+.identity-bottom strong{color:var(--lime)}
+.orbit{position:absolute;width:320px;height:320px;border:1px solid #26352a;border-radius:50%}
+.orbit-two{width:430px;height:430px;border-color:#1c271e}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:28px 8%;background:#111612;border-top:1px solid var(--border);border-bottom:1px solid var(--border);gap:20px}
+.stats div{display:flex;flex-direction:column;gap:8px}
+.stats strong{font-family:"Barlow Condensed";font-size:30px;color:var(--lime)}
+.stats span{font-size:9px;letter-spacing:1.5px;color:var(--muted)}
+.section{padding:90px 9%}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:32px}
+.section h2{font-size:58px}
+.section-heading p{color:var(--muted);max-width:330px;font-size:12px;line-height:1.8}
+.searchbar{display:flex;gap:10px;margin:28px 0}
+input,textarea,select{width:100%;padding:13px 14px;background:#0c100d;border:1px solid var(--border);border-radius:4px;color:white;outline:none;font-size:12px}
+input:focus,textarea:focus,select:focus{border-color:var(--lime)}
+textarea{min-height:95px;resize:vertical}
+label{font-size:10px;color:#aeb8ae;font-weight:700;display:block;margin:13px 0 7px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{padding:22px;background:var(--panel);border:1px solid var(--border);border-radius:5px}
+.card h3{font-size:15px;margin:8px 0}
+.card p{font-size:11px;line-height:1.7;color:var(--muted)}
+.card .tag{font-size:9px;color:var(--lime);letter-spacing:1px}
+.challenge{padding:85px 9%;background:linear-gradient(120deg,#111912,#0a0d0b);display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.challenge h2{font-size:65px}
+.milestones{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.milestone{padding:22px;border:1px solid var(--border);background:#0d120e}
+.milestone strong{font-family:"Barlow Condensed";font-size:45px;color:var(--lime)}
+.milestone span{display:block;font-size:9px;color:var(--muted);letter-spacing:1px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.feature{padding:22px;background:var(--panel);border:1px solid var(--border)}
+.feature b{font-family:"Barlow Condensed";font-size:32px;color:var(--lime)}
+.feature h3{font-size:12px}
+.feature p{font-size:11px;color:var(--muted);line-height:1.7}
+.cta{text-align:center;padding:90px 20px;background:#101711}
+.cta h2{font-size:65px;margin-bottom:28px}
+footer{padding:30px 8%;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer p,footer span{font-size:10px;color:var(--muted)}
+.modal{position:fixed;inset:0;background:#000c;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.modal-card{width:min(100%,430px);background:#111713;border:1px solid #394438;padding:30px;position:relative;border-radius:7px;max-height:90vh;overflow:auto}
+.modal-card h2{font-family:"Barlow Condensed";font-size:38px;margin:5px 0}
+.modal-card p{font-size:11px;color:var(--muted);line-height:1.7}
+.close{position:absolute;right:17px;top:12px;border:0;background:none;color:white;font-size:27px}
+.text-button{border:0;background:none;color:var(--lime);font-size:11px;margin-top:15px}
+.switch{margin-top:16px}
+.message{font-size:11px;color:var(--lime);margin-top:12px}
+.workspace{padding:45px 6%;min-height:90vh}
+.workspace-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.workspace-head h2{font-family:"Barlow Condensed";font-size:42px;margin:0}
+.layout{display:grid;grid-template-columns:210px 1fr;gap:20px}
+.sidebar{background:var(--panel);border:1px solid var(--border);padding:12px;align-self:start}
+.side{display:block;width:100%;text-align:left;background:none;color:#aab4aa;border:0;padding:13px;font-size:11px;border-radius:3px}
+.side.active,.side:hover{background:#202b20;color:var(--lime)}
+.panel{background:var(--panel);border:1px solid var(--border);padding:25px;min-height:350px}
+.panel h3{font-family:"Barlow Condensed";font-size:28px;margin:0 0 15px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.formgrid .wide{grid-column:1/-1}
+.list-item{padding:14px 0;border-bottom:1px solid var(--border);font-size:12px}
+.list-item small{display:block;color:var(--muted);margin-top:5px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}
+.summary .card strong{display:block;font-family:"Barlow Condensed";font-size:30px;color:var(--lime)}
+.toast{position:fixed;bottom:20px;right:20px;background:#1c281b;border:1px solid var(--lime);padding:14px 20px;font-size:12px;z-index:100;display:none;max-width:90%}
+.empty{padding:28px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--border)}
+@media(max-width:850px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:65px}.hero-visual{min-height:300px}.stats{grid-template-columns:1fr 1fr}.challenge{grid-template-columns:1fr}.features{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}.section-heading{display:block}.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr}.side{text-align:center}}
+@media(max-width:520px){.navbar{padding:0 4%;height:65px}.brand-mark{font-size:34px}.brand-text{font-size:7px}.nav-actions .btn{padding:9px;font-size:9px}.hero{padding:60px 6%}.hero h1{font-size:61px}.hero-visual{min-height:260px}.identity-card{width:270px}.identity-symbol{font-size:110px}.orbit{width:250px;height:250px}.orbit-two{width:300px;height:300px}.stats{padding:22px 6%}.section{padding:65px 6%}.section h2{font-size:48px}.grid,.features{grid-template-columns:1fr}.challenge{padding:65px 6%}.challenge h2,.cta h2{font-size:48px}.summary{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.workspace{padding:25px 4%}.panel{padding:17px}.sidebar{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
-  <header class="navbar">
-    <a class="brand" href="#">
-      <span class="brand-mark">VII</span>
-      <span class="brand-text">GLOBAL VERIFIED<br>FITNESS IDENTITY</span>
-    </a>
-    <nav>
-      <a href="#directory">Find Trainers</a>
-      <a href="#challenge">90 Day Challenge</a>
-      <a href="#about">About VII</a>
-    </nav>
-    <div class="nav-actions">
-      <button class="btn btn-outline" id="loginBtn">Login</button>
-      <button class="btn btn-primary" id="signupBtn">Join VII</button>
-    </div>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <div class="eyebrow"><span class="live-dot"></span> THE FUTURE OF FITNESS PROFESSIONAL IDENTITY</div>
-        <h1>YOUR CAREER.<br>YOUR IDENTITY.<br><span>YOUR LEGACY.</span></h1>
-        <p>One global identity for every verified fitness professional. Build your reputation, showcase your achievements and connect with the world.</p>
-        <div class="hero-actions">
-          <button class="btn btn-primary btn-large" id="heroJoin">BECOME A VII TRAINER ↗</button>
-          <a class="btn btn-outline btn-large" href="#directory">EXPLORE TRAINERS</a>
-        </div>
-        <div class="hero-note">ONE PROFESSIONAL. ONE PERMANENT ID. WORLDWIDE.</div>
-      </div>
-      <div class="hero-visual">
-        <div class="identity-card">
-          <div class="identity-top"><span>VII / VERIFIED IDENTITY</span><span class="verified">● VERIFIED</span></div>
-          <div class="identity-symbol">VII</div>
-          <div class="identity-caption">GLOBAL FITNESS PROFESSIONAL</div>
-          <div class="identity-line"></div>
-          <div class="identity-bottom"><span>PERMANENT IDENTITY</span><strong>VII • WORLDWIDE</strong></div>
-        </div>
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-      </div>
-    </section>
+<header class="navbar">
+<a class="brand" href="#"><span class="brand-mark">VII</span><span class="brand-text">GLOBAL VERIFIED<br>FITNESS IDENTITY</span></a>
+<nav><a href="#directory">Find Trainers</a><a href="#challenge">90 Day Challenge</a><a href="#about">About VII</a></nav>
+<div class="nav-actions"><button class="btn" id="loginBtn">LOGIN</button><button class="btn btn-primary" id="signupBtn">JOIN VII</button></div>
+</header>
 
-    <section class="stats-strip">
-      <div><strong>01</strong><span>ONE PERMANENT ID</span></div>
-      <div><strong>GLOBAL</strong><span>CAREER RECOGNITION</span></div>
-      <div><strong>VERIFIED</strong><span>PROFESSIONAL CREDENTIALS</span></div>
-      <div><strong>90 DAYS</strong><span>REAL TRANSFORMATION</span></div>
-    </section>
+<main id="publicSite">
+<section class="hero">
+<div>
+<div class="eyebrow">THE GLOBAL FITNESS PROFESSIONAL NETWORK</div>
+<h1>YOUR CAREER.<br>YOUR IDENTITY.<br><span>YOUR LEGACY.</span></h1>
+<p>One global identity for every verified fitness professional. Build your reputation, showcase your achievements and connect with the world.</p>
+<div class="hero-actions"><button class="btn btn-primary btn-large" onclick="openAuth('signup')">BECOME A VII TRAINER ↗</button><a class="btn btn-large" href="#directory">EXPLORE TRAINERS</a></div>
+<div class="hero-note">ONE PROFESSIONAL. ONE PERMANENT ID. WORLDWIDE.</div>
+</div>
+<div class="hero-visual"><div class="orbit"></div><div class="orbit orbit-two"></div><div class="identity-card"><div class="identity-top"><span>VII / VERIFIED IDENTITY</span><span class="verified">● VERIFIED</span></div><div class="identity-symbol">VII</div><div class="identity-caption">GLOBAL FITNESS PROFESSIONAL</div><div class="identity-line"></div><div class="identity-bottom"><span>PERMANENT IDENTITY</span><strong>VII • WORLDWIDE</strong></div></div></div>
+</section>
 
-    <section class="section" id="directory">
-      <div class="section-heading">
-        <div><div class="eyebrow">GLOBAL PROFESSIONAL NETWORK</div><h2>FIND YOUR <span>TRAINER.</span></h2></div>
-        <p>Discover fitness professionals and explore their public VII identity profiles.</p>
-      </div>
-      <div class="search-bar">
-        <input id="trainerSearch" type="search" placeholder="Search by trainer name, city or speciality">
-        <button class="btn btn-primary" id="searchTrainers">SEARCH</button>
-      </div>
-      <div id="trainerResults" class="trainer-grid">
-        <div class="empty-state">Search for verified fitness professionals.</div>
-      </div>
-    </section>
+<div class="stats"><div><strong>01</strong><span>ONE PERMANENT ID</span></div><div><strong>GLOBAL</strong><span>CAREER RECOGNITION</span></div><div><strong>VERIFIED</strong><span>PROFESSIONAL CREDENTIALS</span></div><div><strong>90 DAYS</strong><span>REAL TRANSFORMATION</span></div></div>
 
-    <section class="challenge-section" id="challenge">
-      <div class="challenge-copy">
-        <div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
-        <h2>90 DAYS.<br><span>ONE TRANSFORMATION.</span></h2>
-        <p>Set your goal. Track your daily progress. Record your milestones. Build a transformation journey with your fitness professional.</p>
-        <button class="btn btn-primary btn-large" id="challengeBtn">START YOUR CHALLENGE ↗</button>
-      </div>
-      <div class="challenge-numbers">
-        <div><strong>01</strong><span>DAY 1 · BASELINE</span></div>
-        <div><strong>30</strong><span>DAY 30 · PROGRESS</span></div>
-        <div><strong>60</strong><span>DAY 60 · CONSISTENCY</span></div>
-        <div><strong>90</strong><span>DAY 90 · TRANSFORMATION</span></div>
-      </div>
-    </section>
+<section class="section" id="directory">
+<div class="section-heading"><div><div class="eyebrow">GLOBAL PROFESSIONAL NETWORK</div><h2>FIND YOUR <span>TRAINER.</span></h2></div><p>Discover fitness professionals and explore their public VII identity profiles.</p></div>
+<div class="searchbar"><input id="trainerSearch" placeholder="Search trainer name, city or speciality"><button class="btn btn-primary" onclick="searchTrainers()">SEARCH</button></div>
+<div id="trainerResults" class="grid"><div class="empty">Search for trainers in the VII network.</div></div>
+</section>
 
-    <section class="section" id="about">
-      <div class="section-heading">
-        <div><div class="eyebrow">THE VII STANDARD</div><h2>MORE THAN A <span>CERTIFICATE.</span></h2></div>
-        <p>A professional identity built around trust, verified achievements and long-term career recognition.</p>
-      </div>
-      <div class="feature-grid">
-        <article class="feature-card"><span>01</span><h3>PERMANENT IDENTITY</h3><p>Your VII identity stays with you throughout your professional career.</p></article>
-        <article class="feature-card"><span>02</span><h3>VERIFIED PROFESSIONALS</h3><p>Credential verification is separate from membership payment.</p></article>
-        <article class="feature-card"><span>03</span><h3>CAREER PORTFOLIO</h3><p>Showcase qualifications, experience, achievements and reviews.</p></article>
-        <article class="feature-card"><span>04</span><h3>CLIENT TRANSFORMATIONS</h3><p>Track progress with privacy and client consent at the centre.</p></article>
-      </div>
-    </section>
+<section class="challenge" id="challenge">
+<div><div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div><h2>90 DAYS.<br><span>ONE TRANSFORMATION.</span></h2><p>Set your goal. Track your daily progress. Record your milestones. Build a transformation journey with your fitness professional.</p><button class="btn btn-primary btn-large" onclick="openAuth('login')">START YOUR CHALLENGE ↗</button></div>
+<div class="milestones"><div class="milestone"><strong>01</strong><span>DAY 1 · BASELINE</span></div><div class="milestone"><strong>30</strong><span>DAY 30 · PROGRESS</span></div><div class="milestone"><strong>60</strong><span>DAY 60 · CONSISTENCY</span></div><div class="milestone"><strong>90</strong><span>DAY 90 · TRANSFORMATION</span></div></div>
+</section>
 
-    <section class="cta-section">
-      <div class="eyebrow">YOUR PROFESSIONAL JOURNEY STARTS HERE</div>
-      <h2>BUILD YOUR <span>GLOBAL IDENTITY.</span></h2>
-      <button class="btn btn-primary btn-large" id="bottomJoin">JOIN THE VII NETWORK ↗</button>
-    </section>
-  </main>
+<section class="section" id="about"><div class="section-heading"><div><div class="eyebrow">THE VII STANDARD</div><h2>MORE THAN A <span>CERTIFICATE.</span></h2></div><p>A professional identity built around trust, verified achievements and long-term career recognition.</p></div>
+<div class="features"><div class="feature"><b>01</b><h3>PERMANENT IDENTITY</h3><p>Your VII identity stays with you throughout your professional career.</p></div><div class="feature"><b>02</b><h3>VERIFIED PROFESSIONALS</h3><p>Credential verification is separate from membership payment.</p></div><div class="feature"><b>03</b><h3>CAREER PORTFOLIO</h3><p>Showcase qualifications, experience, achievements and reviews.</p></div><div class="feature"><b>04</b><h3>CLIENT TRANSFORMATIONS</h3><p>Track progress with privacy and client consent at the centre.</p></div></div>
+</section>
+<section class="cta"><div class="eyebrow">YOUR PROFESSIONAL JOURNEY STARTS HERE</div><h2>BUILD YOUR <span>GLOBAL IDENTITY.</span></h2><button class="btn btn-primary btn-large" onclick="openAuth('signup')">JOIN THE VII NETWORK ↗</button></section>
+</main>
 
-  <footer>
-    <a class="brand" href="#"><span class="brand-mark">VII</span><span class="brand-text">GLOBAL VERIFIED<br>FITNESS IDENTITY</span></a>
-    <p>One identity. One standard. A global fitness community.</p>
-    <span>VII · Founded and created by Raghav</span>
-  </footer>
+<footer><a class="brand" href="#"><span class="brand-mark">VII</span><span class="brand-text">GLOBAL VERIFIED<br>FITNESS IDENTITY</span></a><p>One identity. One standard. A global fitness community.</p><span>VII · Founded and created by Raghav</span></footer>
 
-  <div class="modal" id="authModal">
-    <div class="modal-card">
-      <button class="modal-close" id="closeAuth">×</button>
-      <div class="brand-mark">VII</div>
-      <h2 id="authTitle">WELCOME TO VII</h2>
-      <p id="authDescription">Sign in to your global fitness identity.</p>
-      <form id="authForm">
-        <label id="nameLabel" class="hidden">Full name</label>
-        <input id="authName" class="hidden" type="text" placeholder="Your full name">
-        <label>Email address</label>
-        <input id="authEmail" type="email" placeholder="Enter your email" required>
-        <label>Password</label>
-        <input id="authPassword" type="password" placeholder="Enter your password" required minlength="6">
-        <button class="btn btn-primary full-width" id="authSubmit" type="submit">LOGIN</button>
-      </form>
-      <button class="text-button" id="forgotPassword">Forgot password?</button>
-      <p class="auth-switch" id="authSwitch">New to VII? <button id="switchAuth">Create account</button></p>
-      <p id="authMessage" class="message"></p>
-    </div>
-  </div>
+<div class="modal" id="authModal">
+<div class="modal-card"><button class="close" onclick="closeAuth()">×</button><div class="brand-mark">VII</div><h2 id="authTitle">WELCOME TO VII</h2><p id="authDescription">Sign in to your global fitness identity.</p>
+<form id="authForm">
+<div id="nameField" class="hidden"><label>Full name</label><input id="authName" placeholder="Your full name"></div>
+<label>Email address</label><input id="authEmail" type="email" required placeholder="Enter your email">
+<label>Password</label><input id="authPassword" type="password" required minlength="6" placeholder="Enter your password">
+<button class="btn btn-primary full" id="authSubmit" style="margin-top:20px">LOGIN</button>
+</form>
+<button class="text-button" onclick="resetPassword()">Forgot password?</button>
+<p class="switch" id="authSwitch">New to VII? <button class="text-button" onclick="openAuth('signup')">Create account</button></p><p class="message" id="authMessage"></p>
+</div></div>
 
-  <section class="workspace hidden" id="workspace">
-    <div class="workspace-header">
-      <div><div class="eyebrow">VII PROFESSIONAL WORKSPACE</div><h2>YOUR DASHBOARD</h2></div>
-      <button class="btn btn-outline" id="logoutBtn">LOG OUT</button>
-    </div>
-    <div class="workspace-layout">
-      <aside class="workspace-sidebar">
-        <button class="side-link active" data-tab="overview">Overview</button>
-        <button class="side-link" data-tab="profile">My Profile</button>
-        <button class="side-link" data-tab="application">Trainer Application</button>
-        <button class="side-link" data-tab="clients">Clients</button>
-        <button class="side-link" data-tab="sessions">PT Sessions</button>
-        <button class="side-link" data-tab="programmes">Workout & Diet</button>
-        <button class="side-link" data-tab="reviews">Reviews</button>
-        <button class="side-link hidden" data-tab="admin" id="adminNav">Admin Panel</button>
-      </aside>
-      <div class="workspace-main">
-        <div class="workspace-panel" id="panel-overview">
-          <h3>WELCOME TO YOUR VII WORKSPACE</h3>
-          <p id="welcomeText">Your professional journey starts here.</p>
-          <div id="accountSummary" class="summary-grid"></div>
-        </div>
-        <div class="workspace-panel hidden" id="panel-profile">
-          <h3>MY PROFESSIONAL PROFILE</h3>
-          <form id="profileForm" class="data-form">
-            <label>Full name</label><input id="profileName" required>
-            <label>Phone</label><input id="profilePhone">
-            <label>Country</label><input id="profileCountry">
-            <label>City</label><input id="profileCity">
-            <label>Professional bio</label><textarea id="profileBio"></textarea>
-            <label>Specialisations (comma separated)</label><input id="profileSpecialisations">
-            <label>Current gym</label><input id="profileGym">
-            <label>Years of experience</label><input id="profileExperience" type="number" min="0">
-            <button class="btn btn-primary">SAVE PROFILE</button>
-          </form>
-        </div>
-        <div class="workspace-panel hidden" id="panel-application">
-          <h3>TRAINER VERIFICATION APPLICATION</h3>
-          <p>Submit your professional details for review. Membership payment does not guarantee verification.</p>
-          <form id="applicationForm" class="data-form">
-            <label>Full name</label><input id="appName" required>
-            <label>Phone</label><input id="appPhone">
-            <label>Country</label><input id="appCountry" required>
-            <label>City</label><input id="appCity" required>
-            <label>Qualification</label><input id="appQualification" required>
-            <label>Certification details</label><textarea id="appCertifications"></textarea>
-            <label>Years of experience</label><input id="appExperience" type="number" min="0">
-            <label>Professional biography</label><textarea id="appBio"></textarea>
-            <label>Specialisations (comma separated)</label><input id="appSpecialisations">
-            <button class="btn btn-primary">SUBMIT APPLICATION</button>
-          </form>
-          <p id="applicationMessage" class="message"></p>
-        </div>
-        <div class="workspace-panel hidden" id="panel-clients">
-          <h3>CLIENT MANAGEMENT</h3>
-          <form id="clientForm" class="inline-form">
-            <input id="clientName" placeholder="Client full name" required>
-            <input id="clientEmail" type="email" placeholder="Client email">
-            <input id="clientPhone" placeholder="Phone">
-            <button class="btn btn-primary">ADD CLIENT</button>
-          </form>
-          <div id="clientList"></div>
-        </div>
-        <div class="workspace-panel hidden" id="panel-sessions">
-          <h3>PERSONAL TRAINING SESSIONS</h3>
-          <form id="sessionForm" class="inline-form">
-            <select id="sessionClient" required><option value="">Select client</option></select>
-            <input id="sessionDate" type="date" required>
-            <input id="sessionDuration" type="number" placeholder="Minutes" value="60">
-            <select id="sessionStatus"><option value="completed">Completed</option><option value="scheduled">Scheduled</option><option value="cancelled">Cancelled</option></select>
-            <button class="btn btn-primary">SAVE SESSION</button>
-          </form>
-          <div id="sessionList"></div>
-        </div>
-        <div class="workspace-panel hidden" id="panel-programmes">
-          <h3>WORKOUT PROGRAMME</h3>
-          <form id="workoutForm" class="data-form">
-            <label>Client</label><select id="workoutClient" required><option value="">Select client</option></select>
-            <label>Programme title</label><input id="workoutTitle" required>
-            <label>Description</label><textarea id="workoutDescription"></textarea>
-            <label>Start date</label><input id="workoutStart" type="date">
-            <label>End date</label><input id="workoutEnd" type="date">
-            <button class="btn btn-primary">SAVE WORKOUT</button>
-          </form>
-          <div class="divider"></div>
-          <h3>DIET PLAN</h3>
-          <form id="dietForm" class="data-form">
-            <label>Client</label><select id="dietClient" required><option value="">Select client</option></select>
-            <label>Plan title</label><input id="dietTitle" required>
-            <label>Daily calorie target</label><input id="dietCalories" type="number">
-            <label>Protein target (g)</label><input id="dietProtein" type="number">
-            <label>Plan details</label><textarea id="dietDetails"></textarea>
-            <button class="btn btn-primary">SAVE DIET PLAN</button>
-          </form>
-        </div>
-        <div class="workspace-panel hidden" id="panel-reviews">
-          <h3>PROFESSIONAL REVIEWS</h3>
-          <div id="reviewList"></div>
-        </div>
-        <div class="workspace-panel hidden" id="panel-admin">
-          <h3>GLOBAL ADMINISTRATION</h3>
-          <p>Restricted to authorised VII administrators.</p>
-          <div id="adminApplications"></div>
-          <div id="adminActivity"></div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="workspace hidden" id="workspace">
+<div class="workspace-head"><div><div class="eyebrow">VII PROFESSIONAL WORKSPACE</div><h2>YOUR DASHBOARD</h2></div><button class="btn" onclick="logout()">LOG OUT</button></div>
+<div class="layout">
+<aside class="sidebar">
+<button class="side active" data-tab="overview">Overview</button>
+<button class="side" data-tab="profile">My Profile</button>
+<button class="side" data-tab="application">Trainer Application</button>
+<button class="side" data-tab="clients">Clients</button>
+<button class="side" data-tab="sessions">PT Sessions</button>
+<button class="side" data-tab="programmes">Workout & Diet</button>
+<button class="side" data-tab="challengePanel">90 Day Challenge</button>
+<button class="side" data-tab="reviews">Reviews</button>
+<button class="side hidden" id="adminNav" data-tab="admin">Admin Panel</button>
+</aside>
+<div>
+<div class="panel" id="panel-overview"><h3>WELCOME TO YOUR VII WORKSPACE</h3><p id="welcomeText">Your professional journey starts here.</p><div id="accountSummary" class="summary"></div></div>
 
-  <div id="toast" class="toast"></div>
+<div class="panel hidden" id="panel-profile"><h3>MY PROFESSIONAL PROFILE</h3>
+<form id="profileForm" class="formgrid">
+<div><label>Full name</label><input id="profileName" required></div><div><label>Phone</label><input id="profilePhone"></div>
+<div><label>Country</label><input id="profileCountry"></div><div><label>City</label><input id="profileCity"></div>
+<div class="wide"><label>Professional bio</label><textarea id="profileBio"></textarea></div>
+<div class="wide"><label>Specialisations (comma separated)</label><input id="profileSpecialisations"></div>
+<div><label>Current gym</label><input id="profileGym"></div><div><label>Years of experience</label><input id="profileExperience" type="number" min="0"></div>
+<div class="wide"><button class="btn btn-primary">SAVE PROFILE</button></div>
+</form><p id="profileMessage" class="message"></p></div>
+
+<div class="panel hidden" id="panel-application"><h3>TRAINER VERIFICATION APPLICATION</h3><p>Submit your professional details for review. Membership payment does not guarantee verification.</p>
+<form id="applicationForm" class="formgrid">
+<div><label>Full name</label><input id="appName" required></div><div><label>Phone</label><input id="appPhone"></div>
+<div><label>Country</label><input id="appCountry" required></div><div><label>City</label><input id="appCity" required></div>
+<div class="wide"><label>Qualification</label><input id="appQualification" required></div>
+<div class="wide"><label>Certification details</label><textarea id="appCertifications"></textarea></div>
+<div><label>Years of experience</label><input id="appExperience" type="number" min="0"></div>
+<div class="wide"><label>Professional biography</label><textarea id="appBio"></textarea></div>
+<div class="wide"><label>Specialisations (comma separated)</label><input id="appSpecialisations"></div>
+<div class="wide"><button class="btn btn-primary">SUBMIT APPLICATION</button></div>
+</form><p id="applicationMessage" class="message"></p></div>
+
+<div class="panel hidden" id="panel-clients"><h3>CLIENT MANAGEMENT</h3>
+<form id="clientForm" class="formgrid"><div><label>Client name</label><input id="clientName" required></div><div><label>Client email</label><input id="clientEmail" type="email"></div><div><label>Phone</label><input id="clientPhone"></div><div style="align-self:end"><button class="btn btn-primary">ADD CLIENT</button></div></form><div id="clientList"></div></div>
+
+<div class="panel hidden" id="panel-sessions"><h3>PERSONAL TRAINING SESSIONS</h3>
+<form id="sessionForm" class="formgrid"><div><label>Client</label><select id="sessionClient" required><option value="">Select client</option></select></div><div><label>Date</label><input id="sessionDate" type="date" required></div><div><label>Duration (minutes)</label><input id="sessionDuration" type="number" value="60"></div><div><label>Status</label><select id="sessionStatus"><option value="completed">Completed</option><option value="scheduled">Scheduled</option><option value="cancelled">Cancelled</option></select></div><div class="wide"><button class="btn btn-primary">SAVE SESSION</button></div></form><div id="sessionList"></div></div>
+
+<div class="panel hidden" id="panel-programmes"><h3>WORKOUT PROGRAMME</h3>
+<form id="workoutForm" class="formgrid"><div class="wide"><label>Client</label><select id="workoutClient" required><option value="">Select client</option></select></div><div class="wide"><label>Programme title</label><input id="workoutTitle" required></div><div class="wide"><label>Description</label><textarea id="workoutDescription"></textarea></div><div><label>Start date</label><input id="workoutStart" type="date"></div><div><label>End date</label><input id="workoutEnd" type="date"></div><div class="wide"><button class="btn btn-primary">SAVE WORKOUT</button></div></form>
+<hr style="border-color:var(--border);margin:30px 0"><h3>DIET PLAN</h3>
+<form id="dietForm" class="formgrid"><div class="wide"><label>Client</label><select id="dietClient" required><option value="">Select client</option></select></div><div class="wide"><label>Plan title</label><input id="dietTitle" required></div><div><label>Daily calorie target</label><input id="dietCalories" type="number"></div><div><label>Protein target (g)</label><input id="dietProtein" type="number"></div><div class="wide"><label>Plan details</label><textarea id="dietDetails"></textarea></div><div class="wide"><button class="btn btn-primary">SAVE DIET PLAN</button></div></form></div>
+
+<div class="panel hidden" id="panel-challengePanel"><h3>90 DAY TRANSFORMATION</h3><p>Start a challenge and record daily progress. Avoid entering sensitive personal details on shared devices.</p><button class="btn btn-primary" onclick="startChallenge()">START 90-DAY CHALLENGE</button>
+<form id="dailyForm" class="formgrid" style="margin-top:25px"><div><label>Today's weight (kg)</label><input id="dailyWeight" type="number" step=".1"></div><div><label>Water (litres)</label><input id="dailyWater" type="number" step=".1"></div><div><label>Workout completed?</label><select id="dailyWorkout"><option value="true">Yes</option><option value="false">No</option></select></div><div><label>Notes</label><input id="dailyNotes"></div><div class="wide"><button class="btn btn-primary">SAVE DAILY LOG</button></div></form><div id="challengeInfo"></div><p id="challengeMessage" class="message"></p></div>
+
+<div class="panel hidden" id="panel-reviews"><h3>PROFESSIONAL REVIEWS</h3><div id="reviewList"><div class="empty">Reviews will appear here when available.</div></div></div>
+
+<div class="panel hidden" id="panel-admin"><h3>GLOBAL ADMINISTRATION</h3><p>Restricted to authorised VII administrators. Review applications and platform activity.</p><h3>TRAINER APPLICATIONS</h3><div id="adminApplications"></div><h3>ADMIN ACTIVITY</h3><div id="adminActivity"></div></div>
+</div></div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* VII SUPABASE CONFIGURATION */
+const SUPABASE_URL="https://htfgqzngcwieaudnsbyn.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_eBdUkTZ5H6yuHtRBcec-vA_SITVIfaw";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+
+let currentUser=null;
+let currentProfile=null;
+let currentTrainer=null;
+let clients=[];
+let activeChallenge=null;
+let authMode="login";
+
+const $=id=>document.getElementById(id);
+const val=id=>$(id)?.value?.trim()||"";
+const setMessage=(id,msg)=>{if($(id))$(id).textContent=msg};
+const safe=(value)=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",3500)}
+function showError(error){console.error(error);toast(error?.message||"Something went wrong. Please try again.")}
+
+function openAuth(mode="login"){
+ authMode=mode;
+ $("authModal").classList.add("open");
+ $("authTitle").textContent=mode==="signup"?"CREATE YOUR VII ACCOUNT":"WELCOME TO VII";
+ $("authDescription").textContent=mode==="signup"?"Start your global fitness identity.":"Sign in to your global fitness identity.";
+ $("nameField").classList.toggle("hidden",mode!=="signup");
+ $("authName").required=mode==="signup";
+ $("authSubmit").textContent=mode==="signup"?"CREATE ACCOUNT":"LOGIN";
+ $("authSwitch").innerHTML=mode==="signup"?'Already registered? <button class="text-button" type="button" onclick="openAuth(\\'login\\')">Login</button>':'New to VII? <button class="text-button" type="button" onclick="openAuth(\\'signup\\')">Create account</button>';
+ setMessage("authMessage","");
+}
+function closeAuth(){$("authModal").classList.remove("open")}
+$("loginBtn").onclick=()=>openAuth("login");
+$("signupBtn").onclick=()=>openAuth("signup");
+
+$("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const email=val("authEmail"),password=$("authPassword").value;
+ setMessage("authMessage","Please wait...");
+ try{
+  let result;
+  if(authMode==="signup"){
+   result=await db.auth.signUp({email,password,options:{data:{full_name:val("authName")}}});
+   if(result.error)throw result.error;
+   setMessage("authMessage","Account created. Check your email if confirmation is enabled.");
+   if(result.data.session){currentUser=result.data.user;closeAuth();await loadWorkspace()}
+  }else{
+   result=await db.auth.signInWithPassword({email,password});
+   if(result.error)throw result.error;
+   currentUser=result.data.user;closeAuth();await loadWorkspace();
+  }
+ }catch(err){setMessage("authMessage",err.message)}
+});
+
+async function resetPassword(){
+ const email=val("authEmail");
+ if(!email)return setMessage("authMessage","Enter your email address first.");
+ const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin});
+ setMessage("authMessage",error?error.message:"Password reset email requested. Check your inbox.");
+}
+async function logout(){
+ await db.auth.signOut();currentUser=null;currentProfile=null;currentTrainer=null;
+ $("workspace").classList.add("hidden");$("publicSite").classList.remove("hidden");toast("Logged out successfully.");
+}
+
+async function loadWorkspace(){
+ $("publicSite").classList.add("hidden");$("workspace").classList.remove("hidden");
+ $("welcomeText").textContent="Signed in as "+currentUser.email;
+ const {data:profile,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
+ if(error)console.warn("Profile load:",error.message);
+ currentProfile=profile||{};
+ if(!profile){
+  const {error:insertError}=await db.from("profiles").insert({id:currentUser.id,email:currentUser.email,full_name:currentUser.user_metadata?.full_name||""});
+  if(insertError)console.warn("Profile creation:",insertError.message);
+ }
+ $("profileName").value=currentProfile.full_name||currentUser.user_metadata?.full_name||"";
+ $("profilePhone").value=currentProfile.phone||"";
+ $("profileCountry").value=currentProfile.country||"";
+ $("profileCity").value=currentProfile.city||"";
+ $("profileBio").value="";
+ $("profileSpecialisations").value="";
+ $("profileGym").value="";
+ $("profileExperience").value="";
+ const {data:trainer}=await db.from("trainer_profiles").select("*").eq("user_id",currentUser.id).maybeSingle();
+ currentTrainer=trainer||null;
+ const isAdmin=currentProfile.role==="admin";
+ $("adminNav").classList.toggle("hidden",!isAdmin);
+ $("accountSummary").innerHTML=`
+ <div class="card"><strong>${safe(currentProfile.role||"member")}</strong><p>ACCOUNT ROLE</p></div>
+ <div class="card"><strong>${safe(currentTrainer?.vii_id||currentTrainer?.vii_trainer_id||"Pending")}</strong><p>VII ID</p></div>
+ <div class="card"><strong>${safe(currentTrainer?.verification_status||"Not verified")}</strong><p>VERIFICATION</p></div>`;
+ await loadClients();
+ await loadReviews();
+ if(isAdmin)await loadAdmin();
+}
+
+document.querySelectorAll(".side").forEach(button=>button.addEventListener("click",()=>{
+ document.querySelectorAll(".side").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ document.querySelectorAll(".workspace .panel").forEach(p=>p.classList.add("hidden"));
+ $("panel-"+button.dataset.tab).classList.remove("hidden");
+ if(button.dataset.tab==="sessions")loadSessions();
+}));
+
+$("profileForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const updates={full_name:val("profileName"),phone:val("profilePhone"),country:val("profileCountry"),city:val("profileCity")};
+ const {error}=await db.from("profiles").update(updates).eq("id",currentUser.id);
+ if(error)return setMessage("profileMessage",error.message);
+ if(currentTrainer){
+  const {error:trainerError}=await db.from("trainer_profiles").update({
+   full_name:updates.full_name,bio:val("profileBio"),biography:val("profileBio"),
+   country:updates.country,city:updates.city,current_gym:val("profileGym"),
+   experience_years:Number(val("profileExperience")||0),
+   specializations:val("profileSpecialisations").split(",").map(x=>x.trim()).filter(Boolean),
+   specialisations:val("profileSpecialisations").split(",").map(x=>x.trim()).filter(Boolean)
+  }).eq("user_id",currentUser.id);
+  if(trainerError)return setMessage("profileMessage","Basic profile saved. Trainer profile: "+trainerError.message);
+ }
+ setMessage("profileMessage","Profile saved.");
+});
+
+$("applicationForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const record={
+  user_id:currentUser.id,full_name:val("appName"),phone:val("appPhone"),
+  email:currentUser.email,country:val("appCountry"),city:val("appCity"),
+  qualification:val("appQualification"),certification_details:val("appCertifications"),
+  experience_years:Number(val("appExperience")||0),experience_description:val("appBio"),
+  biography:val("appBio"),
+  specialisations:val("appSpecialisations").split(",").map(x=>x.trim()).filter(Boolean),
+  application_status:"pending"
+ };
+ const {error}=await db.from("trainer_applications").insert(record);
+ setMessage("applicationMessage",error?error.message:"Application submitted successfully. Await admin review.");
+});
+
+async function loadClients(){
+ const {data,error}=await db.from("clients").select("*").eq("trainer_id",currentUser.id).order("created_at",{ascending:false});
+ if(error){$("clientList").innerHTML='<div class="empty">'+safe(error.message)+'</div>';clients=[];return}
+ clients=data||[];
+ $("clientList").innerHTML=clients.length?clients.map(c=>`<div class="list-item"><b>${safe(c.full_name)}</b><small>${safe(c.email||"No email")} · ${safe(c.phone||"No phone")} · ${safe(c.client_status||"active")}</small></div>`).join(""):'<div class="empty">No clients added yet.</div>';
+ ["sessionClient","workoutClient","dietClient"].forEach(id=>{
+  $(id).innerHTML='<option value="">Select client</option>'+clients.map(c=>`<option value="${safe(c.id)}">${safe(c.full_name)}</option>`).join("");
+ });
+}
+$("clientForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const {error}=await db.from("clients").insert({trainer_id:currentUser.id,user_id:null,full_name:val("clientName"),email:val("clientEmail")||null,phone:val("clientPhone"),client_status:"active"});
+ if(error)return showError(error);
+ $("clientForm").reset();await loadClients();toast("Client added.");
+});
+
+$("sessionForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const {error}=await db.from("pt_sessions").insert({
+  trainer_id:currentUser.id,client_id:val("sessionClient"),
+  session_date:val("sessionDate"),duration_minutes:Number(val("sessionDuration")||60),
+  session_status:val("sessionStatus")
+ });
+ if(error)return showError(error);
+ $("sessionForm").reset();await loadSessions();toast("Session saved.");
+});
+async function loadSessions(){
+ const {data,error}=await db.from("pt_sessions").select("*,clients(full_name)").eq("trainer_id",currentUser.id).order("session_date",{ascending:false});
+ if(error){$("sessionList").innerHTML='<div class="empty">'+safe(error.message)+'</div>';return}
+ $("sessionList").innerHTML=(data||[]).map(s=>`<div class="list-item"><b>${safe(s.clients?.full_name||"Client")}</b><small>${safe(s.session_date)} · ${safe(s.duration_minutes)} min · ${safe(s.session_status)}</small></div>`).join("")||'<div class="empty">No sessions recorded.</div>';
+}
+
+$("workoutForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const {error}=await db.from("workout_programmes").insert({
+  trainer_id:currentUser.id,client_id:val("workoutClient"),title:val("workoutTitle"),
+  description:val("workoutDescription"),start_date:val("workoutStart")||null,end_date:val("workoutEnd")||null
+ });
+ if(error)return showError(error);
+ $("workoutForm").reset();toast("Workout programme saved.");
+});
+$("dietForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const {error}=await db.from("diet_plans").insert({
+  trainer_id:currentUser.id,user_id:null,client_id:val("dietClient"),
+  plan_title:val("dietTitle"),calorie_target:Number(val("dietCalories")||0),
+  protein_target_g:Number(val("dietProtein")||0),notes:val("dietDetails"),details:{notes:val("dietDetails")},is_active:true
+ });
+ if(error)return showError(error);
+ $("dietForm").reset();toast("Diet plan saved.");
+});
+
+async function startChallenge(){
+ const {data,error}=await db.from("vii_challenge_entries").insert({
+  user_id:currentUser.id,start_date:new Date().toISOString().slice(0,10),status:"active"
+ }).select().single();
+ if(error)return setMessage("challengeMessage",error.message);
+ activeChallenge=data;
+ $("challengeInfo").textContent="Your challenge has started.";
+ toast("90-day challenge started.");
+}
+$("dailyForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!activeChallenge){
+  const {data,error}=await db.from("vii_challenge_entries").select("*").eq("user_id",currentUser.id).eq("status","active").order("created_at",{ascending:false}).limit(1).maybeSingle();
+  if(error)return setMessage("challengeMessage",error.message);
+  activeChallenge=data;
+ }
+ if(!activeChallenge)return setMessage("challengeMessage","Start your challenge first.");
+ const {error}=await db.from("vii_challenge_daily_logs").insert({
+  challenge_id:activeChallenge.id,user_id:currentUser.id,
+  log_date:new Date().toISOString().slice(0,10),
+  weight_kg:Number(val("dailyWeight")||0)||null,
+  water_litres:Number(val("dailyWater")||0)||null,
+  workout_completed:val("dailyWorkout")==="true",notes:val("dailyNotes")
+ });
+ setMessage("challengeMessage",error?error.message:"Daily progress saved.");
+});
+
+async function loadReviews(){
+ const {data,error}=await db.from("vii_trainer_reviews").select("*").eq("status","approved").limit(30);
+ if(error){$("reviewList").innerHTML='<div class="empty">Reviews unavailable: '+safe(error.message)+'</div>';return}
+ $("reviewList").innerHTML=(data||[]).map(r=>`<div class="list-item"><b>${safe(r.rating||"")} ★</b><small>${safe(r.review_text||r.comment||"Review")}</small></div>`).join("")||'<div class="empty">No published reviews yet.</div>';
+}
+
+async function loadAdmin(){
+ const {data,error}=await db.from("trainer_applications").select("*").order("submitted_at",{ascending:false}).limit(50);
+ $("adminApplications").innerHTML=error?'<div class="empty">'+safe(error.message)+'</div>':(data||[]).map(a=>`<div class="list-item"><b>${safe(a.full_name)}</b><small>${safe(a.email)} · ${safe(a.city)}, ${safe(a.country)} · ${safe(a.application_status)}</small></div>`).join("")||'<div class="empty">No applications found.</div>';
+ const {data:logs,error:logError}=await db.from("vii_admin_activity_logs").select("*").order("created_at",{ascending:false}).limit(20);
+ $("adminActivity").innerHTML=logError?'<div class="empty">'+safe(logError.message)+'</div>':(logs||[]).map(l=>`<div class="list-item">${safe(l.action_type||l.action||"Activity")}<small>${safe(l.created_at||"")}</small></div>`).join("")||'<div class="empty">No activity logs.</div>';
+}
+
+async function searchTrainers(){
+ const query=val("trainerSearch");
+ $("trainerResults").innerHTML='<div class="empty">Searching VII network...</div>';
+ let request=db.from("vii_public_trainer_directory").select("*").limit(30);
+ if(query)request=request.or(`full_name.ilike.%${query}%,city.ilike.%${query}%,country.ilike.%${query}%`);
+ const {data,error}=await request;
+ if(error){$("trainerResults").innerHTML='<div class="empty">Trainer directory unavailable: '+safe(error.message)+'. Check the public directory view and its permissions.</div>';return}
+ $("trainerResults").innerHTML=(data||[]).map(t=>`
+ <article class="card">
+ <div class="tag">${safe(t.verification_status||"VII PROFESSIONAL")}</div>
+ <h3>${safe(t.full_name||"VII Trainer")}</h3>
+ <p>${safe(t.city||"")} ${safe(t.country||"")}</p>
+ <p>${safe(t.public_bio||t.bio||"Fitness professional")}</p>
+ <p>${safe((t.public_specialisations||t.specialisations||[]).join(", "))}</p>
+ <p><b>${safe(t.vii_id||t.vii_trainer_id||"VII ID pending")}</b></p>
+ </article>`).join("")||'<div class="empty">No public trainers found. Try another search.</div>';
+}
+$("trainerSearch").addEventListener("keydown",e=>{if(e.key==="Enter")searchTrainers()});
+
+document.querySelectorAll(".side").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.tab==="challengePanel")loadActiveChallenge()}));
+async function loadActiveChallenge(){
+ const {data,error}=await db.from("vii_challenge_entries").select("*").eq("user_id",currentUser.id).eq("status","active").order("created_at",{ascending:false}).limit(1).maybeSingle();
+ if(error){setMessage("challengeMessage",error.message);return}
+ activeChallenge=data;
+ $("challengeInfo").textContent=data?"Active challenge started "+data.start_date:"No active challenge. Start when you are ready.";
+}
+
+db.auth.getSession().then(async({data,error})=>{
+ if(error)console.error(error);
+ if(data.session){currentUser=data.session.user;await loadWorkspace()}
+});
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT"){currentUser=null}
+});
+</script>
 </body>
 </html>
