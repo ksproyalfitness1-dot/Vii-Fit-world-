@@ -1,80 +1,1071 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VII — Global Verified Trainer Identity</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10110e">
+<title>VII — Global Verified Fitness Professional Network</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--carbon:#070708;--charcoal:#111214;--bone:#F8F8F6;--lime:#D4FF00;--gold:#F5B942;--titanium:#8E9299}*{box-sizing:border-box}body{background:var(--carbon);color:var(--bone);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh;overflow-x:hidden;background-image:radial-gradient(ellipse 65% 40% at 15% 10%,rgba(212,255,0,.06),transparent 65%),radial-gradient(ellipse 55% 35% at 85% 20%,rgba(245,185,66,.05),transparent 60%),linear-gradient(rgba(248,248,246,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(248,248,246,.025) 1px,transparent 1px);background-size:100% 100%,100% 100%,48px 48px,48px 48px}.font-editorial{font-family:'Bebas Neue',sans-serif}.font-display{font-family:'Space Grotesk',sans-serif}.font-mono{font-family:'JetBrains Mono',monospace}.text-stroke-lime{color:transparent;-webkit-text-stroke:1.5px var(--lime)}.hero-bg{background-image:linear-gradient(180deg,rgba(7,7,8,.88),rgba(7,7,8,.58) 45%,rgba(7,7,8,.98)),radial-gradient(circle at 75% 30%,rgba(212,255,0,.14),transparent 45%),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85');background-size:cover;background-position:center}.glass-surface{background:rgba(17,18,20,.82);backdrop-filter:blur(18px);border:1px solid rgba(248,248,246,.09)}input,select,textarea{color-scheme:dark}.field{width:100%;padding:12px 14px;border-radius:12px;background:#070708;border:1px solid rgba(255,255,255,.15);color:white;font-size:13px;outline:none}.field:focus{border-color:var(--lime)}.btn{padding:11px 18px;border-radius:999px;background:var(--lime);color:#070708;font-size:12px;font-weight:800;text-transform:uppercase}.btn2{padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#eee;font-size:12px;font-weight:700}.muted{color:#8E9299}.card{background:rgba(17,18,20,.82);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:22px}.tag{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#D4FF00;font-weight:800}.hidden{display:none!important}@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.animate{animation:up .35s ease}
-</style></head>
-<body class="pb-16 selection:bg-[#D4FF00] selection:text-black">
-<header class="fixed top-3 left-0 right-0 z-40 px-3 sm:px-6"><nav class="max-w-6xl mx-auto glass-surface rounded-full px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-2xl">
-<button onclick="showTab('search')" class="flex items-center gap-2.5"><span class="w-9 h-9 rounded-full bg-[#D4FF00] text-black font-editorial text-2xl grid place-items-center">VII</span><span class="text-left leading-tight"><b class="font-display text-base tracking-wide">VII</b><small class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[.13em] text-[#D4FF00]">Global Verified Trainer Identity</small></span></button>
-<div id="navTabs" class="flex flex-wrap items-center gap-1"><button id="tabSearch" onclick="showTab('search')" class="btn">Discover Trainers</button><button id="tabClient" onclick="showTab('client')" class="btn2">90-Day Transformation</button><button id="tabTrainer" onclick="showTab('trainer')" class="btn2 hidden">Trainer Command Center</button><button id="tabAdmin" onclick="showTab('admin')" class="btn2 hidden">Verification Control</button></div>
-<div id="navAuth" class="flex items-center gap-2"><button class="btn2" onclick="showAuth('login')">🔐 Trainer Login</button><button class="btn" onclick="showAuth('signup')">Become a Verified Trainer</button></div>
-<div id="navUser" class="hidden items-center gap-2"><span id="userLabel" class="hidden sm:inline text-[10px] muted max-w-32 truncate"></span><button onclick="logout()" class="btn2">Sign Out</button></div>
-</nav></header>
-<main id="app" class="w-full"></main>
-<footer class="max-w-6xl mx-auto px-4 sm:px-6 mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#8E9299]">
-  <div class="flex items-center gap-2"><span class="font-editorial text-xl tracking-widest text-white">VII</span><span class="text-white/20">|</span><span>The Global Standard for Verified Fitness Professionals</span></div>
-  <p>© <span id="year"></span> VII — Global Verified Trainer Identity</p>
-  <p class="text-[#D4FF00]">Founder &amp; Creator — Raghav</p>
+:root {
+  --bg:#10110e;
+  --panel:#191b16;
+  --lime:#d4ff00;
+  --gold:#c9a85b;
+  --text:#f4f5ee;
+  --muted:#a5aa9a;
+  --line:#34382d;
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+}
+
+button,input,textarea { font:inherit; }
+
+a { color:inherit;text-decoration:none; }
+
+.hidden { display:none!important; }
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  height:76px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#10110eef;
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid #ffffff16;
+}
+
+.logo {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:42px;
+  font-weight:900;
+  color:var(--lime);
+  letter-spacing:-4px;
+}
+
+.logo small {
+  display:inline-block;
+  margin-left:10px;
+  color:white;
+  font-family:'DM Sans',sans-serif;
+  font-size:9px;
+  letter-spacing:2px;
+  line-height:1.5;
+}
+
+nav {
+  display:flex;
+  gap:25px;
+  align-items:center;
+}
+
+nav a {
+  font-size:12px;
+  color:#ddd;
+}
+
+nav a:hover { color:var(--lime); }
+
+button,.btn {
+  cursor:pointer;
+  border:0;
+  border-radius:4px;
+  padding:13px 19px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.primary {
+  background:var(--lime);
+  color:#111;
+}
+
+.secondary {
+  background:transparent;
+  color:white;
+  border:1px solid #656d4e;
+}
+
+.hero {
+  min-height:680px;
+  padding:80px 8%;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:45px;
+  background:
+    radial-gradient(ellipse at 80% 40%,#38431b 0%,transparent 42%),
+    linear-gradient(120deg,#10110e,#171a11);
+}
+
+.eyebrow {
+  color:var(--lime);
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:800;
+}
+
+h1,h2,h3 {
+  font-family:'Barlow Condensed',sans-serif;
+  margin:0;
+  line-height:.95;
+}
+
+h1 {
+  font-size:clamp(70px,10vw,125px);
+  margin:25px 0;
+  font-weight:900;
+}
+
+h1 em,h2 em { color:var(--lime);font-style:normal; }
+
+.hero p {
+  max-width:520px;
+  color:var(--muted);
+  line-height:1.8;
+  font-size:14px;
+}
+
+.hero-buttons {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+
+.hero-art {
+  height:430px;
+  display:grid;
+  place-items:center;
+  position:relative;
+  overflow:hidden;
+  border:1px solid #ffffff18;
+  background:linear-gradient(145deg,#282e1c,#13150f);
+}
+
+.hero-art:before,.hero-art:after {
+  content:"";
+  position:absolute;
+  width:340px;
+  height:340px;
+  border:1px solid #d4ff0035;
+  border-radius:50%;
+}
+
+.hero-art:after {
+  width:430px;
+  height:430px;
+  border-color:#ffffff18;
+}
+
+.hero-vii {
+  z-index:2;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(150px,22vw,260px);
+  font-weight:900;
+  letter-spacing:-25px;
+  color:#fff;
+}
+
+.hero-vii span { color:var(--lime); }
+
+.art-label {
+  position:absolute;
+  z-index:3;
+  color:var(--lime);
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+.art-label.top { top:25px;left:25px; }
+.art-label.bottom { bottom:25px;right:25px; }
+
+.ticker {
+  background:var(--lime);
+  color:#111;
+  display:flex;
+  justify-content:space-around;
+  flex-wrap:wrap;
+  gap:20px;
+  padding:20px;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+section.content {
+  padding:95px 8%;
+}
+
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  margin-bottom:30px;
+}
+
+h2 {
+  font-size:clamp(48px,7vw,80px);
+  margin:15px 0;
+}
+
+.muted {
+  color:var(--muted);
+  line-height:1.7;
+  font-size:13px;
+}
+
+.searchbar {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr auto;
+  gap:10px;
+  margin:30px 0;
+}
+
+input,textarea {
+  width:100%;
+  background:#10120e;
+  border:1px solid var(--line);
+  padding:14px;
+  color:white;
+  border-radius:4px;
+  outline:none;
+}
+
+input:focus,textarea:focus {
+  border-color:var(--lime);
+}
+
+.trainer-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.card {
+  background:linear-gradient(145deg,#20231b,#151711);
+  border:1px solid var(--line);
+  padding:24px;
+  border-radius:10px;
+}
+
+.card h3 {
+  font-size:28px;
+  margin:12px 0;
+}
+
+.trainer-id {
+  color:var(--lime);
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.verified {
+  color:var(--lime);
+  font-size:10px;
+  font-weight:800;
+}
+
+.application-layout {
+  display:grid;
+  grid-template-columns:1fr 1.1fr;
+  gap:65px;
+  align-items:start;
+}
+
+.form {
+  display:grid;
+  gap:13px;
+}
+
+.form label {
+  display:grid;
+  gap:7px;
+  font-size:11px;
+  color:#ddd;
+}
+
+.form h3 {
+  font-size:32px;
+}
+
+.two {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.status {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin:30px 0;
+}
+
+.stat {
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:22px;
+  border-radius:8px;
+}
+
+.stat strong {
+  display:block;
+  color:var(--lime);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:40px;
+}
+
+.stat span {
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:1px;
+}
+
+footer {
+  border-top:1px solid var(--line);
+  padding:40px 8%;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:20px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.modal {
+  position:fixed;
+  inset:0;
+  background:#000d;
+  z-index:200;
+  display:grid;
+  place-items:center;
+  padding:20px;
+}
+
+.modal-box {
+  position:relative;
+  background:#1b1e17;
+  border:1px solid #555d42;
+  padding:32px;
+  width:min(430px,100%);
+  border-radius:10px;
+}
+
+.close {
+  position:absolute;
+  top:12px;
+  right:15px;
+  background:none;
+  color:white;
+  font-size:25px;
+  padding:5px;
+}
+
+.tabs {
+  display:flex;
+  gap:20px;
+  margin:25px 0;
+}
+
+.tabs button {
+  background:none;
+  color:var(--muted);
+  padding:10px 0;
+}
+
+.tabs button.active {
+  color:var(--lime);
+  border-bottom:2px solid var(--lime);
+}
+
+.admin-list {
+  display:grid;
+  gap:12px;
+}
+
+@media(max-width:850px) {
+  nav { display:none; }
+  .hero { grid-template-columns:1fr;padding:65px 7%; }
+  .hero-art { height:300px; }
+  .application-layout { grid-template-columns:1fr;gap:30px; }
+  .trainer-grid { grid-template-columns:repeat(2,1fr); }
+  .stats { grid-template-columns:repeat(2,1fr); }
+  .searchbar { grid-template-columns:1fr 1fr; }
+  .searchbar input:first-child { grid-column:span 2; }
+}
+
+@media(max-width:520px) {
+  .hero { min-height:auto; }
+  .hero-art { height:240px; }
+  .trainer-grid { grid-template-columns:1fr; }
+  .section-head { align-items:start;flex-direction:column; }
+  .two { grid-template-columns:1fr; }
+  .searchbar { grid-template-columns:1fr; }
+  .searchbar input:first-child { grid-column:auto; }
+  .stats { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#home" class="logo">VII<small>GLOBAL VERIFIED<br>FITNESS NETWORK</small></a>
+
+  <nav>
+    <a href="#directory">Find Trainers</a>
+    <a href="#apply">Become Verified</a>
+    <a href="#dashboard">Dashboard</a>
+  </nav>
+
+  <div>
+    <span id="user-label" class="muted">Guest</span>
+    <button id="login-open" class="secondary">LOGIN</button>
+    <button id="logout-btn" class="secondary hidden">LOGOUT</button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">✳ THE GLOBAL FITNESS STANDARD</div>
+
+    <h1>
+      TRAINING<br>
+      BUILDS<br>
+      <em>LEGACY.</em>
+    </h1>
+
+    <p>
+      One identity. Verified professionals.
+      A stronger global fitness community.
+      Discover qualified fitness professionals,
+      build your career and transform your fitness journey with VII.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#directory"><button class="primary">EXPLORE TRAINERS ↗</button></a>
+      <a href="#apply"><button class="secondary">BECOME A VII TRAINER</button></a>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <div class="art-label top">IDENTITY / GLOBAL 001</div>
+    <div class="hero-vii">VII<span>.</span></div>
+    <div class="art-label bottom">VERIFY YOUR VALUE</div>
+  </div>
+</section>
+
+<div class="ticker">
+  <span>VERIFY YOUR CREDENTIALS</span>
+  <span>✳</span>
+  <span>BUILD YOUR CAREER</span>
+  <span>✳</span>
+  <span>GROW WITHOUT BORDERS</span>
+  <span>✳</span>
+  <span>VII GLOBAL NETWORK</span>
+</div>
+
+<section class="content" id="directory">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">THE VII NETWORK</div>
+      <h2>FIND YOUR <em>TRAINER.</em></h2>
+      <p class="muted">Discover public profiles of verified fitness professionals.</p>
+    </div>
+    <button class="secondary" id="refresh-directory">REFRESH ↻</button>
+  </div>
+
+  <div class="searchbar">
+    <input id="trainer-search" placeholder="Search name, specialty or VII ID">
+    <input id="country-filter" placeholder="Country">
+    <input id="city-filter" placeholder="City">
+    <button class="primary" id="search-btn">SEARCH</button>
+  </div>
+
+  <div class="status" id="directory-status"></div>
+  <div class="trainer-grid" id="trainer-grid"></div>
+</section>
+
+<section class="content" id="apply">
+  <div class="application-layout">
+    <div>
+      <div class="eyebrow">YOUR CAREER. YOUR IDENTITY.</div>
+      <h2>MAKE YOUR<br>MARK WITH <em>VII.</em></h2>
+      <p class="muted">
+        Apply to join the global network of fitness professionals.
+        Your credentials will be reviewed independently by the VII administration team.
+      </p>
+
+      <p>✓ Permanent VII professional identity</p>
+      <p>✓ Global trainer directory</p>
+      <p>✓ Professional career profile</p>
+      <p>✓ Qualification verification</p>
+      <p>✓ Trainer business dashboard</p>
+    </div>
+
+    <form class="card form" id="application-form">
+      <h3>TRAINER APPLICATION</h3>
+      <p class="muted">Login required. All applications are subject to review.</p>
+
+      <label>Full name *
+        <input name="full_name" required>
+      </label>
+
+      <label>Email *
+        <input name="email" type="email" required>
+      </label>
+
+      <label>Phone
+        <input name="phone">
+      </label>
+
+      <div class="two">
+        <label>Country *
+          <input name="country" required>
+        </label>
+        <label>City *
+          <input name="city" required>
+        </label>
+      </div>
+
+      <label>Biography
+        <textarea name="biography" rows="3"></textarea>
+      </label>
+
+      <label>Qualification
+        <input name="qualification">
+      </label>
+
+      <label>Certification details
+        <textarea name="certification_details" rows="2"></textarea>
+      </label>
+
+      <label>Experience in years
+        <input name="experience_years" type="number" min="0" max="60" value="0">
+      </label>
+
+      <label>Specialisations
+        <input name="specialisations" placeholder="Strength, Yoga, Weight Loss">
+      </label>
+
+      <button class="primary" type="submit">SUBMIT APPLICATION ↗</button>
+      <div class="status" id="application-status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="content" id="dashboard">
+  <div class="eyebrow">YOUR PROFESSIONAL WORKSPACE</div>
+  <h2>TRAINER <em>DASHBOARD.</em></h2>
+  <p class="muted">Login using the account connected to your approved VII trainer profile.</p>
+
+  <button class="secondary" id="load-dashboard">LOAD MY DASHBOARD ↗</button>
+
+  <div class="status" id="dashboard-status"></div>
+  <div class="stats" id="stats-grid"></div>
+
+  <div class="card">
+    <h3>MONTHLY BUSINESS REPORT</h3>
+    <div id="monthly-report" class="muted">No report loaded.</div>
+  </div>
+</section>
+
+<section class="content hidden" id="admin">
+  <div class="eyebrow">GLOBAL PLATFORM CONTROL</div>
+  <h2>ADMIN <em>DASHBOARD.</em></h2>
+  <p class="muted">Administrator-only application overview.</p>
+
+  <button class="secondary" id="load-applications">LOAD APPLICATIONS</button>
+
+  <div id="admin-status" class="status"></div>
+  <div id="application-list" class="admin-list"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="logo">VII<small>GLOBAL VERIFIED<br>FITNESS NETWORK</small></div>
+  <p>One identity. A world of possibilities.</p>
+  <span>© <span id="year"></span> VII. All rights reserved.</span>
 </footer>
+
+<div class="modal hidden" id="auth-modal">
+  <div class="modal-box">
+    <button class="close" id="close-modal">×</button>
+
+    <div class="eyebrow">WELCOME TO VII</div>
+    <h2 id="auth-title">ACCOUNT <em>ACCESS.</em></h2>
+
+    <div class="tabs">
+      <button id="tab-login" class="active">LOGIN</button>
+      <button id="tab-signup">CREATE ACCOUNT</button>
+    </div>
+
+    <form id="auth-form" class="form">
+      <label>Email
+        <input id="auth-email" type="email" required>
+      </label>
+
+      <label>Password
+        <input id="auth-password" type="password" required minlength="8">
+      </label>
+
+      <button id="auth-submit" class="primary">LOGIN</button>
+      <button type="button" id="forgot-password" class="secondary">FORGOT PASSWORD</button>
+
+      <div class="status" id="auth-status"></div>
+    </form>
+  </div>
+</div>
+
 <script>
-const SUPABASE_URL='https://htfgqzngcwieaudnsbyn.supabase.co';
-const SUPABASE_ANON_KEY='sb_publishable_eBdUkTZ5H6yuHtRBcec-vA_SITVIfaw';
-const BUCKET='vii-public-files';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-const app=document.getElementById('app');document.getElementById('year').textContent=new Date().getFullYear();
-let user=null,role=null,currentTab='search',trainers=[],profile=null,certs=[],authMode='login',busy=false;
-const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const initials=n=>String(n||'V').trim().split(/\s+/).slice(0,2).map(x=>x[0]?.toUpperCase()||'').join('');
-function notice(msg,bad=false){const el=$('notice');if(el){el.textContent=msg;el.className='text-xs mt-3 '+(bad?'text-red-400':'text-[#D4FF00]')}}
-function nav(){const logged=!!user;$('navTabs').classList.remove('hidden');$('navAuth').classList.toggle('hidden',logged);$('navUser').classList.toggle('hidden',!logged);$('navUser').classList.toggle('flex',logged);$('userLabel').textContent=user?.email||'';$('tabTrainer').classList.toggle('hidden',role!=='trainer'&&role!=='admin');$('tabAdmin').classList.toggle('hidden',role!=='admin');$('tabClient').classList.remove('hidden');}
-function tabStyle(t){['search','trainer','admin','client'].forEach(k=>{const el=$('tab'+k[0].toUpperCase()+k.slice(1));if(el){el.className=k===t?'btn':'btn2';}})}
-function showAuth(mode='login',message=''){authMode=mode;nav();app.innerHTML=`<section class="max-w-md mx-auto px-4 pt-32 animate"><div class="card"><p class="tag">VII • SECURE PROFESSIONAL ACCESS</p><h1 class="font-editorial text-5xl mt-2">${mode==='signup'?'JOIN THE VII NETWORK':mode==='forgot'?'ACCOUNT RECOVERY':mode==='reset'?'CREATE NEW PASSWORD':'WELCOME BACK'}</h1><p class="text-xs muted mt-2">${mode==='signup'?'Build your professional presence on VII as a Trainer, or create a Client account to keep your transformation journey connected.':mode==='forgot'?'Enter your registered email address and we will send you a secure password reset link.':mode==='reset'?'Create a strong new password to secure your VII account.':'Secure access for administrators and registered trainers. The 90-day transformation experience remains open to every client.'}</p><form id="authForm" class="space-y-3 mt-6">${mode==='signup'?'<input id="fullName" class="field" placeholder="Full name" required><select id="accountType" class="field"><option value="trainer">Trainer account</option><option value="client">Client account</option></select>':''}${mode!=='reset'?'<input id="email" type="email" class="field" placeholder="Email address" required>':''}${mode==='login'||mode==='signup'?'<input id="password" type="password" minlength="8" class="field" placeholder="Password (minimum 8 characters)" required>':''}${mode==='signup'?'<input id="confirm" type="password" minlength="8" class="field" placeholder="Confirm password" required>':''}${mode==='reset'?'<input id="newPassword" type="password" minlength="8" class="field" placeholder="New password" required>':''}<button class="btn w-full" type="submit">${mode==='signup'?'Create My Account':mode==='forgot'?'Send Secure Reset Link':mode==='reset'?'Save New Password':'Access My Account'}</button></form><div id="notice" class="text-xs mt-3 text-[#D4FF00]">${esc(message)}</div><div class="flex flex-wrap gap-3 mt-5 text-xs"><button class="text-[#D4FF00]" onclick="showAuth('login')">Sign In</button><button class="text-[#D4FF00]" onclick="showAuth('signup')">Create an Account</button><button class="text-[#8E9299]" onclick="showAuth('forgot')">Recover Password</button><button class="text-[#8E9298]" onclick="showTab('search')">Explore Public Directory</button><button class="text-[#8E9298]" onclick="showTab('client')">Begin 90-Day Transformation</button></div></div></section>`;$('authForm').addEventListener('submit',authSubmit);}
+/* ======================================================
+   VII SUPABASE CONFIGURATION
+   Replace these two values with your Supabase credentials.
+   NEVER use your service_role key here.
+====================================================== */
 
-async function authSubmit(e){e.preventDefault();if(busy)return;busy=true;try{
- if(authMode==='signup'){
-  const name=$('fullName').value.trim(),email=$('email').value.trim(),password=$('password').value,accountType=$('accountType').value;
-  if(password!==$('confirm').value)throw Error('Passwords do not match.');
-  const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,account_type:accountType},emailRedirectTo:location.origin+location.pathname}});
-  if(error)throw error;
-  if(data.session){user=data.user;await ensureRole(accountType);nav();if(accountType==='trainer'){await loadMyProfile();showTab('trainer');}else showTab('client');}
-  else showAuth('login','Account created. Check your email to confirm your address, then log in.');
- }else if(authMode==='login'){
-  const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;user=data.user;await loadRole();nav();
-  if(role==='admin')showTab('admin');else if(role==='trainer')showTab('trainer');else if(role==='client')showTab('client');else showAuth('login','Your account role is not configured. Contact VII admin.');
- }else if(authMode==='forgot'){
-  const {error}=await db.auth.resetPasswordForEmail($('email').value.trim(),{redirectTo:location.origin+location.pathname});if(error)throw error;showAuth('login','Password reset link sent. Check your email.');
- }else if(authMode==='reset'){
-  const {error}=await db.auth.updateUser({password:$('newPassword').value});if(error)throw error;await db.auth.signOut();user=null;role=null;showAuth('login','Password updated. Please sign in.');
- }
- }catch(err){notice(err.message,true);}finally{busy=false;}}
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
 
-async function ensureRole(r){const {data,error}=await db.from('vii_user_roles').select('account_type').eq('user_id',user.id).maybeSingle();if(error)throw error;if(!data){const {error:ie}=await db.from('vii_user_roles').insert({user_id:user.id,account_type:r});if(ie)throw ie;role=r;}else role=data.account_type;}
-async function loadRole(){if(user.app_metadata?.role==='admin'){role='admin';return;}const {data,error}=await db.from('vii_admins').select('user_id').eq('user_id',user.id).maybeSingle();if(!error&&data){role='admin';return;}const {data:r,error:re}=await db.from('vii_user_roles').select('account_type').eq('user_id',user.id).maybeSingle();if(re)throw re;if(r){role=r.account_type;return;}const requested=user.user_metadata?.account_type;if(requested==='trainer'||requested==='client'){const {error:ie}=await db.from('vii_user_roles').insert({user_id:user.id,account_type:requested});if(ie&&ie.code!=='23505')throw ie;role=requested;}else role=null;}
-async function logout(){await db.auth.signOut();user=null;role=null;profile=null;nav();showTab('search');}
-function requireRole(allowed){if(!user||!allowed.includes(role)){showAuth('login','Please sign in with the correct account.');return false;}return true;}
-async function showTab(tab){if(tab==='trainer'&&!requireRole(['trainer','admin']))return;if(tab==='admin'&&!requireRole(['admin']))return;currentTab=tab;tabStyle(tab);window.scrollTo({top:0,behavior:'smooth'});if(tab==='search')await renderSearch();else if(tab==='trainer')await renderTrainer();else if(tab==='admin')await renderAdmin();else renderClient();}
-async function loadPublicTrainers(){const {data,error}=await db.from('vii_trainer_profiles').select('id,trainer_name,vii_id,profile_photo_url,gym_name,experience_years,specialization,bio,phone,whatsapp,is_verified,is_public').eq('is_verified',true).eq('is_public',true).order('trainer_name');if(error)throw error;trainers=data||[];return trainers;}
-function hero(){return `<section class="hero-bg pt-32 pb-16 px-4 sm:px-6 border-b border-white/10"><div class="max-w-5xl mx-auto text-center"><div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#D4FF00]/30 bg-black/50 tag mb-5">✓ VII — GLOBAL VERIFIED TRAINER IDENTITY</div><h1 class="font-editorial text-6xl sm:text-8xl lg:text-9xl leading-none">CREDIBILITY OVER <span class="text-stroke-lime">PROMISES.</span></h1><p class="font-display text-sm sm:text-lg muted max-w-2xl mx-auto mt-5">Meet verified fitness professionals. Explore their experience, specialist expertise, recognised qualifications and professional credentials.</p><div class="max-w-2xl mx-auto mt-8 p-2 rounded-full glass-surface flex flex-col sm:flex-row gap-2"><input id="searchInput" class="flex-1 bg-transparent px-5 py-3 text-sm outline-none" placeholder="Search trainer, gym, specialization or VII ID..."><button onclick="filterDirectory()" class="btn">Explore Trainers →</button></div><div class="flex flex-wrap justify-center gap-3 mt-6 text-[10px] uppercase tracking-widest muted"><span>✓ Admin-Verified Professionals</span><span>Recognised VII Identity</span><span>Credentials on Display</span></div></div></section>`;}
-async function renderSearch(){app.innerHTML=hero()+`<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12"><p class="tag">THE VII PROFESSIONAL NETWORK</p><h2 class="font-editorial text-4xl sm:text-5xl mb-2">MEET VERIFIED TRAINERS</h2><p id="dirStatus" class="text-xs muted mb-6">Curating verified professionals for you...</p><div id="resultsGrid" class="grid md:grid-cols-2 gap-5"></div></section>`;try{const rows=await loadPublicTrainers();$('dirStatus').textContent=`${rows.length} approved public profiles`;drawDirectory(rows);}catch(e){$('dirStatus').textContent='Directory could not load: '+e.message;}}
-function drawDirectory(rows){const grid=$('resultsGrid');if(!grid)return;if(!rows.length){grid.innerHTML='<div class="card text-sm muted">The directory is being prepared. Trainers can join the VII network and submit their professional profiles for verification.</div>';return;}grid.innerHTML=rows.map(t=>`<article class="card cursor-pointer hover:border-[#D4FF00] transition" onclick="openProfile('${esc(t.vii_id)}')"><div class="flex gap-4 items-center"><div class="w-16 h-16 rounded-xl bg-black overflow-hidden grid place-items-center border border-white/10">${t.profile_photo_url?`<img src="${esc(t.profile_photo_url)}" class="w-full h-full object-cover">`:`<span class="font-editorial text-3xl text-[#D4FF00]">${esc(initials(t.trainer_name))}</span>`}</div><div class="min-w-0 flex-1"><h3 class="font-display font-bold text-xl">${esc(t.trainer_name)}</h3><p class="font-mono text-xs text-[#D4FF00]">${esc(t.vii_id)}</p><p class="text-xs muted mt-1">${esc(t.gym_name||'Independent Professional')}</p></div><span class="text-[10px] text-[#F5B942]">✓ VII VERIFIED</span></div><div class="grid grid-cols-2 gap-3 mt-5"><div class="bg-black rounded-xl p-3"><p class="tag">Professional Experience</p><b>${Number(t.experience_years||0)} years</b></div><div class="bg-black rounded-xl p-3"><p class="tag">Area of Expertise</p><b class="text-sm">${esc(t.specialization||'Personal Training & Fitness')}</b></div></div><p class="text-xs text-[#D4FF00] mt-4">Explore Profile & Credentials →</p></article>`).join('');}
-function filterDirectory(){const q=($('searchInput')?.value||'').toLowerCase().trim();drawDirectory(trainers.filter(t=>[t.trainer_name,t.vii_id,t.gym_name,t.specialization].join(' ').toLowerCase().includes(q)));}
-async function openProfile(id){const t=trainers.find(x=>x.vii_id===id);if(!t)return;let {data:cs,error}=await db.from('vii_trainer_certificates').select('id,certificate_name,issuer,public_url,storage_path').eq('trainer_id',t.id).eq('is_public',true);if(error)cs=[];const certHTML=(cs||[]).map(c=>`<a target="_blank" rel="noopener" href="${esc(c.public_url||'#')}" class="block p-4 rounded-xl bg-black border border-white/10 hover:border-[#D4FF00]"><b>${esc(c.certificate_name)}</b><p class="text-xs muted">${esc(c.issuer||'Issuing organization not provided')}</p><span class="text-xs text-[#D4FF00]">View Verified Credential ↗</span></a>`).join('')||'<p class="text-sm muted">No public certificates have been added.</p>';app.innerHTML=`<section class="max-w-5xl mx-auto px-4 pt-32"><button onclick="showTab('search')" class="text-sm text-[#D4FF00] mb-5">← Return to Trainer Directory</button><div class="glass-surface rounded-3xl overflow-hidden"><div class="hero-bg p-8 sm:p-12"><div class="flex flex-col sm:flex-row items-center sm:items-end gap-6"><div class="w-36 h-36 rounded-2xl overflow-hidden border-2 border-[#D4FF00] bg-black grid place-items-center">${t.profile_photo_url?`<img src="${esc(t.profile_photo_url)}" class="w-full h-full object-cover">`:`<span class="font-editorial text-6xl text-[#D4FF00]">${esc(initials(t.trainer_name))}</span>`}</div><div class="text-center sm:text-left"><span class="text-xs text-[#F5B942]">✓ GLOBAL VERIFIED TRAINER IDENTITY</span><h1 class="font-editorial text-5xl sm:text-7xl">${esc(t.trainer_name)}</h1><p class="font-mono text-[#D4FF00]">${esc(t.vii_id)}</p><p class="text-sm muted mt-2">${esc(t.gym_name||'Independent Professional')}</p></div></div></div><div class="p-6 sm:p-10 space-y-7"><div class="grid sm:grid-cols-3 gap-3"><div class="bg-black rounded-xl p-4"><p class="tag">Professional Experience</p><b>${Number(t.experience_years||0)} years</b></div><div class="bg-black rounded-xl p-4"><p class="tag">Area of Expertise</p><b>${esc(t.specialization||'Personal Training & Fitness')}</b></div><div class="bg-black rounded-xl p-4"><p class="tag">Gym</p><b>${esc(t.gym_name||'Independent')}</b></div></div><div><h2 class="font-editorial text-3xl">PROFESSIONAL PROFILE</h2><p class="text-sm muted leading-relaxed">${esc(t.bio||'')}</p></div><div><h2 class="font-editorial text-3xl mb-3">CREDENTIALS & CERTIFICATIONS</h2><div class="grid sm:grid-cols-2 gap-3">${certHTML}</div></div><div class="border-t border-white/10 pt-6"><h2 class="font-editorial text-3xl mb-3">CONNECT WITH THIS TRAINER</h2><div class="flex flex-wrap gap-3">${t.phone?`<a class="btn" href="tel:${esc(t.phone)}">Call Trainer ${esc(t.phone)}</a>`:''}${t.whatsapp?`<a class="btn2" target="_blank" rel="noopener" href="https://wa.me/${String(t.whatsapp).replace(/\D/g,'')}">Message on WhatsApp ${esc(t.whatsapp)}</a>`:''}</div></div><p class="text-[10px] muted border-t border-white/10 pt-5">This professional profile and its displayed credentials and contact details have been published with the trainer’s consent following VII administrator approval.</p></div></div></section>`;history.pushState({vii:id},'',`${location.pathname}?id=${encodeURIComponent(id)}`);}
-async function loadMyProfile(){if(!user)return;const {data,error}=await db.from('vii_trainer_profiles').select('*').eq('id',user.id).maybeSingle();if(error)throw error;profile=data||{id:user.id,trainer_name:user.user_metadata?.full_name||'',vii_id:'',gym_name:'',experience_years:0,specialization:'',bio:'',phone:'',whatsapp:'',profile_photo_url:'',is_verified:false,is_public:false};const {data:cs}=await db.from('vii_trainer_certificates').select('*').eq('trainer_id',user.id).order('created_at',{ascending:false});certs=cs||[];}
-async function renderTrainer(){if(!requireRole(['trainer','admin']))return;try{await loadMyProfile();const p=profile;app.innerHTML=`<section class="max-w-4xl mx-auto px-4 sm:px-6 pt-32 space-y-5"><div class="card"><p class="tag">PROFESSIONAL WORKSPACE</p><h1 class="font-editorial text-5xl">BUILD YOUR PROFESSIONAL IDENTITY</h1><p class="text-xs muted mt-2">Present your experience, expertise and qualifications. Submit your profile for administrator review; only approved identities are published in the global directory.</p><p class="mt-3 text-xs ${p.is_verified?'text-[#D4FF00]':'text-[#F5B942]'}">VERIFICATION STATUS: ${p.is_verified?'VERIFIED & PUBLISHED & PUBLIC':p.id?'AWAITING REVIEW / NOT VERIFIED & PUBLISHED':'NOT SUBMITTED'}</p></div><form id="profileForm" class="card grid sm:grid-cols-2 gap-3"><h2 class="font-editorial text-3xl sm:col-span-2">YOUR PROFESSIONAL DETAILS</h2><input id="pName" class="field" placeholder="Full name" value="${esc(p.trainer_name)}" required><input id="pGym" class="field" placeholder="Gym / Fitness centre" value="${esc(p.gym_name)}"><input id="pExp" type="number" min="0" max="70" class="field" placeholder="Years of experience" value="${esc(p.experience_years)}"><input id="pSpec" class="field" placeholder="Area of Expertise" value="${esc(p.specialization)}"><input id="pPhone" class="field" placeholder="Public phone number" value="${esc(p.phone)}"><input id="pWhats" class="field" placeholder="Message on WhatsApp number with country code" value="${esc(p.whatsapp)}"><input id="pPhoto" type="url" class="field sm:col-span-2" placeholder="Profile photo URL (https://...)" value="${esc(p.profile_photo_url)}"><textarea id="pBio" class="field sm:col-span-2" rows="4" placeholder="Professional bio">${esc(p.bio)}</textarea><label class="sm:col-span-2 flex gap-2 text-xs muted"><input id="pConsent" type="checkbox" ${p.public_consent?'checked':''} required><span>I authorise VII to publish the professional details, profile photo, contact numbers and certificates selected for public display, after administrator approval.</span></label><div class="sm:col-span-2 flex flex-wrap gap-3"><button class="btn">Save Professional Profile</button><button type="button" onclick="submitProfile()" class="btn2">Submit for Verification</button></div><p id="notice" class="sm:col-span-2 text-xs text-[#D4FF00]"></p></form><section class="card"><h2 class="font-editorial text-3xl">CERTIFICATIONS & PROFESSIONAL CREDENTIALS</h2><p class="text-xs muted mb-4">Upload clear, authentic certificate images or PDFs. Credentials are displayed publicly only after profile approval and your publishing consent.</p><form id="certForm" class="space-y-3"><input id="cName" class="field" placeholder="Certificate name" required><input id="cIssuer" class="field" placeholder="Issuing organization"><input id="cFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" class="field" required><button class="btn">Add Professional Credential</button></form><div class="mt-5 grid sm:grid-cols-2 gap-3">${certs.map(c=>`<div class="p-3 bg-black rounded-xl border border-white/10"><b class="text-sm">${esc(c.certificate_name)}</b><p class="text-xs muted">${esc(c.issuer||'')}</p><span class="text-[10px] text-[#F5B942]">${c.is_public?'Public after approval':'Pending Publication Approval'}</span></div>`).join('')||'<p class="text-xs muted">No certificates uploaded yet.</p>'}</div></section></section>`;$('profileForm').addEventListener('submit',saveProfile);$('certForm').addEventListener('submit',uploadCertificate);}catch(e){app.innerHTML=`<div class="max-w-xl mx-auto pt-32 px-4 card text-red-400">${esc(e.message)}</div>`;}}
-async function saveProfile(e){e.preventDefault();try{const values={trainer_name:$('pName').value.trim(),gym_name:$('pGym').value.trim(),experience_years:Number($('pExp').value||0),specialization:$('pSpec').value.trim(),phone:$('pPhone').value.trim(),whatsapp:$('pWhats').value.trim(),profile_photo_url:$('pPhoto').value.trim(),bio:$('pBio').value.trim(),public_consent:$('pConsent').checked,updated_at:new Date().toISOString()};let result;if(profile?.vii_id){result=await db.from('vii_trainer_profiles').update(values).eq('id',user.id);}else{values.id=user.id;values.vii_id='VII-'+user.id.replace(/-/g,'').slice(0,8).toUpperCase();values.is_verified=false;values.is_public=false;result=await db.from('vii_trainer_profiles').insert(values);}if(result.error)throw result.error;notice('Profile saved. Submit it for admin review before it appears publicly.');await loadMyProfile();}catch(e){notice(e.message,true);}}
-async function submitProfile(){try{if(!$('pConsent')?.checked)throw Error('Please provide publishing consent first.');const {error}=await db.from('vii_trainer_profiles').update({is_verified:false,is_public:false,submitted_at:new Date().toISOString()}).eq('id',user.id);if(error)throw error;notice('Submitted. Your profile is hidden until admin approval.');await loadMyProfile();}catch(e){notice(e.message,true);}}
-async function uploadCertificate(e){e.preventDefault();try{const file=$('cFile').files[0];if(!file)throw Error('Choose a certificate file.');if(file.size>8*1024*1024)throw Error('Maximum file size is 8 MB.');if(!['image/jpeg','image/png','image/webp','application/pdf'].includes(file.type))throw Error('Use JPG, PNG, WEBP or PDF.');const path=`${user.id}/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;const {error:upErr}=await db.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type});if(upErr)throw upErr;const {data}=db.storage.from(BUCKET).getPublicUrl(path);const {error}=await db.from('vii_trainer_certificates').insert({trainer_id:user.id,certificate_name:$('cName').value.trim(),issuer:$('cIssuer').value.trim(),storage_path:path,public_url:data.publicUrl,is_public:true});if(error)throw error;await renderTrainer();}catch(e){notice(e.message,true);}}
-async function renderAdmin(){if(!requireRole(['admin']))return;app.innerHTML=`<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-32"><div class="card mb-5"><p class="tag">RESTRICTED • ADMINISTRATOR ACCESS</p><h1 class="font-editorial text-5xl">VII VERIFICATION COMMAND</h1><p class="text-xs muted">Assess trainer submissions, review supporting credentials and control publication in the VII global directory.</p></div><div id="adminList" class="space-y-4">Loading submissions...</div></section>`;try{const {data,error}=await db.from('vii_trainer_profiles').select('*').order('created_at',{ascending:false});if(error)throw error;const list=$('adminList');if(!data?.length){list.innerHTML='<div class="card muted">No profiles are awaiting verification. New submissions will appear here.</div>';return;}list.innerHTML=data.map(p=>`<article class="card"><div class="flex flex-wrap justify-between gap-3"><div><h2 class="font-display text-xl font-bold">${esc(p.trainer_name)}</h2><p class="font-mono text-xs text-[#D4FF00]">${esc(p.vii_id||'VII ID pending')}</p><p class="text-xs muted">${esc(p.gym_name)} • ${esc(p.specialization)}</p></div><span class="text-xs ${p.is_verified?'text-[#D4FF00]':'text-[#F5B942]'}">${p.is_verified?'VERIFIED & PUBLISHED':'AWAITING REVIEW'}</span></div><p class="text-sm muted mt-3">${esc(p.bio)}</p><p class="text-xs mt-2">Phone: ${esc(p.phone)} | WhatsApp: ${esc(p.whatsapp)}</p><div id="adminCert${esc(p.id)}" class="mt-3 text-xs muted">Loading certificates...</div><div class="flex flex-wrap gap-2 mt-4"><button class="btn" onclick="approveProfile('${esc(p.id)}',true)">Verify & Publish</button><button class="btn2" onclick="approveProfile('${esc(p.id)}',false)">Decline & Keep Hidden</button></div></article>`).join('');for(const p of data){const {data:cs}=await db.from('vii_trainer_certificates').select('certificate_name,issuer,public_url').eq('trainer_id',p.id);const el=$('adminCert'+p.id);if(el)el.innerHTML=(cs||[]).map(c=>`<a class="text-[#D4FF00] underline mr-3" href="${esc(c.public_url)}" target="_blank">${esc(c.certificate_name)} ↗</a>`).join('')||'No certificates';}}catch(e){$('adminList').textContent='Admin load error: '+e.message;}}
-async function approveProfile(id,yes){try{const {error}=await db.from('vii_trainer_profiles').update({is_verified:yes,is_public:yes}).eq('id',id);if(error)throw error;await renderAdmin();}catch(e){alert(e.message);}}
-function stateKey(){return 'vii_fit_world_state_v3_'+(user?.id||'guest');}function defaultState(){return{startDate:new Date().toISOString().slice(0,10),checkIns:[],meals:[],trainerSessions:0,sessionLogs:[]};}function getState(){try{return {...defaultState(),...JSON.parse(localStorage.getItem(stateKey())||'{}')};}catch{return defaultState();}}function putState(s){localStorage.setItem(stateKey(),JSON.stringify(s));}
-function renderClient(){const s=getState(),last=s.checkIns[0]||{};const day=Math.max(1,Math.min(90,Math.floor((Date.now()-new Date(s.startDate+'T00:00:00'))/86400000)+1));app.innerHTML=`<section class="max-w-5xl mx-auto px-4 pt-32 space-y-5"><div class="card"><p class="tag">OPEN TO EVERYONE • NO ACCOUNT REQUIRED</p><h1 class="font-editorial text-5xl">THE 90-DAY <span class="text-stroke-lime">TRANSFORMATION</span></h1><p class="text-sm muted mt-2">Commit to 90 days of consistent action. Record your daily metrics, nutrition and training habits, and follow your progress from Day 1 to Day 90. Your entries are saved in this browser on this device.</p><div class="mt-5 font-editorial text-4xl">DAY ${day} / 90</div><div class="h-2 bg-black rounded-full mt-4"><div class="h-2 bg-[#D4FF00] rounded-full" style="width:${day/90*100}%"></div></div><label class="text-xs muted block mt-4">Transformation start date <input id="startDate" type="date" class="field mt-1" value="${esc(s.startDate)}"></label></div><form id="checkForm" class="card grid sm:grid-cols-2 gap-3"><h2 class="font-editorial text-3xl sm:col-span-2">DAILY PERFORMANCE LOG</h2><input id="weight" class="field" type="number" step=".1" placeholder="Morning Weight (kg)" value="${esc(last.weight||'')}"><input id="steps" class="field" type="number" placeholder="Daily Steps" value="${esc(last.steps||'')}"><input id="water" class="field" type="number" placeholder="Water Intake (ml)" value="${esc(last.water||'')}"><input id="protein" class="field" type="number" placeholder="Protein Intake (g)" value="${esc(last.protein||'')}"><input id="sleep" class="field" type="number" step=".5" placeholder="Sleep Duration (hours)" value="${esc(last.sleep||'')}"><select id="workout" class="field"><option>Yes</option><option ${last.workout==='No'?'selected':''}>No</option></select><textarea id="notes" class="field sm:col-span-2" placeholder="Daily Notes">${esc(last.notes||'')}</textarea><button class="btn sm:col-span-2">Save Daily Progress</button></form><form id="mealForm" class="card grid sm:grid-cols-2 gap-3"><h2 class="font-editorial text-3xl sm:col-span-2">NUTRITION & MEAL JOURNAL</h2><select id="mealType" class="field"><option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option></select><input id="food" class="field" placeholder="Food description" required><input id="cal" class="field" type="number" placeholder="Calories" required><input id="pro" class="field" type="number" placeholder="Protein g" required><button class="btn sm:col-span-2">Log This Meal</button><div class="sm:col-span-2 space-y-2">${s.meals.map(m=>`<div class="p-3 bg-black rounded-xl text-sm flex justify-between"><span>${esc(m.type)} — ${esc(m.food)}</span><span>${esc(m.cal)} kcal • ${esc(m.pro)}g</span></div>`).join('')}</div></form></section>`;$('startDate').addEventListener('change',()=>{s.startDate=$('startDate').value;putState(s);renderClient();});$('checkForm').addEventListener('submit',e=>{e.preventDefault();s.checkIns.unshift({date:new Date().toISOString().slice(0,10),weight:$('weight').value,steps:$('steps').value,water:$('water').value,protein:$('protein').value,sleep:$('sleep').value,workout:$('workout').value,notes:$('notes').value});putState(s);renderClient();});$('mealForm').addEventListener('submit',e=>{e.preventDefault();s.meals.unshift({type:$('mealType').value,food:$('food').value,cal:$('cal').value,pro:$('pro').value});putState(s);renderClient();});}
-async function boot(){const {data:{session}}=await db.auth.getSession();if(new URLSearchParams(location.search).has('code')){const {data,error}=await db.auth.exchangeCodeForSession(location.href);if(!error&&data.session)user=data.session.user;}else if(session)user=session.user;const hash=new URLSearchParams(location.hash.slice(1));if(hash.get('type')==='recovery'){showAuth('reset');return;}if(user){try{await loadRole();nav();if(role==='admin')await showTab('admin');else if(role==='trainer')await showTab('trainer');else if(role==='client')await showTab('client');else showAuth('login','Account role missing.');}catch(e){showAuth('login',e.message);}}else{nav();await renderSearch();}db.auth.onAuthStateChange(async(event,session)=>{if(event==='PASSWORD_RECOVERY'){showAuth('reset');return;}if(event==='SIGNED_OUT'){user=null;role=null;nav();renderSearch();}else if(session&&event==='SIGNED_IN'){user=session.user;try{await loadRole();nav();if(role==='trainer')showTab('trainer');else if(role==='admin')showTab('admin');else if(role==='client')showTab('client');}catch(e){showAuth('login',e.message);}}});}
-window.addEventListener('popstate',()=>{const id=new URLSearchParams(location.search).get('id');if(id){if(!trainers.length)loadPublicTrainers().then(()=>openProfile(id));else openProfile(id);}else showTab('search');});
-boot();
-</script></body></html>
+let db = null;
+let currentUser = null;
+let currentRole = "user";
+let authMode = "login";
+
+const $ = id => document.getElementById(id);
+
+function status(id,message) {
+  $(id).textContent = message;
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
+
+function initSupabase() {
+  if (
+    SUPABASE_URL === "YOUR_SUPABASE_PROJECT_URL" ||
+    SUPABASE_ANON_KEY === "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
+  ) {
+    status("directory-status","Add your Supabase Project URL and publishable/anon key in the configuration section.");
+    return false;
+  }
+
+  if (!db) {
+    db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+  }
+
+  return true;
+}
+
+/* ======================================================
+   AUTHENTICATION
+====================================================== */
+
+function openLogin(mode="login") {
+  authMode = mode;
+
+  $("auth-modal").classList.remove("hidden");
+
+  $("tab-login").classList.toggle("active",mode==="login");
+  $("tab-signup").classList.toggle("active",mode==="signup");
+
+  $("auth-title").innerHTML =
+    mode==="login" ? "ACCOUNT <em>ACCESS.</em>" : "JOIN THE <em>NETWORK.</em>";
+
+  $("auth-submit").textContent =
+    mode==="login" ? "LOGIN" : "CREATE ACCOUNT";
+
+  status("auth-status","");
+}
+
+async function loadUser(user) {
+  currentUser = user || null;
+  currentRole = "user";
+
+  $("user-label").textContent = user ? user.email : "Guest";
+  $("login-open").classList.toggle("hidden",!!user);
+  $("logout-btn").classList.toggle("hidden",!user);
+
+  if (!user || !db) {
+    $("admin").classList.add("hidden");
+    return;
+  }
+
+  const {data,error} = await db
+    .from("profiles")
+    .select("role,full_name")
+    .eq("id",user.id)
+    .maybeSingle();
+
+  if (!error && data) {
+    currentRole = data.role || "user";
+    $("user-label").textContent = data.full_name || user.email;
+  }
+
+  $("admin").classList.toggle("hidden",currentRole!=="admin");
+}
+
+async function authSubmit(event) {
+  event.preventDefault();
+
+  if (!initSupabase()) return;
+
+  const email = $("auth-email").value.trim();
+  const password = $("auth-password").value;
+
+  status("auth-status","Please wait...");
+
+  let result;
+
+  if (authMode==="signup") {
+    result = await db.auth.signUp({email,password});
+
+    if (!result.error) {
+      status("auth-status","Account created. Check your email if confirmation is enabled.");
+      return;
+    }
+  } else {
+    result = await db.auth.signInWithPassword({email,password});
+  }
+
+  if (result.error) {
+    status("auth-status",result.error.message);
+    return;
+  }
+
+  await loadUser(result.data.user);
+  $("auth-modal").classList.add("hidden");
+}
+
+async function logout() {
+  if (!initSupabase()) return;
+
+  const {error} = await db.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  await loadUser(null);
+}
+
+async function resetPassword() {
+  if (!initSupabase()) return;
+
+  const email = $("auth-email").value.trim();
+
+  if (!email) {
+    status("auth-status","Enter your email address first.");
+    return;
+  }
+
+  const {error} = await db.auth.resetPasswordForEmail(email,{
+    redirectTo:window.location.origin + window.location.pathname
+  });
+
+  status("auth-status",error ? error.message : "Password reset email requested. Check your inbox.");
+}
+
+/* ======================================================
+   PUBLIC TRAINER DIRECTORY
+====================================================== */
+
+async function loadDirectory() {
+  if (!initSupabase()) return;
+
+  status("directory-status","Loading verified trainer directory...");
+
+  const search = $("trainer-search").value.trim();
+  const country = $("country-filter").value.trim();
+  const city = $("city-filter").value.trim();
+
+  let query = db
+    .from("vii_public_trainer_directory")
+    .select("*")
+    .limit(60);
+
+  if (country) query=query.ilike("country",`%${country}%`);
+  if (city) query=query.ilike("city",`%${city}%`);
+
+  if (search) {
+    query=query.or(
+      `full_name.ilike.%${search}%,vii_trainer_id.ilike.%${search}%,public_bio.ilike.%${search}%`
+    );
+  }
+
+  const {data,error}=await query;
+
+  if (error) {
+    status("directory-status","Directory error: "+error.message);
+    return;
+  }
+
+  const grid=$("trainer-grid");
+  grid.innerHTML="";
+
+  if (!data || data.length===0) {
+    status("directory-status","No public verified trainers found yet.");
+    return;
+  }
+
+  data.forEach(trainer=>{
+    const name=trainer.full_name || "VII Trainer";
+    const id=trainer.vii_trainer_id || trainer.vii_id || "VII ID pending";
+    const specialty=Array.isArray(trainer.public_specialisations)
+      ? trainer.public_specialisations.join(" · ")
+      : trainer.public_specialisations || "";
+
+    const card=document.createElement("article");
+    card.className="card";
+
+    card.innerHTML=`
+      <div class="trainer-id">${escapeHTML(id)}</div>
+      <h3>${escapeHTML(name)}</h3>
+      <div class="verified">✓ VERIFIED VII PROFESSIONAL</div>
+      <p class="muted">${escapeHTML([trainer.city,trainer.country].filter(Boolean).join(", "))}</p>
+      <p class="muted">${escapeHTML(trainer.public_bio || "VII verified fitness professional.")}</p>
+      <p class="muted">${escapeHTML(specialty)}</p>
+    `;
+
+    grid.appendChild(card);
+  });
+
+  status("directory-status",`${data.length} verified trainer profiles found.`);
+}
+
+/* ======================================================
+   TRAINER APPLICATION
+====================================================== */
+
+async function submitApplication(event) {
+  event.preventDefault();
+
+  if (!initSupabase()) return;
+
+  if (!currentUser) {
+    openLogin("login");
+    status("application-status","Please login before submitting.");
+    return;
+  }
+
+  const form=event.currentTarget;
+  const f=new FormData(form);
+
+  const specialisations=String(f.get("specialisations") || "")
+    .split(",")
+    .map(x=>x.trim())
+    .filter(Boolean);
+
+  const application={
+    user_id:currentUser.id,
+    full_name:String(f.get("full_name")).trim(),
+    email:String(f.get("email")).trim(),
+    phone:String(f.get("phone") || "").trim() || null,
+    country:String(f.get("country")).trim(),
+    city:String(f.get("city")).trim(),
+    biography:String(f.get("biography") || "").trim() || null,
+    qualification:String(f.get("qualification") || "").trim() || null,
+    certification_details:String(f.get("certification_details") || "").trim() || null,
+    experience_years:Number(f.get("experience_years") || 0),
+    specialisations,
+    application_status:"pending"
+  };
+
+  status("application-status","Submitting application...");
+
+  const {error}=await db
+    .from("trainer_applications")
+    .insert(application);
+
+  if (error) {
+    status("application-status","Application error: "+error.message);
+    return;
+  }
+
+  form.reset();
+
+  status("application-status","Application submitted successfully. VII administration will review your qualifications.");
+}
+
+/* ======================================================
+   TRAINER DASHBOARD
+====================================================== */
+
+async function loadDashboard() {
+  if (!initSupabase()) return;
+
+  if (!currentUser) {
+    openLogin("login");
+    status("dashboard-status","Please login first.");
+    return;
+  }
+
+  status("dashboard-status","Loading dashboard...");
+
+  const {data,error}=await db.rpc("vii_trainer_dashboard_stats");
+
+  if (error) {
+    status("dashboard-status",error.message);
+    return;
+  }
+
+  const items=[
+    ["TOTAL CLIENTS",data.total_clients],
+    ["ACTIVE CLIENTS",data.active_clients],
+    ["TOTAL SESSIONS",data.total_sessions],
+    ["COMPLETED SESSIONS",data.completed_sessions],
+    ["ACTIVE PACKAGES",data.active_packages],
+    ["NEW ENQUIRIES",data.new_enquiries],
+    ["TOTAL INCOME",data.total_income],
+    ["NET PROFIT",data.net_profit]
+  ];
+
+  $("stats-grid").innerHTML=items.map(([label,value])=>`
+    <div class="stat">
+      <strong>${escapeHTML(value ?? 0)}</strong>
+      <span>${escapeHTML(label)}</span>
+    </div>
+  `).join("");
+
+  const reports=Array.isArray(data.monthly_report)
+    ? data.monthly_report : [];
+
+  $("monthly-report").innerHTML=reports.length
+    ? reports.map(row=>`
+      <p>${escapeHTML(row.month)} —
+      Income: ${escapeHTML(row.income)} |
+      Expenses: ${escapeHTML(row.expenses)} |
+      Profit: ${escapeHTML(row.profit)}</p>
+    `).join("")
+    : "No business records available.";
+
+  status("dashboard-status","Dashboard loaded successfully.");
+}
+
+/* ======================================================
+   ADMIN APPLICATION OVERVIEW
+====================================================== */
+
+async function loadAdminApplications() {
+  if (!initSupabase() || !currentUser) {
+    status("admin-status","Please login as administrator.");
+    return;
+  }
+
+  if (currentRole!=="admin") {
+    status("admin-status","Administrator access required.");
+    return;
+  }
+
+  status("admin-status","Loading applications...");
+
+  const {data,error}=await db
+    .from("trainer_applications")
+    .select("id,full_name,email,country,city,application_status,experience_years")
+    .order("created_at",{ascending:false})
+    .limit(100);
+
+  if (error) {
+    status("admin-status",error.message);
+    return;
+  }
+
+  $("application-list").innerHTML=(data || []).map(a=>`
+    <div class="card">
+      <h3>${escapeHTML(a.full_name)}</h3>
+      <p class="muted">${escapeHTML(a.email)}</p>
+      <p class="muted">${escapeHTML(a.city)}, ${escapeHTML(a.country)}</p>
+      <p class="muted">Experience: ${escapeHTML(a.experience_years)} years</p>
+      <p class="trainer-id">Status: ${escapeHTML(a.application_status)}</p>
+      <p class="muted">Application: ${escapeHTML(a.id)}</p>
+    </div>
+  `).join("");
+
+  status("admin-status",`${data?.length || 0} applications loaded. This page is read-only.`);
+}
+
+/* ======================================================
+   EVENT LISTENERS
+====================================================== */
+
+document.addEventListener("DOMContentLoaded",async()=>{
+
+  $("year").textContent=new Date().getFullYear();
+
+  $("login-open").addEventListener("click",()=>openLogin("login"));
+  $("close-modal").addEventListener("click",()=>$("auth-modal").classList.add("hidden"));
+
+  $("tab-login").addEventListener("click",()=>openLogin("login"));
+  $("tab-signup").addEventListener("click",()=>openLogin("signup"));
+
+  $("auth-form").addEventListener("submit",authSubmit);
+  $("forgot-password").addEventListener("click",resetPassword);
+
+  $("logout-btn").addEventListener("click",logout);
+
+  $("search-btn").addEventListener("click",loadDirectory);
+  $("refresh-directory").addEventListener("click",loadDirectory);
+
+  $("application-form").addEventListener("submit",submitApplication);
+
+  $("load-dashboard").addEventListener("click",loadDashboard);
+  $("load-applications").addEventListener("click",loadAdminApplications);
+
+  if (initSupabase()) {
+    const {data}=await db.auth.getSession();
+    await loadUser(data.session?.user || null);
+
+    db.auth.onAuthStateChange((_event,session)=>{
+      setTimeout(()=>loadUser(session?.user || null),0);
+    });
+
+    await loadDirectory();
+  }
+});
+</script>
+
+</body>
+</html>
