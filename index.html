@@ -252,7 +252,10 @@ function openAuth(mode="login"){
  $("nameField").classList.toggle("hidden",mode!=="signup");
  $("authName").required=mode==="signup";
  $("authSubmit").textContent=mode==="signup"?"CREATE ACCOUNT":"LOGIN";
- $("authSwitch").innerHTML=mode==="signup"?'Already registered? <button class="text-button" type="button" onclick="openAuth(\\'login\\')">Login</button>':'New to VII? <button class="text-button" type="button" onclick="openAuth(\\'signup\\')">Create account</button>';
+$("authSwitch").innerHTML = authMode === "signup"
+  ? 'Already registered? <button class="text-button" type="button" onclick="openAuth(&quot;login&quot;)">Login</button>'
+  : 'New to VII? <button class="text-button" type="button" onclick="openAuth(&quot;signup&quot;)">Create account</button>';
+
  setMessage("authMessage","");
 }
 function closeAuth(){$("authModal").classList.remove("open")}
