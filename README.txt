@@ -13,3 +13,7 @@ Open `index.html` in a browser. It includes:
 This pack is deliberately standalone. It does **not** include your Supabase credentials, authentication, database calls, or existing dashboard logic. Do not replace your current production files with this prototype. Use it as the visual reference when merging the styles/components into your working app, preserving its existing JavaScript and Supabase integration.
 
 The trainer portrait area is a designed placeholder. Replace it with the approved trainer profile photo from your existing VII profile/storage flow.
+
+
+## Updated readability pass
+The updated prototype adds a clearly visible LOGIN entry in the header and a sign-in section. Text sizing and contrast have been increased for more consistent readability. The login destination is a visual integration point only; connect it to the existing Supabase authentication when merging into the live site. Do not replace the current authentication code with this standalone prototype.
