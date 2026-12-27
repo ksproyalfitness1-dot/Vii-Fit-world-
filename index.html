@@ -45,7 +45,7 @@
     @media(max-width:700px){.challenge-insights{grid-template-columns:repeat(2,minmax(0,1fr))}.badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.challenge-story{align-items:flex-start;flex-direction:column}.story-actions{justify-content:flex-start}.challenge-stages{gap:6px}.challenge-stage{padding:10px}.challenge-stage b{font-size:12px}.challenge-checkin-head{flex-direction:column}}
   </style>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
@@ -187,7 +187,7 @@
         <aside class="side-nav">
           <button class="side-link active" data-tab="overview">Overview</button>
           <button class="side-link" data-tab="profile">My profile</button>
-          <button class="side-link" data-tab="application">Trainer application</button>
+          <button class="side-link trainer-only hidden" data-tab="application">Trainer application</button>
           <button class="side-link" data-tab="clients">Clients</button>
           <button class="side-link" data-tab="sessions">PT sessions</button>
           <button class="side-link" data-tab="programmes">Workout & diet</button>
@@ -201,7 +201,7 @@
         <div class="workspace-content">
           <div id="tab-overview" class="tab-content active">
             <section id="trainerHero" class="role-hero trainer-hero hidden">
-              <div class="role-hero-copy"><span class="eyebrow">VII PROFESSIONAL PERFORMANCE</span><h2>BUILD YOUR <em>LEGACY.</em></h2><p>Your career identity, client outcomes and training activity—together in one professional workspace.</p><div class="hero-inline-meta"><span id="trainerHeroId">VII ID pending</span><span id="trainerHeroStatus">VERIFICATION STATUS</span></div></div>
+              <div class="role-hero-copy"><span class="eyebrow">VII PROFESSIONAL PERFORMANCE</span><p class="trainer-welcome-label">WELCOME BACK</p><h2 id="trainerWelcomeName">YOUR <em>CAREER.</em></h2><p>Your career identity, client outcomes and training activity—together in one professional workspace.</p><div class="hero-inline-meta"><span id="trainerHeroId">VII ID pending</span><span id="trainerHeroStatus">VERIFICATION STATUS</span></div></div>
               <div class="role-hero-mark"><span>VII</span><small>CAREER RECORD</small></div>
             </section>
             <section id="clientHero" class="role-hero client-hero hidden">
@@ -226,7 +226,7 @@
                 <label>Full name<input id="profileName"></label><label>Phone<input id="profilePhone"></label><label>Country<input id="profileCountry"></label><label>City<input id="profileCity"></label>
                 <label class="span-2">Professional biography<textarea id="profileBio" rows="4"></textarea></label>
                 <label class="span-2">Specialisations (comma separated)<input id="profileSpecialisations"></label>
-                <label>Profile photo URL<input id="profilePhoto" placeholder="https://…"></label><label>Current gym<input id="profileGym"></label>
+                <label class="span-2">Upload profile photo<input id="profilePhotoFile" type="file" accept="image/jpeg,image/png,image/webp"><small class="field-help">JPG, PNG or WebP · maximum 5 MB. Your photo is stored securely in VII.</small><input id="profilePhoto" type="hidden"><span class="trainer-photo-preview-wrap"><img id="trainerPhotoPreview" class="trainer-photo-preview" alt="Trainer profile photo preview"></span></label><label>Current gym<input id="profileGym"></label>
                 <label>Experience (years)<input id="profileExperience" type="number" min="0"></label><label>Public profile slug<input id="profileSlug" placeholder="your-name"></label>
               </div><label class="check-line"><input type="checkbox" id="profilePublic"> Make my trainer profile public (only after approval)</label>
               <button class="btn btn-primary" id="saveProfile">Save profile</button>
@@ -293,6 +293,6 @@
     <button id="forgotPassword" class="text-link forgot-link">Forgot password?</button><div id="authMessage" class="notice hidden"></div>
   </div></div>
   <div id="toast" class="toast"></div>
-  <script src="app.js"></script>
+  <script defer src="app.js"></script>
 </body>
 </html>
