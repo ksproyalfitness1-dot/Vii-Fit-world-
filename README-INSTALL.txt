@@ -1,22 +1,15 @@
-VII — Global Verified Fitness Professional Network
-Modern visual rebuild based on the approved four-dashboard concept.
+VII — MODERN OFFICIAL DASHBOARD BUILD
 
-FILES
-- index.html: website structure
-- app.js: existing VII Supabase-connected application logic (preserved)
-- style.css: existing base styles
-- modern-overrides.css: new visual theme and responsive animations
+Files:
+- index.html
+- app.js
+- style.css
+- dashboard-premium.css
 
-DEPLOY
-1. Back up your existing GitHub repository first.
-2. Upload these five files to the repository root, replacing index.html, app.js and style.css.
-3. Keep your existing Vercel project settings.
-4. Deploy and test login, directory, trainer, client and admin flows.
+Deploy: upload these four files to the root of your existing GitHub/Vercel repository, preserving your existing project settings.
 
-SUPABASE SAFETY
-This package reuses the existing Supabase URL and publishable key from the supplied source.
-It does not reset, migrate, or alter your Supabase database, accounts, tables, or RLS policies.
-Never add a service-role key to frontend code.
+Supabase: this visual build keeps the existing Supabase URL/key and current app workflows in app.js. It does not require SQL or a database reset. Do not expose a service-role key.
 
-IMPORTANT
-This is a visual rebuild layered over the existing application logic. The four-dashboard concept image is a design reference, not a literal image placed over the interface. The new CSS changes presentation while retaining existing element IDs and event handlers. Test all workflows in your own deployment before removing your backup.
+Important: Dashboard preview metrics and BMI sample values are illustrative UI content, not live user records. Existing live metrics and workflows remain in their original functional sections. Replace sample presentation values with live data before public production use.
+
+Images are loaded from Unsplash over HTTPS and therefore require an internet connection.
