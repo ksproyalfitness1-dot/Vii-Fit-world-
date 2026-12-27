@@ -1,33 +1,26 @@
-VII — MODERN TECHNOLOGY WEBSITE (GITHUB READY)
+VII — GitHub update package
 
-This package preserves the previously finalized VII Modern Technology theme:
-- Black / charcoal background
-- Restrained neon-lime highlights
-- White typography and compact premium dashboard cards
-- Existing public pages, role-based workspaces and Supabase integration
-
-TODAY'S REQUESTED UPDATES
-1. Added lightweight dashboard animations for Client, Trainer and Admin workspaces.
-2. Added the signed-in trainer's name to the Trainer Dashboard welcome message. The name is read from the existing Supabase profile, trainer profile, or auth metadata, with an email-name fallback.
+This update is based on the latest VII-GitHub-Complete-Updated.zip already supplied. It preserves the existing charcoal / lime visual theme, Supabase project, role separation and existing pages.
 
 FILES
-- index.html
-- style.css
-- app.js
+- index.html — updated client profile, BMI target sheet and trainer review tab
+- app.js — BMI assessment history, generated target plans, PDF/print action and trainer review workflow
+- style.css — responsive target sheet and subtle motion using the existing theme
+- SUPABASE_BMI_SETUP.sql — additive tables and RLS policies for assessment history and trainer-reviewed target sheets
 
-GITHUB INSTALLATION
-1. Download and extract this ZIP.
-2. Open the existing GitHub repository connected to your VII website.
-3. Replace the existing index.html, style.css and app.js with these files.
-4. Commit the changes to the same deployment branch.
-5. Wait for the hosting deployment, then hard-refresh the website (Ctrl + Shift + R).
+INSTALL
+1. Replace index.html, app.js and style.css in your existing GitHub repository with these files.
+2. In the existing Supabase project, run SUPABASE_BMI_SETUP.sql once in SQL Editor. It is additive and does not reset existing data.
+3. Commit and push to GitHub; allow your current hosting deployment to finish.
+4. Test with a client account first. Save a BMI assessment; the client should see a target sheet and history. If the client has an accepted trainer enrolment, the plan is marked Awaiting Trainer Review.
+5. Sign in with that verified trainer account and open Client BMI & Targets to approve or request changes.
 
-SUPABASE
-- Existing Supabase URL and publishable key are retained in app.js.
-- No database reset or SQL migration is required for these two UI updates.
-- Do not replace the publishable key with a service-role key.
+IMPORTANT
+- Client profile stays compact (name, phone, city, country); professional fields remain trainer-only.
+- Trainer Application is not a client dashboard feature. It remains in the trainer workspace only.
+- Existing Supabase project, auth, permanent VII IDs and existing records are not reset.
+- BMI and target recommendations are adult screening/fitness guidance, not medical diagnosis or guaranteed outcomes. Underweight clients are not assigned an automatic weight target.
+- Frontend uses the existing Supabase publishable key only. Never add a service-role key to GitHub.
 
 VALIDATION
-- JavaScript syntax: checked with Node.js.
-- HTML parsing: checked.
-- Live authentication, database permissions and production deployment must be tested in your existing environment.
+JavaScript syntax, HTML parsing, SQL static checks and ZIP integrity should be checked before deployment. Live Supabase permissions and browser behaviour must still be tested in your project.
