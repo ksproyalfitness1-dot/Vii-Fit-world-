@@ -40,6 +40,21 @@ create table if not exists public.vii_next_trainer_applications (
   updated_at timestamptz not null default now()
 );
 
+-- Compatibility for the existing VII application table created before this package.
+-- The website uses the singular column name `qualification`; preserve existing values.
+do $$
+begin
+  if exists (
+    select 1 from information_schema.columns
+    where table_schema='public' and table_name='vii_next_trainer_applications' and column_name='qualifications'
+  ) and not exists (
+    select 1 from information_schema.columns
+    where table_schema='public' and table_name='vii_next_trainer_applications' and column_name='qualification'
+  ) then
+    alter table public.vii_next_trainer_applications rename column qualifications to qualification;
+  end if;
+end $$;
+
 create table if not exists public.vii_next_trainer_profiles (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null unique references auth.users(id) on delete cascade,
@@ -60,6 +75,36 @@ create table if not exists public.vii_next_trainer_profiles (
   total_sessions integer not null default 0,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
+);
+
+-- Carry the existing legacy trainer identity into the new VII workspace when its
+-- user is also present in Supabase Auth. Keep the exact existing public VII ID.
+insert into public.vii_next_trainer_profiles (
+  user_id, full_name, vii_id, biography, experience_years, specialisations,
+  country, city, current_workplace, profile_photo_url, verification_status,
+  is_public, total_clients, total_sessions, created_at, updated_at
+)
+select
+  old.user_id, coalesce(old.full_name, ''), old.vii_id,
+  coalesce(old.biography, old.bio), old.experience_years,
+  coalesce(old.specialisations, old.specializations, '{}'::text[]),
+  old.country, old.city, old.current_gym, old.profile_photo,
+  coalesce(old.verification_status, 'pending'),
+  coalesce(old.is_public, false), coalesce(old.total_clients, 0),
+  coalesce(old.total_sessions, 0), coalesce(old.created_at, now()), coalesce(old.updated_at, now())
+from public.trainer_profiles old
+where exists (select 1 from auth.users au where au.id = old.user_id)
+on conflict (user_id) do nothing;
+
+-- Keep short VII IDs sequential across the existing legacy trainer table and the new network.
+select setval(
+  'public.vii_next_trainer_id_seq',
+  greatest(
+    1000,
+    coalesce((select max(substring(vii_id from 5)::bigint) from public.trainer_profiles where vii_id ~ '^VII-[0-9]+$'), 1000),
+    coalesce((select max(substring(vii_id from 5)::bigint) from public.vii_next_trainer_profiles where vii_id ~ '^VII-[0-9]+$'), 1000)
+  ),
+  true
 );
 
 create table if not exists public.vii_next_career_history (
