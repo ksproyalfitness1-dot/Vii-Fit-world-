@@ -1,37 +1,54 @@
-VII — REFERENCE-MATCH DASHBOARD BUILD
-====================================
+VII — PROFESSIONAL COPY & FOUR-DASHBOARD CONTENT UPGRADE
+========================================================
 
-This package rebuilds the private VII workspace visual direction from the supplied
-4-dashboard reference image. It keeps the existing Supabase application logic and
-existing database configuration, while introducing four separate visual themes:
+This package improves the public website copy and the wording across the Client,
+Trainer, Admin and BMI & Transformation workspaces. It is based on the previously
+supplied VII four-dashboard reference build.
 
-* Client: electric blue / cyan
-* Trainer: violet / purple
-* Admin: emerald / teal
-* BMI & Transformation: amber / gold
+CONTENT DIRECTION
+- Clear, professional global-network positioning.
+- Trainer copy explains professional identity, career records, client management,
+  sessions and independent verification.
+- Client copy explains private member records, trainer discovery, enrolment,
+  self-guided progress and the 90-day challenge.
+- Admin copy explains evidence review, verification decisions, account oversight,
+  moderation and platform governance.
+- BMI copy explains measurement entry, adult BMI screening, goal planning and
+  reassessment, without presenting BMI as a diagnosis.
+- Improved spacing and hierarchy for the public "How VII works" cards so step
+  numbers and role labels no longer run together.
 
-Included: compact sidebar navigation, dense dashboard cards, chart-style panels,
-role-specific accent colours, responsive layouts, and a client BMI calculator.
-The BMI calculator currently calculates in the browser only; it does not save
-assessment history to Supabase. No SQL migration is included or required for the
-visual redesign. Persistent BMI history should be added only after reviewing the
-current live schema and confirming the desired fields and access rules.
+PRESERVATION
+- Original Supabase app.js is preserved byte-for-byte from the prior reference ZIP.
+- Existing database tables, policies, auth roles, keys and stored records are not
+  changed. No SQL migration is included or required for this copy update.
+- Four dashboard colour themes remain: Client blue/cyan, Trainer violet, Admin
+  emerald/teal, and BMI amber/gold.
+- Existing visual assets, SVG chart artwork and role navigation are retained.
+- Chart artwork is labelled as illustrative where live historical data is not
+  currently connected.
 
-IMPORTANT PRESERVATION NOTES
-- Existing Supabase application logic is retained; trainer application navigation is restricted to trainer accounts.
-- Existing style.css and visual-upgrade.css are retained.
-- Existing vii-dashboard-visuals.css is retained and overridden by the new theme.
-- No Supabase URL/key, tables, RLS policies, users, or stored records are reset.
-- The chart paths are visual layout examples, not imported personal history.
+FILES
+index.html
+style.css
+app.js
+visual-upgrade.css
+vii-dashboard-visuals.css
+vii-reference-theme.css
+vii-reference-dashboard.js
+vii-copy-polish.css
+README-INSTALL.txt
 
-GITHUB INSTALL
-1. Back up the current repository before uploading.
+INSTALL
+1. Back up the current GitHub repository.
 2. Extract this ZIP.
-3. Upload all files in the ZIP to the same repository root, replacing matching files.
-4. Add vii-reference-theme.css and vii-reference-dashboard.js.
-5. Keep any other repository/deployment files not included here (for example
-   vercel.json, package.json, .gitignore, and project configuration).
-6. Deploy and test using a client, trainer, and admin account.
+3. Upload all files to the existing repository root and replace matching files.
+4. Keep deployment/configuration files not included in this ZIP (for example
+   vercel.json, package.json and .gitignore).
+5. Deploy through Vercel and test with one Client, one Trainer and the Admin account.
 
-This is a frontend rebuild package. It has not been deployed to your Vercel site
-or tested against the live Supabase account from this environment.
+LIMITATIONS
+- This is a copy/content and UI hierarchy improvement, not a new backend release.
+- BMI calculation remains browser-side; assessment history is not saved to Supabase.
+- Do not reset Supabase. No live deployment or live-account integration test has
+  been performed from this environment.

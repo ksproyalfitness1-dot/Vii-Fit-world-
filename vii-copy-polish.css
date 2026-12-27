@@ -1,0 +1,21 @@
+/* VII content hierarchy and editorial polish — copy/layout only; role colours remain in vii-reference-theme.css */
+.journey-steps{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important;align-items:stretch!important}
+.journey-steps article{display:grid!important;grid-template-columns:42px 1fr!important;grid-template-rows:auto auto 1fr!important;column-gap:13px!important;row-gap:10px!important;align-content:start!important;padding:25px!important;min-width:0!important;border:1px solid #28445a!important;border-radius:16px!important;background:linear-gradient(145deg,#10243a,#0a1728)!important;box-shadow:0 18px 42px #0005!important}
+.journey-steps article>b{grid-row:1/4;display:grid!important;place-items:center!important;width:40px!important;height:40px!important;border:1px solid #3984bd!important;border-radius:11px!important;background:#1b4d741c!important;color:#8bcaff!important;font:700 14px 'Space Grotesk',sans-serif!important}
+.journey-steps article>span{display:block!important;align-self:center!important;color:#77baf0!important;font-size:9px!important;line-height:1.5!important;letter-spacing:1.2px!important;font-weight:800!important;overflow-wrap:anywhere!important}
+.journey-steps article>h3{grid-column:2!important;margin:0!important;color:#f1f6fb!important;font:700 17px/1.2 'Space Grotesk',sans-serif!important;letter-spacing:-.035em!important}
+.journey-steps article>p{grid-column:2!important;margin:0!important;color:#a8bacb!important;font-size:12px!important;line-height:1.75!important;max-width:100%!important}
+.journey-heading h2{font:700 clamp(30px,3.8vw,43px)/1.05 'Space Grotesk',sans-serif!important;letter-spacing:-.045em!important}
+.journey-heading>p{max-width:680px!important;font-size:13px!important;line-height:1.8!important;color:#a9bac9!important}
+.section-heading>p{line-height:1.8!important}
+.feature-card p,.story-card p,.principles-grid p{line-height:1.8!important}
+.feature-card h3,.story-card h3{letter-spacing:-.025em!important}
+#view-workspace .reference-panel-head p,#view-workspace .panel-heading p{max-width:620px!important;line-height:1.7!important}
+#view-workspace .reference-kicker{font-size:9px!important;letter-spacing:1.45px!important;font-weight:800!important}
+#view-workspace .metric span{line-height:1.45!important;letter-spacing:1.05px!important}
+#view-workspace .fine-print{font-size:11px!important;line-height:1.7!important;color:#a6b8c9!important}
+#view-workspace .fine-print strong{color:#f0c36c!important}
+#view-workspace .bmi-disclaimer{font-size:10px!important;line-height:1.7!important;color:#a6b8c9!important}
+#view-workspace .reference-chart-note{font-size:10px!important;line-height:1.65!important;color:#8fa6bb!important}
+#view-workspace .panel h3,#view-workspace .reference-panel h3{line-height:1.3!important}
+@media(max-width:760px){.journey-steps{grid-template-columns:1fr!important}.journey-steps article{padding:19px!important}.journey-heading h2{font-size:30px!important}}
