@@ -1,54 +1,30 @@
-VII — PROFESSIONAL COPY & FOUR-DASHBOARD CONTENT UPGRADE
-========================================================
+VII — PUBLIC HOMEPAGE VISUAL POLISH
 
-This package improves the public website copy and the wording across the Client,
-Trainer, Admin and BMI & Transformation workspaces. It is based on the previously
-supplied VII four-dashboard reference build.
-
-CONTENT DIRECTION
-- Clear, professional global-network positioning.
-- Trainer copy explains professional identity, career records, client management,
-  sessions and independent verification.
-- Client copy explains private member records, trainer discovery, enrolment,
-  self-guided progress and the 90-day challenge.
-- Admin copy explains evidence review, verification decisions, account oversight,
-  moderation and platform governance.
-- BMI copy explains measurement entry, adult BMI screening, goal planning and
-  reassessment, without presenting BMI as a diagnosis.
-- Improved spacing and hierarchy for the public "How VII works" cards so step
-  numbers and role labels no longer run together.
-
-PRESERVATION
-- Original Supabase app.js is preserved byte-for-byte from the prior reference ZIP.
-- Existing database tables, policies, auth roles, keys and stored records are not
-  changed. No SQL migration is included or required for this copy update.
-- Four dashboard colour themes remain: Client blue/cyan, Trainer violet, Admin
-  emerald/teal, and BMI amber/gold.
-- Existing visual assets, SVG chart artwork and role navigation are retained.
-- Chart artwork is labelled as illustrative where live historical data is not
-  currently connected.
+This package builds on the previous VII Complete Experience Polish package.
+It keeps the existing Supabase-connected application JavaScript and all
+existing dashboard/workspace assets, while improving the public-facing
+homepage with a richer blue/cyan/violet visual identity, calmer typography,
+clearer copy, refined identity-card illustration, responsive spacing and
+reduced-motion support.
 
 FILES
-index.html
-style.css
-app.js
-visual-upgrade.css
-vii-dashboard-visuals.css
-vii-reference-theme.css
-vii-reference-dashboard.js
-vii-copy-polish.css
-README-INSTALL.txt
+- index.html: updated public homepage copy and new stylesheet link
+- vii-homepage-public.css: public homepage visual treatment
+- app.js and vii-reference-dashboard.js: existing application logic
+- remaining CSS files: existing dashboard and workspace styling
 
 INSTALL
 1. Back up the current GitHub repository.
 2. Extract this ZIP.
-3. Upload all files to the existing repository root and replace matching files.
-4. Keep deployment/configuration files not included in this ZIP (for example
-   vercel.json, package.json and .gitignore).
-5. Deploy through Vercel and test with one Client, one Trainer and the Admin account.
+3. Upload all files to the same repository root and replace matching files.
+4. Keep any additional Vercel/GitHub configuration files that are not in this ZIP.
+5. Let Vercel deploy, then hard-refresh the public site.
 
-LIMITATIONS
-- This is a copy/content and UI hierarchy improvement, not a new backend release.
-- BMI calculation remains browser-side; assessment history is not saved to Supabase.
-- Do not reset Supabase. No live deployment or live-account integration test has
-  been performed from this environment.
+DATABASE
+No SQL or Supabase settings are changed by this visual update.
+The existing app.js is included unchanged from the prior package.
+
+NOTES
+The homepage visual illustration is CSS/HTML artwork, not a gym stock photo.
+The dashboard data and role permissions are not redesigned by this homepage-only
+polish pass. Test sign-in, trainer approval and client workflows after deployment.
