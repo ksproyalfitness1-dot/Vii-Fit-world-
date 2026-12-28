@@ -1,0 +1,22 @@
+/* VII professional workspace interaction polish — additive, no theme replacement. */
+.pro-edit-details{margin:12px 0 8px;border:1px solid rgba(126,180,218,.18);border-radius:14px;background:rgba(8,24,42,.34);overflow:hidden}
+.pro-edit-details summary{cursor:pointer;list-style:none;padding:11px 14px;color:#bfeaff;font-size:.82rem;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;justify-content:space-between}
+.pro-edit-details summary::-webkit-details-marker{display:none}
+.pro-edit-details summary:after{content:'＋';font-size:1rem;color:#69d7ff}
+.pro-edit-details[open] summary:after{content:'−'}
+.pro-edit-details .pro-inline-form{padding:12px 14px 16px;border-top:1px solid rgba(126,180,218,.14)}
+.pro-portfolio-card .pro-edit-details input,.pro-portfolio-card .pro-edit-details textarea,.pro-offer-card .pro-edit-details input,.pro-offer-card .pro-edit-details textarea,.pro-offer-card .pro-edit-details select,.pro-portfolio-card .pro-edit-details select{width:100%;min-width:0}
+.pro-message-thread{min-height:300px;max-height:520px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:14px 4px;scroll-behavior:smooth;overscroll-behavior:contain}
+.pro-message-thread .empty-state{margin:auto;max-width:280px;text-align:center}
+.pro-message-compose{display:flex;gap:10px;align-items:center;margin-top:12px}
+.pro-message-compose input{flex:1;min-width:0}
+.pro-contact{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:12px;border:1px solid transparent;border-radius:13px;background:transparent;color:inherit;cursor:pointer;transition:background .2s,border-color .2s}
+.pro-contact:hover,.pro-contact.active{background:rgba(70,177,232,.09);border-color:rgba(86,199,245,.28)}
+.pro-contact>span:last-child{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pro-contact small{opacity:.66;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+.pro-bubble{max-width:min(82%,620px);align-self:flex-start;padding:11px 14px;border:1px solid rgba(133,185,218,.18);border-radius:15px 15px 15px 4px;background:rgba(115,154,187,.10);overflow-wrap:anywhere}
+.pro-bubble.mine{align-self:flex-end;border-color:rgba(91,207,246,.28);border-radius:15px 15px 4px 15px;background:rgba(42,154,208,.17)}
+.pro-bubble p{margin:0;white-space:pre-wrap;line-height:1.55}
+.pro-bubble small{display:block;margin-top:6px;opacity:.62;font-size:.68rem}
+@media(max-width:640px){.pro-message-layout{grid-template-columns:1fr!important}.pro-message-thread{min-height:240px;max-height:55vh}.pro-message-compose{align-items:stretch}.pro-message-compose .btn{padding-inline:12px}.pro-bubble{max-width:92%}.pro-edit-details .form-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.pro-contact,.pro-message-thread{transition:none;scroll-behavior:auto}}
