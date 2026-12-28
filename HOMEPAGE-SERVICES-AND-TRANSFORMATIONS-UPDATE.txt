@@ -1,0 +1,5 @@
+VII HOMEPAGE SERVICES & TRANSFORMATION DISCOVERY UPDATE
+
+Adds a transformation-inspired editorial section, keeps the existing live VII public trainer preview, and adds discovery cards for gym spaces, nutrition consultation and training consultation. Uses original illustrative imagery; no fabricated client transformations, trainer identities, ratings, gym listings or consultation bookings are presented as real. Member transformation photos must be uploaded with permission. Service discovery CTAs lead to the existing public trainer directory; the note makes clear that gym discovery and consultation workflows depend on future network availability.
+
+Design follows the current official navy / blue / restrained lemon glass palette. Existing app.js, config.js, Supabase schema, SQL, authentication, roles, RLS and workspace screens are unchanged.

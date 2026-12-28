@@ -35,3 +35,5 @@ The homepage now uses an emerald/forest glass palette with seafoam and champagne
 Homepage refresh: the women-training hero image is bundled locally as vii-homepage-women-hero.png; no external image host is required. Homepage spacing has also been tightened for desktop and mobile.
 
 Latest homepage visual update: official navy / blue / lemon palette with a softly faded world-map visual. See HOMEPAGE-OFFICIAL-NAVY-LEMON-UPDATE.txt.
+
+Latest homepage update: added transformation-inspired visuals, live public trainer preview, and discovery cards for gyms, nutrition consultation and training consultation. See HOMEPAGE-SERVICES-AND-TRANSFORMATIONS-UPDATE.txt.
