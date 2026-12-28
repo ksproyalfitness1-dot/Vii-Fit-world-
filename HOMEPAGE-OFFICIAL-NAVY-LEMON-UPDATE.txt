@@ -1,0 +1,8 @@
+VII OFFICIAL NAVY / BLUE / LEMON HOMEPAGE UPDATE
+
+- Restrained navy, slate blue and small lemon accents replace the green-heavy / cyan-crimson homepage palette.
+- World-map image is faded into the hero surface (30% opacity, softened contrast and saturation) so it supports the message rather than dominating.
+- Glass cards use subtle blue-grey borders, restrained blur and consistent rounded corners.
+- Existing animations remain subtle; reduced-motion preferences are respected.
+- New rules are scoped to #page-home and homepage-active body state.
+- Existing app.js, config.js, Supabase schema, SQL, authentication and workspace styles were not edited.
