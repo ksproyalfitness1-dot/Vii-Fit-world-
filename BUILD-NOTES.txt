@@ -1,0 +1,5 @@
+VII GLOBAL PLATFORM — PREMIUM WORKSPACE BUILD
+
+This build preserves the existing static web + Supabase architecture and configuration file. The premium responsive visual layer is added through vii-premium-overhaul.css. app.js is the complete application script carried forward from the latest VII 2.0 package.
+
+No live database migration is required for the visual update. Do not run bundled SQL files blindly against production. Back up GitHub first, preserve config.js, deploy to the existing Vercel project, then test role routing and database-backed workflows with existing accounts.
