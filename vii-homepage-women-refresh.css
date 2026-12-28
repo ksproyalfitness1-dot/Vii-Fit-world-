@@ -1,0 +1,117 @@
+/* VII Homepage refresh — emerald glass + warm champagne. Scoped to public home only. */
+body:has(#page-home.active){
+  background:#071715!important;color:#f4fbf8!important;
+  background-image:radial-gradient(ellipse at 8% 12%,rgba(34,151,119,.22),transparent 35%),radial-gradient(ellipse at 91% 32%,rgba(190,154,93,.13),transparent 32%),linear-gradient(180deg,#0a201d 0%,#071715 62%,#091b19 100%)!important;
+}
+body:has(#page-home.active):before{
+  opacity:.12!important;
+  background-image:linear-gradient(rgba(138,218,190,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(138,218,190,.13) 1px,transparent 1px)!important;
+}
+body:has(#page-home.active) .topbar{
+  background:rgba(5,22,19,.78)!important;border-bottom-color:rgba(126,210,178,.24)!important;
+  box-shadow:0 12px 38px rgba(0,0,0,.24)!important;
+}
+body:has(#page-home.active) .topbar .brand-mark{
+  background:linear-gradient(145deg,rgba(69,180,142,.25),rgba(8,35,29,.86))!important;
+  border-color:rgba(135,222,187,.55)!important;color:#a8f0d0!important;
+  box-shadow:0 0 28px rgba(76,190,145,.17),inset 0 1px rgba(255,255,255,.18)!important;
+}
+body:has(#page-home.active) .topbar .brand-copy small{color:#9abdb0!important}
+body:has(#page-home.active) .public-nav{border-color:rgba(128,207,175,.22)!important;background:rgba(12,43,36,.62)!important}
+body:has(#page-home.active) .public-nav a{color:#c5ddd3!important}
+body:has(#page-home.active) .public-nav a:hover,
+body:has(#page-home.active) .public-nav a.active{
+  color:#f7fff9!important;background:linear-gradient(110deg,rgba(53,166,124,.27),rgba(199,168,112,.12))!important;
+  box-shadow:inset 0 0 0 1px rgba(139,221,183,.24),0 0 20px rgba(47,163,119,.13)!important;
+}
+body:has(#page-home.active) .top-actions .btn-primary,
+#page-home .btn-primary{
+  background:linear-gradient(110deg,#b5efd2 0%,#78d8b2 52%,#e6d0a0 100%)!important;
+  color:#09251d!important;border:1px solid rgba(218,255,233,.68)!important;
+  box-shadow:0 8px 28px rgba(79,190,145,.2),inset 0 1px rgba(255,255,255,.65)!important;
+}
+body:has(#page-home.active) .top-actions .btn-ghost{border-color:rgba(141,208,179,.34)!important;background:rgba(14,42,35,.58)!important;color:#e4f5ed!important}
+#page-home{--home-line:rgba(132,211,179,.27)!important}
+#page-home:before{
+  background:radial-gradient(ellipse at 73% 18%,rgba(40,166,125,.2),transparent 36%),radial-gradient(ellipse at 18% 30%,rgba(184,151,91,.10),transparent 31%),radial-gradient(ellipse at 88% 72%,rgba(50,126,105,.15),transparent 33%)!important;
+}
+#page-home .legacy-hero-wrap{
+  border-bottom-color:rgba(133,210,178,.2)!important;
+  background:linear-gradient(100deg,rgba(5,22,19,.82),rgba(7,31,25,.38) 62%,rgba(8,24,20,.76))!important;
+}
+#page-home .legacy-hero-wrap:after{
+  background:linear-gradient(125deg,transparent 0 57%,rgba(112,211,169,.12) 57.1%,transparent 57.7%),linear-gradient(305deg,transparent 0 76%,rgba(211,183,127,.10) 76.1%,transparent 76.7%)!important;
+}
+#page-home .legacy-copy>.eyebrow{border-color:rgba(139,221,187,.3)!important;background:rgba(12,48,38,.62)!important;color:#b8f0d5!important}
+#page-home .legacy-kicker{color:#9abfac!important}
+#page-home .legacy-copy h1 span{background:linear-gradient(105deg,#8be5bd 0%,#c1f0d4 48%,#e6d0a0 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+#page-home .legacy-copy .hero-lead{color:#c0d8cd!important}
+#page-home .hero-actions .btn-outline{background:rgba(9,37,30,.66)!important;border-color:rgba(143,214,183,.5)!important;color:#e3f6eb!important}
+#page-home .legacy-proof{color:#a7c7b8!important}
+#page-home .legacy-proof .pulse-dot{background:#8be5bd!important;box-shadow:0 0 14px #8be5bd!important}
+#page-home .legacy-quote{border-top-color:rgba(143,214,183,.2)!important}
+#page-home .legacy-quote>span{color:#e6d0a0!important}
+#page-home .legacy-quote p{color:#e0eee6!important}
+#page-home .legacy-visual{border-color:rgba(139,221,187,.5)!important;box-shadow:0 25px 70px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.24),0 0 48px rgba(53,176,128,.16)!important}
+#page-home .legacy-visual-photo{
+  background-image:url('vii-homepage-women-hero.jpg')!important;
+  background-position:center 42%!important;background-size:cover!important;
+  filter:saturate(.88) contrast(1.08)!important;
+}
+#page-home .legacy-visual-shade{
+  background:linear-gradient(90deg,rgba(4,20,16,.4),transparent 58%),linear-gradient(0deg,rgba(4,17,13,.78),transparent 49%),linear-gradient(135deg,rgba(39,165,119,.12),transparent 48%,rgba(196,162,104,.13))!important;
+}
+#page-home .legacy-vii-mark{color:rgba(166,239,203,.23)!important;text-shadow:0 0 35px rgba(99,208,158,.25)!important}
+#page-home .legacy-floating{border-color:rgba(150,222,190,.43)!important;background:rgba(5,31,23,.68)!important}
+#page-home .legacy-icon{background:linear-gradient(145deg,rgba(70,190,143,.28),rgba(205,174,115,.18))!important;color:#b6f4d3!important}
+#page-home .legacy-floating small{color:#b5d3c4!important}
+#page-home .legacy-visual-caption small{color:#b4f1d1!important}
+#page-home .legacy-proofbar{border-color:rgba(132,211,179,.34)!important;background:linear-gradient(110deg,rgba(12,48,37,.76),rgba(10,31,26,.66))!important}
+#page-home .legacy-proofbar article{border-right-color:rgba(142,209,179,.2)!important}
+#page-home .legacy-pillar-icon{color:#a8f0d0!important;background:linear-gradient(145deg,rgba(62,181,133,.24),rgba(195,163,105,.14))!important}
+#page-home .legacy-proofbar article:nth-child(2) .legacy-pillar-icon{color:#e5d09f!important}
+#page-home .legacy-proofbar article:nth-child(3) .legacy-pillar-icon{color:#84e5c1!important}
+#page-home .legacy-proofbar article:nth-child(4) .legacy-pillar-icon{color:#c8f2d6!important}
+#page-home .legacy-proofbar small{color:#a9c8b9!important}
+#page-home .legacy-section-head .eyebrow,#page-home .legacy-career-copy .eyebrow{color:#a7ebc8!important}
+#page-home .legacy-section-head h2 span{color:#9ce8c2!important}
+#page-home .legacy-career-band{background:linear-gradient(110deg,rgba(12,42,32,.94),rgba(8,27,23,.96))!important;border-block-color:rgba(139,213,177,.2)!important}
+#page-home .legacy-career-grid article{border-color:rgba(138,210,176,.27)!important;background:linear-gradient(145deg,rgba(21,62,47,.7),rgba(10,32,26,.76))!important}
+#page-home .legacy-career-grid article>span{color:#a5e7c4!important}
+#page-home .legacy-career-grid article b{color:#effaf3!important}
+#page-home .legacy-career-grid article small{color:#aec9ba!important}
+#page-home .legacy-challenge{border-color:rgba(143,215,181,.36)!important;background:linear-gradient(110deg,rgba(14,53,40,.9),rgba(9,34,29,.94))!important}
+#page-home .challenge-orbit{border-color:rgba(133,231,189,.56)!important;box-shadow:0 0 30px rgba(74,193,141,.18),inset 0 0 30px rgba(74,193,141,.1)!important}
+#page-home .challenge-orbit:before,#page-home .challenge-orbit:after{border-color:rgba(220,192,137,.55)!important}
+#page-home .challenge-dumbbell{color:#e6d0a0!important;text-shadow:0 0 28px rgba(214,185,126,.35)!important}
+#page-home .challenge-copy h2 span{color:#9de8c3!important}
+#page-home .challenge-copy p{color:#b7d1c3!important}
+#page-home .challenge-stamp{border-color:rgba(222,195,142,.55)!important;background:radial-gradient(circle,rgba(219,190,132,.16),rgba(10,36,28,.4))!important}
+#page-home .challenge-stamp b{color:#e7d2a4!important}
+#page-home .legacy-manifesto{background:radial-gradient(ellipse at 50% 0,rgba(47,157,116,.16),transparent 60%)!important}
+#page-home .legacy-manifesto .eyebrow{color:#a8e9c6!important}
+#page-home .legacy-manifesto h2 span{background:linear-gradient(90deg,#9de9c3,#e6d0a0)!important;-webkit-background-clip:text!important;background-clip:text!important}
+#page-home .legacy-manifesto p{color:#abc7b8!important}
+#page-home .legacy-footer{border-top-color:rgba(133,210,178,.23)!important;color:#b0cbbd!important}
+#page-home .legacy-footer-links a{color:#c2dacf!important}
+#page-home .legacy-footer-links a:hover{color:#a5efca!important}
+#page-home .founder-credit{border-color:rgba(222,195,142,.3)!important;background:rgba(222,195,142,.06)!important}
+#page-home .founder-credit span{color:#a9c3b5!important}
+#page-home .founder-credit strong{color:#e7d2a4!important}
+#page-home .legacy-copyright{border-top-color:rgba(133,210,178,.13)!important;color:#819f91!important}
+@media(prefers-reduced-motion:reduce){#page-home *,#page-home *:before,#page-home *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Compact homepage rhythm: keep the women-led hero prominent and remove dead space. */
+#page-home .legacy-hero{min-height:0!important;padding-top:34px!important;padding-bottom:30px!important;gap:26px!important}
+#page-home .legacy-visual{height:420px!important}
+#page-home .legacy-proofbar{margin:14px auto 42px!important}
+#page-home .legacy-section{padding-bottom:44px!important}
+#page-home .legacy-section-head{margin-bottom:18px!important}
+#page-home .legacy-career-band{padding:46px 0!important}
+#page-home .legacy-career-inner{gap:48px!important}
+#page-home .legacy-career-grid article{min-height:132px!important}
+#page-home .legacy-challenge{margin:38px auto 42px!important;min-height:176px!important;padding:22px 30px!important}
+#page-home .legacy-manifesto{padding:42px 0 46px!important}
+#page-home .legacy-visual-photo{background-image:url('vii-homepage-women-hero.jpg')!important;background-position:center 35%!important;background-size:cover!important}
+@media(max-width:900px){#page-home .legacy-hero{padding-top:26px!important;padding-bottom:24px!important;gap:18px!important}#page-home .legacy-visual{height:370px!important}#page-home .legacy-proofbar{margin:12px auto 34px!important}#page-home .legacy-section{padding-bottom:36px!important}#page-home .legacy-career-band{padding:36px 0!important}#page-home .legacy-challenge{margin:30px auto 34px!important;padding:18px 15px!important}#page-home .legacy-manifesto{padding:34px 18px 38px!important}}
+@media(max-width:560px){#page-home .legacy-hero{padding-top:20px!important;padding-bottom:18px!important}#page-home .legacy-visual{height:320px!important}#page-home .legacy-proofbar{margin:10px auto 28px!important}#page-home .legacy-career-band{padding:30px 0!important}#page-home .legacy-challenge{margin:24px auto 28px!important}#page-home .legacy-manifesto{padding:28px 18px 32px!important}}

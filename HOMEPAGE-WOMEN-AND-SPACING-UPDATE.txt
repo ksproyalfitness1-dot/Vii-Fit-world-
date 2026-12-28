@@ -1,0 +1,9 @@
+VII HOMEPAGE — WOMEN-LED HERO + COMPACT SPACING
+
+The public homepage hero now uses a locally bundled, custom-generated image of women training together. It does not depend on a third-party image CDN.
+
+The compact homepage spacing and existing emerald/forest glass styling are retained. Homepage styling remains scoped to #page-home.
+
+No application JavaScript, authentication, role routing, Supabase configuration, SQL schema, data, RLS policies, storage, or workspace styling was changed in this update.
+
+Deploy the complete project contents to the existing GitHub/Vercel project.

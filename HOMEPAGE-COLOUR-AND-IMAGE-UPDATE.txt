@@ -1,0 +1,10 @@
+VII HOMEPAGE COLOUR + HERO IMAGE UPDATE
+
+Only the public homepage has been visually refreshed.
+- Replaced the previous male-athlete hero photograph with a group of women training together in a gym.
+- Changed the homepage-only colour grade to emerald/forest glass with seafoam and warm champagne highlights.
+- Preserved the VII logo text/mark, trainer legacy headline, homepage content, public routes, login/authentication, and all workspace styling.
+- The new homepage CSS is scoped to #page-home and the homepage-active header state.
+- The hero photograph is served from Pexels (photo by Andrea Piacquadio, Pexels photo 3768690).
+
+No Supabase configuration, application JavaScript, SQL, database schema, storage, RLS, or user data was changed in this update.

@@ -28,3 +28,8 @@ NOTES
 The homepage visual illustration is CSS/HTML artwork, not a gym stock photo.
 The dashboard data and role permissions are not redesigned by this homepage-only
 polish pass. Test sign-in, trainer approval and client workflows after deployment.
+
+LATEST HOMEPAGE VISUAL UPDATE
+The homepage now uses an emerald/forest glass palette with seafoam and champagne highlights and a group-women-training hero photograph from Pexels. The existing VII logo, legacy headline, login/authentication and all private workspaces are preserved. The new styling is isolated in vii-homepage-women-refresh.css. No SQL or Supabase changes are required.
+
+Homepage refresh: the women-training hero image is bundled locally as vii-homepage-women-hero.png; no external image host is required. Homepage spacing has also been tightened for desktop and mobile.
