@@ -1,0 +1,9 @@
+VII FINAL DETAIL AUDIT — TRAINER PROFILES, IMAGE POSITIONING & WORKSPACE LABELS
+
+- Public trainer preview cards are larger and more professional, with larger profile photos, readable trainer names, location/workplace, verified status, VII ID, biography, specialisations, experience, career and portfolio counts.
+- Public coaching offerings are visible when a trainer has published them.
+- Connect actions remain attached to the existing connection request handler; no fabricated trainer details are added.
+- Transformation imagery remains below the trainer profiles, with the first (woman) image crop repositioned slightly lower.
+- Workspace sidebar labels can wrap cleanly on desktop and remain horizontally scrollable on mobile; long labels should no longer be clipped.
+- CSS-only changes. Existing app.js, config.js, Supabase schema, SQL, authentication, role routing and data access are unchanged.
+- Gym discovery and consultation CTAs retain their honest directory-based destinations; this update does not claim dedicated gym booking or consultation scheduling exists.
