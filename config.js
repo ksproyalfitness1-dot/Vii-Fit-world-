@@ -1,5 +1,6 @@
-/* VII frontend configuration. Supabase publishable/anon key is safe for browser use with RLS enabled. */
+/* VII V3 browser configuration.
+   This is the project's browser-safe publishable key, not a service_role key. */
 window.VII_CONFIG = {
-  SUPABASE_URL: "https://htfgqzngcwieaudnsbyn.supabase.co",
-  SUPABASE_ANON_KEY: "sb_publishable_eBdUkTZ5H6yuHtRBcec-vA_SITVIfaw"
+  SUPABASE_URL: 'https://htfgqzngcwieaudnsbyn.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_eBdUkTZ5H6yuHtRBcec-vA_SITVIfaw'
 };
