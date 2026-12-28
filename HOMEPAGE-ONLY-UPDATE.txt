@@ -1,0 +1,22 @@
+VII — HOMEPAGE-ONLY GLASS REDESIGN
+
+This update changes only the public homepage presentation and its static profile showcase.
+
+Included files to replace/add in the existing GitHub project:
+- index.html (updated public homepage; existing privacy page and app pages retained)
+- app.js (only homepage preview auto-loading was disabled; existing authentication, role routing, workspace and directory logic are retained)
+- vii-homepage-glass.css (new homepage-scoped glass visual system)
+
+No SQL is included or required. No Supabase schema, records, credentials, RLS policies, storage, or project connection are changed. Existing authentication still uses the project's current config.js, which is intentionally not included in this package.
+
+Homepage showcase profiles and portrait images are illustrative static design examples only. They are not live VII members, real trainer records, or verification claims. The live trainer directory remains a separate existing page and retains its existing behavior when opened.
+
+Deployment:
+1. Back up the current GitHub files.
+2. Replace index.html and app.js with the included versions.
+3. Add vii-homepage-glass.css to the project root.
+4. Do not replace or delete config.js, locations.js, existing CSS, SQL, or other app files.
+5. Commit and deploy using the existing Vercel project.
+6. Hard refresh (Ctrl+Shift+R). Check Home, Privacy Policy, login, trainer directory, and existing role workspaces.
+
+Validation in this package: HTML parser, JavaScript syntax, CSS brace balance, and ZIP integrity. Live browser deployment and external image host availability were not tested.
