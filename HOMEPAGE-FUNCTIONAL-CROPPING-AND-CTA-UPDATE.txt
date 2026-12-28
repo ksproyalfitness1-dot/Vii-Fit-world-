@@ -1,0 +1,12 @@
+VII HOMEPAGE — FUNCTIONAL CROPPING, NAVIGATION & SPACING UPDATE
+
+- Refined portrait image crop and subject positioning for all three homepage discovery images, with responsive ratios for desktop, tablet and mobile.
+- Added real navigation actions to each transformation visual: 90-day journey, trainer directory and nutrition-specialist directory search.
+- Connected gym/fitness-space discovery CTA to the existing verified trainer directory, searching trainer workplace and location fields; this does not claim a separate gym database exists.
+- Connected nutrition and training consultation CTAs to the verified trainer directory with pre-filled speciality searches.
+- Expanded directory text matching to include current workplace, so gym-related workplace searches can return relevant public trainers.
+- Reduced excessive section spacing, aligned cards, balanced text and CTA placement, and kept responsive glass styling.
+- Existing public trainer preview remains data-driven from approved, public, verified VII profiles. No fake trainer profiles, ratings or transformation results were added.
+- Existing authentication, role routing, Supabase config, SQL, RLS and workspace code are preserved. app.js has only a small additive change for homepage directory-query routing and workplace search.
+
+Note: Gym discovery uses trainer workplace/location information in the current VII directory. A dedicated gym listing and consultation booking system requires separate data and workflow support before it can be advertised as a fully available service.

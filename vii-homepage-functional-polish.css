@@ -1,0 +1,73 @@
+/* VII homepage functional polish: image crop, spacing, readable glass cards and CTAs. */
+#page-home .vii-home-transform{padding:48px 0 42px!important}
+#page-home .vii-home-section-head{margin-bottom:20px!important;gap:18px!important}
+#page-home .vii-transform-grid{align-items:stretch;gap:18px!important}
+#page-home .vii-transform-card{
+  min-height:0!important;aspect-ratio:4/5;max-height:470px;border-radius:17px!important;
+  background:#10213a!important;display:block;overflow:hidden;
+}
+#page-home .vii-transform-card img{
+  object-fit:cover!important;width:100%!important;height:100%!important;
+  object-position:center 26%!important;filter:saturate(.84) contrast(1.02)!important;
+}
+#page-home .vii-transform-card:nth-child(2) img{object-position:center 29%!important}
+#page-home .vii-transform-card:nth-child(3) img{object-position:center 31%!important}
+#page-home .vii-transform-card:after{
+  inset:36% 0 0!important;
+  background:linear-gradient(0deg,rgba(5,15,29,.98) 0%,rgba(5,15,29,.82) 34%,rgba(5,15,29,.14) 100%)!important;
+}
+#page-home .vii-transform-copy{left:20px!important;right:20px!important;bottom:19px!important}
+#page-home .vii-transform-copy span{font-size:9px!important;line-height:1.4!important}
+#page-home .vii-transform-copy h3{font-size:clamp(17px,1.55vw,21px)!important;line-height:1.2!important;margin:8px 0 6px!important}
+#page-home .vii-transform-copy p{font-size:12px!important;line-height:1.55!important;max-width:34ch}
+#page-home .vii-transform-copy a{
+  display:inline-flex;align-items:center;gap:10px;margin-top:13px;padding:9px 12px;
+  border:1px solid rgba(177,202,232,.32);border-radius:9px;
+  background:rgba(17,39,66,.72);backdrop-filter:blur(12px);
+  color:#edf4fd;text-decoration:none;font-size:11px;font-weight:700;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+#page-home .vii-transform-copy a b{color:#d9ed62;font-size:14px}
+#page-home .vii-transform-copy a:hover{background:rgba(34,65,101,.88);border-color:rgba(217,237,98,.5);transform:translateY(-1px)}
+#page-home .vii-image-disclaimer{font-size:10px!important;margin-top:10px!important}
+#page-home .vii-home-services{padding:46px 0 48px!important}
+#page-home .vii-service-grid{align-items:stretch;gap:16px!important}
+#page-home .vii-service-card{min-height:0!important;display:flex;flex-direction:column;padding:22px!important}
+#page-home .vii-service-card .vii-service-icon{margin-bottom:13px!important}
+#page-home .vii-service-card h3{font-size:18px!important;line-height:1.28!important}
+#page-home .vii-service-card p{min-height:0!important;flex:1;font-size:12px!important;line-height:1.65!important;margin-bottom:17px!important}
+#page-home .vii-service-card a{margin-top:auto;padding-top:13px!important;font-size:11px!important}
+#page-home .vii-service-note{margin-top:14px!important;padding:12px 14px!important}
+#page-home .vii-service-note p{font-size:10px!important;line-height:1.6!important}
+#page-home .legacy-proofbar{margin-top:0!important;margin-bottom:0!important}
+#page-home .legacy-section.legacy-trainers{padding-top:42px!important;padding-bottom:24px!important}
+#page-home .legacy-trainer-shell .trainer-grid{align-items:stretch}
+#page-home .legacy-career-band{margin-top:8px!important}
+#page-home .legacy-challenge{margin-top:38px!important;margin-bottom:38px!important}
+#page-home .legacy-manifesto{padding-top:48px!important;padding-bottom:48px!important}
+#page-home .legacy-footer{padding-top:28px!important;padding-bottom:24px!important}
+#page-home .vii-transform-card,#page-home .vii-service-card{animation:viiHomeCardIn .55s ease both}
+#page-home .vii-transform-card:nth-child(2),#page-home .vii-service-card:nth-child(2){animation-delay:.08s}
+#page-home .vii-transform-card:nth-child(3),#page-home .vii-service-card:nth-child(3){animation-delay:.16s}
+@keyframes viiHomeCardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){
+ #page-home .vii-transform-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #page-home .vii-transform-card{aspect-ratio:4/5;max-height:450px}
+ #page-home .vii-transform-card:last-child{grid-column:1/-1;max-width:calc(50% - 9px);justify-self:center;width:100%}
+ #page-home .vii-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #page-home .vii-service-card:last-child{grid-column:1/-1}
+}
+@media(max-width:560px){
+ #page-home .vii-home-transform{padding:35px 0 32px!important}
+ #page-home .vii-home-services{padding:34px 0 36px!important}
+ #page-home .vii-home-section-head{margin-bottom:15px!important}
+ #page-home .vii-transform-grid,#page-home .vii-service-grid{grid-template-columns:1fr!important;gap:12px!important}
+ #page-home .vii-transform-card{aspect-ratio:4/4.3;max-height:none;min-height:0!important}
+ #page-home .vii-transform-card:last-child{grid-column:auto;max-width:none}
+ #page-home .vii-transform-copy{left:17px!important;right:17px!important;bottom:16px!important}
+ #page-home .vii-service-card:last-child{grid-column:auto}
+ #page-home .legacy-section.legacy-trainers{padding-top:30px!important;padding-bottom:18px!important}
+ #page-home .legacy-challenge{margin-top:26px!important;margin-bottom:26px!important}
+ #page-home .legacy-manifesto{padding-top:36px!important;padding-bottom:36px!important}
+}
+@media(prefers-reduced-motion:reduce){#page-home .vii-transform-card,#page-home .vii-service-card{animation:none!important}}
