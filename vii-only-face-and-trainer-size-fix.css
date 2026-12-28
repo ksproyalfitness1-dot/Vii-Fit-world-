@@ -1,0 +1,87 @@
+/* VII targeted correction: keep the woman's face visible and enlarge trainer cards only. */
+#page-home .vii-transform-card:first-child img{
+  object-position:center 12%!important;
+}
+/* Give each public trainer card more room, rather than squeezing three small cards across. */
+#page-home #homeTrainerPreview{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:22px!important;
+}
+#page-home .legacy-trainer-shell .trainer-card-public{
+  min-height:420px!important;
+  padding:25px!important;
+  border-radius:22px!important;
+}
+#page-home .legacy-trainer-shell .trainer-card-head{
+  grid-template-columns:112px minmax(0,1fr)!important;
+  gap:19px!important;
+  min-height:122px!important;
+  padding-bottom:20px!important;
+}
+#page-home .legacy-trainer-shell .avatar{
+  width:112px!important;
+  height:112px!important;
+  border-radius:22px!important;
+}
+#page-home .legacy-trainer-shell .avatar img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center 28%!important;
+  border-radius:20px!important;
+}
+#page-home .legacy-trainer-shell .trainer-card-head h3{
+  font-size:20px!important;
+  line-height:1.25!important;
+}
+#page-home .legacy-trainer-shell .trainer-card-head small{
+  font-size:11px!important;
+  line-height:1.5!important;
+}
+#page-home .legacy-trainer-shell .verified-label{
+  font-size:10px!important;
+  padding:6px 10px!important;
+}
+#page-home .legacy-trainer-shell .vii-public-id{
+  font-size:10px!important;
+  margin:16px 0 12px!important;
+}
+#page-home .legacy-trainer-shell .vii-public-id b{font-size:13px!important}
+#page-home .legacy-trainer-shell .trainer-card-public>p{
+  font-size:12px!important;
+  line-height:1.7!important;
+  min-height:62px!important;
+}
+#page-home .legacy-trainer-shell .speciality-list span{
+  font-size:10px!important;
+  padding:7px 10px!important;
+}
+#page-home .legacy-trainer-shell .vii-public-proof{
+  font-size:10px!important;
+  gap:14px!important;
+}
+#page-home .legacy-trainer-shell .vii-public-proof b{font-size:14px!important}
+#page-home .legacy-trainer-shell .list-row{
+  margin-top:16px!important;
+  padding-top:15px!important;
+  gap:14px!important;
+}
+#page-home .legacy-trainer-shell .list-row strong{font-size:12px!important}
+#page-home .legacy-trainer-shell .list-row small{font-size:10px!important}
+#page-home .legacy-trainer-shell .list-row .btn{
+  padding:10px 15px!important;
+  font-size:11px!important;
+}
+@media(max-width:900px){
+  #page-home #homeTrainerPreview{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+  #page-home .legacy-trainer-shell .trainer-card-head{grid-template-columns:94px minmax(0,1fr)!important;gap:14px!important}
+  #page-home .legacy-trainer-shell .avatar{width:94px!important;height:94px!important}
+}
+@media(max-width:600px){
+  #page-home #homeTrainerPreview{grid-template-columns:1fr!important;gap:14px!important}
+  #page-home .legacy-trainer-shell .trainer-card-public{min-height:0!important;padding:19px!important}
+  #page-home .legacy-trainer-shell .trainer-card-head{grid-template-columns:88px minmax(0,1fr)!important;gap:13px!important;min-height:96px!important}
+  #page-home .legacy-trainer-shell .avatar{width:88px!important;height:88px!important}
+  #page-home .legacy-trainer-shell .trainer-card-head h3{font-size:17px!important}
+  #page-home .legacy-trainer-shell .vii-public-proof{gap:10px!important;flex-wrap:wrap!important}
+}

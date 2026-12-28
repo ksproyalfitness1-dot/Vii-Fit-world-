@@ -1,0 +1,25 @@
+/* VII homepage-only fitness icon motion. Decorative, lightweight and reduced-motion safe. */
+#page-home .legacy-visual{isolation:isolate}
+#page-home .vii-fitness-float{position:absolute;z-index:4;display:grid;place-items:center;width:54px;height:54px;border:1px solid rgba(125,205,255,.28);border-radius:17px;background:linear-gradient(145deg,rgba(20,51,78,.82),rgba(7,20,36,.72));box-shadow:0 12px 34px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.09);backdrop-filter:blur(12px);font-size:25px;line-height:1;pointer-events:none;animation:viiFitnessFloat 5.8s ease-in-out infinite}
+#page-home .vii-fitness-float-one{top:14%;left:5%;animation-delay:-1.2s}
+#page-home .vii-fitness-float-two{right:4%;top:43%;animation-delay:-3.1s}
+#page-home .vii-fitness-float-three{left:12%;bottom:13%;animation-delay:-4.4s}
+#page-home .vii-fitness-float::after{content:"";position:absolute;inset:-5px;border:1px solid rgba(125,205,255,.12);border-radius:21px;animation:viiIconHalo 3.8s ease-out infinite}
+#page-home .legacy-pillar-icon,#page-home .vii-service-icon{transform-origin:50% 55%;transition:transform .28s ease,filter .28s ease}
+#page-home .legacy-proofbar article:hover .legacy-pillar-icon,#page-home .vii-service-card:hover .vii-service-icon{transform:translateY(-5px) rotate(-5deg) scale(1.08);filter:drop-shadow(0 5px 12px rgba(74,190,255,.25))}
+#page-home .legacy-pillar-icon{animation:viiIconBreathe 4.8s ease-in-out infinite}
+#page-home .legacy-proofbar article:nth-child(2) .legacy-pillar-icon{animation-delay:-1.2s}
+#page-home .legacy-proofbar article:nth-child(3) .legacy-pillar-icon{animation-delay:-2.4s}
+#page-home .legacy-proofbar article:nth-child(4) .legacy-pillar-icon{animation-delay:-3.6s}
+#page-home .vii-service-icon{animation:viiIconBreathe 5.2s ease-in-out infinite}
+#page-home .vii-service-card:nth-child(2) .vii-service-icon{animation-delay:-1.7s}
+#page-home .vii-service-card:nth-child(3) .vii-service-icon{animation-delay:-3.2s}
+#page-home .vii-transform-card{transition:transform .35s ease,box-shadow .35s ease}
+#page-home .vii-transform-card:hover{transform:translateY(-6px);box-shadow:0 22px 52px rgba(0,0,0,.22)}
+#page-home .vii-transform-card img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+#page-home .vii-transform-card:hover img{transform:scale(1.045)}
+@keyframes viiFitnessFloat{0%,100%{transform:translate3d(0,0,0) rotate(-4deg)}50%{transform:translate3d(0,-13px,0) rotate(4deg)}}
+@keyframes viiIconHalo{0%{transform:scale(.86);opacity:.55}100%{transform:scale(1.25);opacity:0}}
+@keyframes viiIconBreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media(max-width:700px){#page-home .vii-fitness-float{width:42px;height:42px;border-radius:14px;font-size:20px}#page-home .vii-fitness-float-one{top:8%;left:2%}#page-home .vii-fitness-float-two{right:2%;top:48%}#page-home .vii-fitness-float-three{left:5%;bottom:8%}}
+@media(prefers-reduced-motion:reduce){#page-home .vii-fitness-float,#page-home .vii-fitness-float::after,#page-home .legacy-pillar-icon,#page-home .vii-service-icon{animation:none!important}#page-home .vii-transform-card,#page-home .vii-transform-card img{transition:none!important}}
