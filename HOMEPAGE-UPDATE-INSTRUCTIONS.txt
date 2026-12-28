@@ -1,0 +1,19 @@
+VII GLOBAL HOMEPAGE UPDATE
+
+This release refreshes the public homepage only. Existing workspace sections, role routing, authentication, Supabase initialization, and application logic are retained.
+
+Files changed for this homepage update:
+- index.html
+- vii-homepage-global.css (new stylesheet, loaded after the existing styles)
+
+No SQL migration is required. No Supabase schema, credentials, RLS policies, or storage settings were changed.
+
+Deployment:
+1. Extract this ZIP.
+2. Upload/commit the included project files to the existing GitHub repository, preserving the existing config.js values.
+3. Deploy with the existing Vercel project.
+4. Hard-refresh the website after deployment (Ctrl+Shift+R).
+
+The full source package includes the existing VII app files as they were in the current working project. The homepage additions use existing navigation/auth hooks (data-go, data-auth, trainerJoinBtn) and retain the existing privacy and workspace pages.
+
+Validation performed: HTML parser check, JavaScript syntax check of app.js, stylesheet brace-balance check, and ZIP creation. A live browser/Supabase deployment test has not been performed.
