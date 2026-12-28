@@ -1,0 +1,91 @@
+/* VII visual balance update: emerald foundation with teal, violet and champagne accents. */
+:root{
+  --vii-emerald:#63d6a0;
+  --vii-mint:#a8f0ce;
+  --vii-teal:#50d5ce;
+  --vii-violet:#b69aff;
+  --vii-champagne:#e7c98f;
+  --vii-rose:#e99ac3;
+}
+/* Keep the homepage green identity, but give it a richer multi-tone finish. */
+#page-home .legacy-copy h1 span,
+#page-home .legacy-section-head h2 span{
+  background:linear-gradient(100deg,var(--vii-mint) 0%,var(--vii-teal) 38%,var(--vii-champagne) 72%,var(--vii-violet) 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+}
+#page-home .legacy-proofbar,
+#page-home .legacy-career-band,
+#page-home .legacy-challenge{
+  background-image:linear-gradient(112deg,rgba(10,42,33,.91),rgba(11,34,39,.88) 52%,rgba(32,24,48,.72))!important;
+}
+#page-home .legacy-pillar-icon:nth-child(1){color:var(--vii-mint)!important}
+#page-home .legacy-proofbar article:nth-child(2) .legacy-pillar-icon{color:var(--vii-teal)!important}
+#page-home .legacy-proofbar article:nth-child(3) .legacy-pillar-icon{color:var(--vii-violet)!important}
+#page-home .legacy-proofbar article:nth-child(4) .legacy-pillar-icon{color:var(--vii-champagne)!important}
+/* Public trainer profiles: no more one-note blue cards. Keep real trainer photos untouched. */
+#page-home .legacy-trainer-shell .trainer-card-public,
+.trainer-card-public{
+  --profile-accent:var(--vii-emerald);
+  --profile-accent-soft:rgba(99,214,160,.24);
+  border:1px solid color-mix(in srgb,var(--profile-accent) 42%,transparent)!important;
+  background-image:linear-gradient(145deg,rgba(12,34,31,.91),rgba(10,19,29,.94) 62%,rgba(25,21,39,.88)),url('vii-trainer-card-texture.png')!important;
+  background-size:cover!important;background-position:center!important;
+  box-shadow:0 18px 42px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.11),0 0 24px var(--profile-accent-soft)!important;
+  backdrop-filter:blur(18px);
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+#page-home .legacy-trainer-shell .trainer-card-public:nth-child(4n+2),
+.trainer-card-public:nth-child(4n+2){--profile-accent:var(--vii-teal);--profile-accent-soft:rgba(80,213,206,.2)}
+#page-home .legacy-trainer-shell .trainer-card-public:nth-child(4n+3),
+.trainer-card-public:nth-child(4n+3){--profile-accent:var(--vii-violet);--profile-accent-soft:rgba(182,154,255,.2)}
+#page-home .legacy-trainer-shell .trainer-card-public:nth-child(4n+4),
+.trainer-card-public:nth-child(4n+4){--profile-accent:var(--vii-champagne);--profile-accent-soft:rgba(231,201,143,.18)}
+#page-home .legacy-trainer-shell .trainer-card-public:hover,
+.trainer-card-public:hover{
+  transform:translateY(-4px);
+  border-color:var(--profile-accent)!important;
+  box-shadow:0 23px 50px rgba(0,0,0,.32),0 0 28px var(--profile-accent-soft)!important;
+}
+#page-home .legacy-trainer-shell .trainer-card-head,
+.trainer-card-public .trainer-card-head{border-bottom-color:color-mix(in srgb,var(--profile-accent) 25%,transparent)!important}
+#page-home .legacy-trainer-shell .avatar,
+.trainer-card-public .avatar{
+  border:1px solid color-mix(in srgb,var(--profile-accent) 72%,white 8%)!important;
+  background:linear-gradient(140deg,color-mix(in srgb,var(--profile-accent) 78%,#15232a),#151827 78%)!important;
+  box-shadow:0 7px 23px var(--profile-accent-soft),inset 0 1px rgba(255,255,255,.2)!important;
+}
+#page-home .legacy-trainer-shell .vii-public-id b,
+.trainer-card-public .vii-public-id b{color:var(--profile-accent)!important}
+#page-home .legacy-trainer-shell .speciality-list span,
+.trainer-card-public .speciality-list span{
+  border-color:color-mix(in srgb,var(--profile-accent) 30%,transparent)!important;
+  background:color-mix(in srgb,var(--profile-accent) 10%,rgba(9,19,29,.8))!important;
+}
+#page-home .legacy-trainer-shell .vii-public-proof,
+.trainer-card-public .vii-public-proof{border-top-color:color-mix(in srgb,var(--profile-accent) 22%,transparent)!important}
+#page-home .legacy-trainer-shell .list-row .btn,
+.trainer-card-public .list-row .btn{
+  color:var(--profile-accent)!important;
+  border-color:color-mix(in srgb,var(--profile-accent) 46%,transparent)!important;
+  background:color-mix(in srgb,var(--profile-accent) 11%,rgba(10,20,30,.7))!important;
+}
+/* Trainer workspace identity card gets a premium emerald/teal/violet/champagne blend. */
+.trainer-id-card{
+  border-color:rgba(99,214,160,.38)!important;
+  background:linear-gradient(145deg,rgba(19,62,51,.88),rgba(12,27,38,.94) 58%,rgba(35,27,52,.86))!important;
+  box-shadow:0 20px 50px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.09),0 0 28px rgba(99,214,160,.1)!important;
+}
+.trainer-id-card .trainer-avatar{
+  background:linear-gradient(135deg,var(--vii-emerald),var(--vii-teal) 52%,var(--vii-violet))!important;
+  color:#071b19!important;box-shadow:0 8px 22px rgba(80,213,206,.2)!important;
+}
+.trainer-id-card>strong{color:var(--vii-mint)!important}
+.trainer-id-bottom b{color:var(--vii-champagne)!important}
+@media(prefers-reduced-motion:reduce){.trainer-card-public{transition:none!important}}
+/* Directory cards use the same accent rotation when rendered outside the homepage preview. */
+.trainer-grid>.trainer-card{--profile-accent:var(--vii-emerald);border-color:rgba(99,214,160,.35)!important;background:linear-gradient(145deg,rgba(14,43,37,.94),rgba(9,21,31,.96) 65%,rgba(28,23,43,.9))!important;box-shadow:0 14px 34px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.08)!important}
+.trainer-grid>.trainer-card:nth-child(4n+2){--profile-accent:var(--vii-teal);border-color:rgba(80,213,206,.38)!important}
+.trainer-grid>.trainer-card:nth-child(4n+3){--profile-accent:var(--vii-violet);border-color:rgba(182,154,255,.38)!important}
+.trainer-grid>.trainer-card:nth-child(4n+4){--profile-accent:var(--vii-champagne);border-color:rgba(231,201,143,.38)!important}
+.trainer-grid>.trainer-card .trainer-avatar{border:1px solid var(--profile-accent)!important;background:linear-gradient(135deg,var(--profile-accent),#17212b 85%)!important;color:#071a19!important}
+.trainer-grid>.trainer-card .trainer-id{color:var(--profile-accent)!important}
