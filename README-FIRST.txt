@@ -1,45 +1,44 @@
-VII V3 — COMPLETE FRONTEND SOURCE FILES (STAGING)
-=================================================
+VII STAGING — VISUAL UPGRADE PACK
+=================================
+This is a safe visual enhancement pack, not a replacement for your full VII repository.
+It does not change Supabase, authentication, RLS, database tables, or production.
 
-FILES IN THIS FOLDER
-- index.html       Complete page structure: public homepage, login/signup, workspaces
-- styles.css      Responsive premium navy / blue / cyan visual system
-- app.js          Supabase email/password auth, role routing, public trainer directory,
-                  workspace navigation and safe UI rendering
-- config.js       Already contains the VII Supabase URL and browser-safe publishable key
-- config.example.js  Configuration template
-- vercel.json     Static Vercel hosting configuration
+FILES
+-----
+vii-visual-upgrade.css  Premium dark navy/cyan visual system, compact trainer cards,
+                        larger portrait treatment, stat tiles, responsive layout.
+vii-visual-upgrade.js   Optional chart renderer. It only renders values supplied by
+                        your existing authenticated data queries. It shows an empty
+                        state when data is not supplied; it does not create fake data.
 
-UPLOAD — FOLLOW THESE STEPS ONLY
-1. Download and extract this ZIP on your computer.
-2. Open your GitHub repository: https://github.com/ksproyalfitness1-dot/Vii-Fit-world-
-3. Create a new branch named: vii-v3-staging
-4. In that branch, upload all 7 files from this folder to a NEW folder named vii-v3-staging.
-5. Do not delete or overwrite the existing root files.
-6. In Vercel, create a Preview deployment with Root Directory = vii-v3-staging.
-7. Test the preview before considering any production replacement.
+INSTALL ON VII STAGING ONLY
+---------------------------
+1. In the VII GitHub repository, switch to your staging branch (not main/production).
+2. Upload both files to the repository root (or a /assets folder, then adjust paths).
+3. In the staging index.html <head>, add:
+   <link rel="stylesheet" href="/vii-visual-upgrade.css">
+4. Before </body>, add:
+   <script defer src="/vii-visual-upgrade.js"></script>
+5. Commit to the staging branch and let its Vercel deployment run.
 
-SUPABASE SAFETY
-- Uses the existing VII Supabase project and browser-safe publishable key.
-- Never add a service_role key to frontend files.
-- Do not rerun the foundation or security migrations as part of this upload.
-- Do not delete, rename, truncate or reset existing tables, users or storage buckets.
-- Admin access is never granted by public signup.
+OPTIONAL MARKUP HOOKS
+---------------------
+Trainer image: add data-vii-trainer-photo to the existing <img>.
+Trainer card: add data-vii-trainer-card to the existing card wrapper.
+Stat tile: add data-vii-stat to the existing stat wrapper.
+Chart container example:
+<div data-vii-chart
+     data-vii-title="Client weight trend"
+     data-vii-subtitle="Last 30 days"
+     data-vii-values='[{"label":"Week 1","value":82.4},{"label":"Week 2","value":81.8},{"label":"Week 3","value":81.2}]'></div>
 
-IMPORTANT FEATURE STATUS — PLEASE READ
-This is the full source-file set for the current V3 frontend shell, not a claim that
-all VII platform workflows are finished or production-tested. It currently includes
-public landing page, authentication, role-based workspace routing and the public
-verified-trainer directory query. The following still require exact V3 schema/RPC
-contracts and end-to-end testing before they can be called functional: connection
-requests and acceptance, booking lifecycle, BMI save/history, consent-controlled
-progress, 90-day challenge logging, trainer application submission, admin approval,
-private storage uploads, and nutrition-provider integration.
+IMPORTANT: The values above are only a markup example. Replace them with real values
+from your existing Supabase query; do not publish sample/demo values as user metrics.
+For production charts, pass data only after the signed-in user's access/RLS checks.
 
-The current database audit confirms the V3 tables and security policies exist, but
-this frontend package does not yet implement all of those write workflows. Do not
-invite real users or switch the live site to this preview until those are connected
-and tested with non-sensitive test accounts.
-
-If a directory query returns a column error, stop and match the select list to the
-actual vii3_trainer_profiles columns. Do not disable RLS to bypass errors.
+WHY THIS IS A PATCH, NOT A FULL REBUILD
+---------------------------------------
+The current repository source was not available as an uploaded ZIP in this chat, so
+this pack intentionally avoids overwriting unknown existing files or breaking the
+current login/dashboard code. To integrate the styles into exact VII components and
+wire each chart to its actual table/query, the current staging source ZIP is required.
