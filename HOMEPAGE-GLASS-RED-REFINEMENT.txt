@@ -1,0 +1,10 @@
+VII HOMEPAGE + GLASS SYSTEM REFINEMENT
+
+- Removed the women-training hero photograph from the homepage.
+- Replaced the photo area with an abstract dark glass visual built from CSS gradients and geometry.
+- Balanced emerald/teal with restrained red accents, while retaining violet and champagne details.
+- Standardised glass blur, translucent surfaces, subtle borders, shadows and hover motion across public pages and workspaces.
+- Trainer profile cards now rotate emerald, red, violet and champagne accents instead of relying on blue.
+- Existing trainer photos, authentication, app logic, Supabase configuration, SQL and data are unchanged.
+
+No database migration is required.

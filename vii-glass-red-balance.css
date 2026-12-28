@@ -1,0 +1,89 @@
+/* VII finishing pass: remove people photography, balance green with restrained red, and unify glass surfaces across pages. */
+:root{
+  --vii-glass-red:#ff526d;
+  --vii-glass-red-soft:rgba(255,82,109,.18);
+  --vii-glass-green:#63d6a0;
+  --vii-glass-teal:#50d5ce;
+  --vii-glass-violet:#b69aff;
+  --vii-glass-gold:#e7c98f;
+  --vii-glass-surface:rgba(10,20,32,.70);
+  --vii-glass-line:rgba(183,220,231,.20);
+}
+
+/* Hero keeps its visual weight, but no people/photo remain. */
+#page-home .legacy-visual{
+  position:relative!important;
+  overflow:hidden!important;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 72% 22%,rgba(255,82,109,.24),transparent 34%),
+    radial-gradient(ellipse at 20% 76%,rgba(80,213,206,.23),transparent 42%),
+    radial-gradient(ellipse at 52% 48%,rgba(99,214,160,.12),transparent 58%),
+    linear-gradient(135deg,#07131b 0%,#102b2b 42%,#171626 75%,#250f1c 100%)!important;
+  border:1px solid rgba(166,218,218,.32)!important;
+  box-shadow:0 22px 65px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.14),0 0 34px rgba(255,82,109,.08)!important;
+}
+#page-home .legacy-visual:before{
+  content:"";position:absolute;inset:8%;z-index:-1;border:1px solid rgba(255,255,255,.10);border-radius:28px;
+  background:repeating-linear-gradient(135deg,transparent 0 46px,rgba(255,255,255,.025) 47px 48px);
+  transform:skewX(-8deg);
+}
+#page-home .legacy-visual-photo{display:none!important;background:none!important;opacity:0!important}
+#page-home .legacy-visual-shade{display:none!important}
+#page-home .legacy-vii-mark{color:rgba(220,255,246,.13)!important;text-shadow:0 0 48px rgba(80,213,206,.18)!important}
+#page-home .legacy-floating,
+#page-home .legacy-visual-caption{
+  background:linear-gradient(135deg,rgba(14,35,39,.76),rgba(22,19,34,.72))!important;
+  border:1px solid rgba(190,229,226,.27)!important;
+  box-shadow:0 15px 38px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.12)!important;
+  backdrop-filter:blur(22px) saturate(145%)!important;
+}
+#page-home .legacy-float-bottom .legacy-icon{color:var(--vii-glass-red)!important}
+#page-home .legacy-visual-caption small{color:#ff9bab!important}
+
+/* A little red breaks up the green without turning the whole product red. */
+#page-home .legacy-copy h1 span,
+#page-home .legacy-section-head h2 span{
+  background:linear-gradient(100deg,#a8f0ce 0%,#50d5ce 36%,#e7c98f 66%,#ff7188 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+}
+#page-home .legacy-hero-wrap:before,
+#page-home .legacy-challenge:before{background:linear-gradient(115deg,rgba(80,213,206,.16),transparent 38%,rgba(255,82,109,.14))!important}
+#page-home .legacy-challenge{border-color:rgba(255,105,127,.34)!important;box-shadow:0 20px 55px rgba(0,0,0,.24),0 0 26px rgba(255,82,109,.08),inset 0 1px rgba(255,255,255,.12)!important}
+#page-home .legacy-proofbar article:nth-child(4) .legacy-pillar-icon{color:var(--vii-glass-red)!important}
+
+/* Consistent glass language across public pages and all workspaces. */
+:where(.panel,.dashboard-card,.trainer-kpi,.trainer-analytics-card,.client-kpi,.admin-kpi,.workspace-panel,.workspace-card,.trainer-card,.trainer-card-public,.legacy-proofbar,.legacy-career-grid article,.legacy-challenge,.modal-card,.journey-feature,.journey-step,.about-grid article){
+  backdrop-filter:blur(18px) saturate(135%);
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
+  box-shadow:0 16px 42px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.09);
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease,background .24s ease;
+}
+:where(.panel,.dashboard-card,.trainer-kpi,.trainer-analytics-card,.client-kpi,.admin-kpi,.workspace-panel,.workspace-card,.trainer-card,.trainer-card-public,.legacy-proofbar,.legacy-career-grid article,.legacy-challenge,.modal-card,.journey-feature,.journey-step,.about-grid article){
+  border-color:var(--vii-glass-line);
+}
+:where(.panel,.dashboard-card,.workspace-panel,.workspace-card,.trainer-card,.trainer-card-public,.trainer-kpi,.trainer-analytics-card,.client-kpi,.admin-kpi){
+  background-image:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.012) 46%,rgba(255,82,109,.035))!important;
+}
+:where(.panel,.dashboard-card,.workspace-panel,.workspace-card,.trainer-card,.trainer-card-public,.trainer-kpi,.trainer-analytics-card,.client-kpi,.admin-kpi):hover{
+  border-color:rgba(255,125,145,.34)!important;
+  box-shadow:0 20px 48px rgba(0,0,0,.27),0 0 22px rgba(255,82,109,.07),inset 0 1px rgba(255,255,255,.13)!important;
+}
+
+/* Trainer profile cards use a deliberate rotating palette, not one blue treatment. */
+.trainer-card-public,.trainer-grid>.trainer-card{--profile-accent:var(--vii-glass-green)!important;--profile-accent-soft:rgba(99,214,160,.18)!important}
+.trainer-card-public:nth-child(4n+2),.trainer-grid>.trainer-card:nth-child(4n+2){--profile-accent:var(--vii-glass-red)!important;--profile-accent-soft:rgba(255,82,109,.18)!important}
+.trainer-card-public:nth-child(4n+3),.trainer-grid>.trainer-card:nth-child(4n+3){--profile-accent:var(--vii-glass-violet)!important;--profile-accent-soft:rgba(182,154,255,.18)!important}
+.trainer-card-public:nth-child(4n+4),.trainer-grid>.trainer-card:nth-child(4n+4){--profile-accent:var(--vii-glass-gold)!important;--profile-accent-soft:rgba(231,201,143,.16)!important}
+.trainer-card-public .trainer-avatar,.trainer-grid>.trainer-card .trainer-avatar,
+.trainer-card-public .avatar,.trainer-grid>.trainer-card .avatar{
+  border-color:var(--profile-accent)!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--profile-accent) 14%,transparent),0 8px 24px var(--profile-accent-soft)!important;
+}
+.trainer-card-public .trainer-id,.trainer-grid>.trainer-card .trainer-id,
+.trainer-card-public .vii-public-id b{color:var(--profile-accent)!important}
+.trainer-card-public .verified-label,.trainer-grid>.trainer-card .verified-label{border-color:color-mix(in srgb,var(--profile-accent) 42%,transparent)!important}
+
+@media(prefers-reduced-motion:reduce){
+  :where(.panel,.dashboard-card,.trainer-kpi,.trainer-analytics-card,.client-kpi,.admin-kpi,.workspace-panel,.workspace-card,.trainer-card,.trainer-card-public,.legacy-proofbar,.legacy-career-grid article,.legacy-challenge,.modal-card,.journey-feature,.journey-step,.about-grid article){transition:none!important}
+}
