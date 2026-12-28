@@ -1,3 +1,7 @@
+# VII — Installation note for the updated package
+
+For the current live project discussed with ChatGPT, use `README-UPDATED.md` and run only `supabase-application-identity-fix.sql` after taking a backup. **Do not rerun `supabase-schema.sql`** on an already populated VII project.
+
 # VII — Global Verified Fitness Professional Network
 
 A clean, role-based VII web application with one public website and four connected experiences:
