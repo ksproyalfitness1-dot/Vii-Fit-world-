@@ -1,68 +1,44 @@
-# VII — Global Verified Fitness Professional Network
+# VII Global — Premium Workspace Rebuild
 
-A responsive static web application for VII, connected to the existing Supabase V3 foundation. The release keeps the existing VII Supabase project and browser-safe publishable key in `config.js`; it does not contain a service-role key.
+This release continues the existing VII Supabase-backed application and applies a premium global visual system, improved form alignment, and a targeted trainer-registration/RLS correction.
 
-## Important before deployment
+## Included workspaces
+- Public VII homepage and verified trainer directory
+- Client workspace: profile, trainer discovery/connections, BMI & transformation, 90-day challenge, progress, plans, membership and reviews
+- Trainer workspace: VII identity, application status, client relationships, sessions, coaching plans, portfolio, services/packages, messages and reviews
+- Admin workspace: platform overview, trainer verification, verified trainer management, members, memberships and activity
 
-- The confirmed V3 foundation (`vii3_*` tables) was already created in the existing Supabase project. **Do not run the foundation SQL again.** A copy is kept only in `docs/REFERENCE-DO-NOT-RUN/` for reference.
-- The richer previous staging frontend used `vii_next_*` database objects. This rebuild uses the V3 `vii3_*` contract instead.
-- `supabase/optional-sql/0002_vii3_extended_platform.sql` is a separate additive migration for the additional VII modules. Review the live schema/policies first and run it only once if those objects/columns are not already present. It does not drop, rename, truncate or reset existing records.
-- No live Supabase connection, role, storage policy or end-to-end browser test has been performed from this build environment. Do not treat the package as production-certified until the QA checklist is completed against the real project.
+## Important technical correction
+The `vii_next_trainer_applications.user_id` column references `auth.users(id)`, and its RLS policy compares it with `auth.uid()`. The previous frontend attempted to use a legacy `public.users` ID and required a legacy-user RPC before a trainer could apply. This release uses the authenticated Supabase UUID for the new application table and allows self-registration as either `client` or `trainer` (never `admin`). This should remove the unnecessary dependency on a legacy user link for trainer applications.
 
-## Run locally
+## Location fields
+Country is a selector. State/region and city are searchable suggestion fields that remain editable, so the form supports both common locations and locations not yet in the built-in suggestion catalog. Selected country changes the available region suggestions; selected region changes city suggestions. The same location values are stored on profiles and trainer records.
 
-This is a static site. Open it through a local static server (recommended) rather than `file://`:
+## Supabase migration
+1. Back up the Supabase project and deploy this release to a staging branch first.
+2. Confirm the `vii_next_profiles`, `vii_next_trainer_applications`, and `vii_next_trainer_profiles` tables already exist.
+3. Run `VII-Global-Additive-Fix.sql` in Supabase SQL Editor. It adds nullable `region` columns, creates location indexes, replaces the profile self-insert policy to allow `client` and `trainer` roles, creates the missing portfolio/service-offering/private-message tables with RLS, and updates the trainer approval RPC to copy region data. It does not delete or rewrite existing rows.
+4. Do not rerun `supabase-schema.sql` if the VII `vii_next_*` foundation is already installed. Do not run a database reset.
+5. Keep the existing Supabase URL and browser-safe publishable key in `config.js`. Never put a service-role key in browser code.
 
-```bash
-python -m http.server 4173
-```
+## Deployment
+Upload the files in this folder to the root of the staging GitHub repository. Vercel can deploy the static project without a build command. Confirm that `index.html`, `styles.css`, `app.js`, `config.js`, `locations.js`, and all referenced CSS files are at repository root.
 
-Then open `http://localhost:4173`.
+## QA checklist before production
+- [ ] Client signup creates a client profile and opens the client workspace.
+- [ ] Trainer signup creates a trainer profile and opens the trainer workspace.
+- [ ] Trainer application saves with the authenticated user ID, without requiring a legacy-user RPC.
+- [ ] Admin login opens the admin workspace and can review a trainer application.
+- [ ] Approval creates the verified trainer identity and VII ID using the existing admin RPC.
+- [ ] Public directory shows only verified and public trainers.
+- [ ] Profile photo, certificate and private progress-photo uploads work with the configured Storage buckets and RLS.
+- [ ] Client challenge, BMI, progress, connections and plans save and reload.
+- [ ] Trainer sessions, plans, services, portfolio, messaging and reviews save and reload.
+- [ ] Admin member, membership and activity views load under admin RLS.
+- [ ] Test all pages on mobile, tablet and desktop.
 
-## Supabase configuration
+## Testing boundary
+JavaScript syntax and package structure are checked before delivery. A live end-to-end Supabase test requires access to the deployed staging project and test accounts; do not treat static checks as proof that production policies, Storage buckets, RPCs or data are correctly configured.
 
-`config.js` is configured with the existing VII project URL and browser-safe publishable key supplied in the previous project files. A publishable/anon key is expected to be visible in browser source; security must come from correct RLS policies. Never put a Supabase `service_role` key in this file or any frontend file.
-
-## Deploy safely
-
-1. Create a new branch in the existing VII GitHub repository, e.g. `vii-v3-complete-staging`.
-2. Upload the contents of this folder to the Vercel project root on that branch. Keep the current production branch untouched.
-3. Let Vercel create a Preview Deployment.
-4. Complete `docs/QA-CHECKLIST.md` on the preview and with test accounts for client, applicant/trainer and admin.
-5. Promote to production only after schema, RLS, storage, authentication, and all key flows pass.
-
-## Workspace routing
-
-- Client/member accounts: member workspace.
-- New users who select the trainer path: applicant workspace with trainer application only.
-- Approved trainer role: trainer Career HQ.
-- Admin role: global administration workspace.
-- Public signup never grants admin or verified trainer privileges.
-
-## Main files
-
-- `index.html` — public website, auth modal, workspace shell and footer.
-- `styles.css` — premium dark navy/cyan glass design, responsive layouts and role accents.
-- `app.js` — UI, Supabase reads/writes, role routing, workflows and safe error handling.
-- `config.js` — existing Supabase URL and publishable key.
-- `supabase/optional-sql/0002_vii3_extended_platform.sql` — additive feature migration; see warning above.
-- `docs/` — feature matrix, deployment notes, audit query and QA checklist.
-- `legacy-reference/` — prior staging source preserved for reference only; not loaded by the new application.
-
-## Known integration boundaries
-
-- Nutrition logging accepts user-entered values and labels manual estimates. No third-party food database/API is connected in this release; VII does not fabricate macros or food values.
-- Diet/workout plans support trainer-authored items, macros and version snapshots. Automatic meal-combination generation and licensed nutrition-provider integration remain a separate integration stage.
-- Search supports verified public trainers, specialisation/name, country, city, delivery mode, experience, public service price, public rating and next available slot. Postal-code/radius, home-visit routing and sophisticated timezone-overlap matching need additional location/availability data and tests.
-- Revenue, retention and booking conversion are not fabricated or displayed without verified source data.
-- BMI is adult screening only. The interface avoids applying adult categories to users under 18; pediatric percentile interpretation is not provided.
-- Progress photo access is private and consent-gated. The client upload and trainer signed-view path must be tested with actual Storage policies.
-- Payments are intentionally not included. Payment gateway integration remains deferred until hosting and core workflows are stable.
-
-## Security principles
-
-- Keep RLS enabled. Never fix a permission error by disabling RLS.
-- Admin assignment must be performed privately in Supabase after confirming the intended admin auth UUID.
-- Certificates are stored in a private bucket. Public trainer profiles do not expose certificates.
-- Public trainer visibility requires verified status and deliberate publication.
-- Client fitness information is private by default; trainers receive only the categories the client has consented to share.
+## Security and privacy
+Keep RLS enabled. Do not expose private client measurements, certificates, or progress photos publicly. Only share client transformation media with explicit consent. Admin role assignment remains private and must never be offered in public signup.
