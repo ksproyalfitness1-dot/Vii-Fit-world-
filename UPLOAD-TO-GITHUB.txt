@@ -1,7 +1,9 @@
-VII FINAL STAGING UPLOAD
-1. Extract this ZIP on your computer.
-2. Open the extracted VII-GLOBAL-FINAL-STAGING folder.
-3. Upload the CONTENTS of this folder to the ROOT of your existing GitHub staging branch.
-4. Do not upload the ZIP itself and do not delete the existing production branch/history.
-5. Deploy a Vercel Preview from the staging branch.
-6. Review FINAL-RELEASE-NOTES.md before applying any Supabase SQL.
+VII STAGING UPLOAD
+
+1. Download and extract the project package.
+2. Open the existing VII staging branch in GitHub.
+3. Upload the contents of this folder to the repository ROOT (not the ZIP file).
+4. Keep config.js unchanged; it is already connected to the existing Supabase project and uses the browser-safe key.
+5. Run VII-COMPLETE-ADDITIVE-FEATURES.sql in the staging Supabase SQL Editor before testing the new modules.
+6. Commit changes. Vercel should build a Preview for the staging branch.
+7. Complete QA-CHECKLIST.md with separate client, trainer and admin accounts before production.

@@ -1,57 +1,39 @@
-# VII feature matrix
+# VII feature matrix — current staging source
 
-Status describes what the source package implements. It is not a claim that the live Supabase project has passed end-to-end QA.
+This matrix describes the shipped frontend and its required database support. A feature is not considered live-verified until it passes the staging acceptance checklist with real accounts.
 
-| Area | Included in this release | Backend dependency / boundary |
+| Area | Current workflow | Backend / boundary |
 |---|---|---|
-| Public VII | Global identity homepage, verified trainer directory, 90-day entry point, About, Privacy Policy, Terms | Uses public/verified trainer RLS |
-| Authentication | Email/password login, signup, password reset, session restore, logout | Existing Supabase Auth |
-| Role routing | Client, applicant, approved trainer and admin workspaces | `vii3_user_roles`; trainer approval RPC |
-| Client identity | Permanent client ID, contact, DOB, gender, location, height, weight, goal, activity, diet preference, allergies, timezone | Extended `vii3_profiles` columns |
-| Trainer application | Application, qualification details, private certificate upload, status/notes | `vii3_trainer_applications`, private Storage bucket |
-| Admin verification | Pending queue, approve/reject/request changes, signed private certificate view, audit entry | `vii3_review_trainer_application` RPC and Storage RLS |
-| Trainer identity | VII ID, verified status, portrait upload, specialisations, experience, workplace, bio, modes, public visibility | Extended `vii3_trainer_profiles` |
-| Career history | Timeline and milestone creation | `vii3_career_history` |
-| Discovery | Name/specialisation, country/city, mode, experience, public service price, review score and next slot | Public trainer/service/review/slot policies; postal radius not included |
-| Connections | Multiple trainer relationships, requests and trainer accept/decline | `vii3_connections` |
-| Consent | Measurements/BMI, progress photos, workout logs and nutrition logs permissions | `vii3_progress_consents` and consent-aware RLS/Storage |
-| BMI target sheet | BMI history, adult screening note, target weight/date/notes | `vii3_bmi_assessments` plus target columns |
-| Progress | Measurements, steps, water, sleep, workout flag, notes, private progress photo | `vii3_progress_entries`, private progress photo bucket |
-| Nutrition | Food tracker, meal categories, serving scaling, macro totals, history and explicit estimate/source label | Additive `vii_next_food_catalog` and `vii_next_food_logs`; licensed provider not connected |
-| 90-day challenge | Start, daily check-in, rest-day logging, streak stats, consistency badges | Extended challenge tables and RPCs |
-| Leaderboard | Opt-in monthly global consistency ranking; habit activity only, no body metrics | Additive `vii_next_leaderboard_optins` and `vii_next_consistency_leaderboard`; additional scopes/periods remain future work |
-| Availability | Trainer availability slots with explicit timezone, date/time validation and online/in-person/hybrid mode | Additive `vii_next_availability_slots`; advanced DST overlap/radius ranking not included |
-| Booking | Client books an available slot; trainer marks completed | `vii3_book_slot` RPC; requires accepted connection |
-| Coaching plans | Trainer creates draft diet/workout/combined plans and adds meal/session items with macros | `vii3_diet_plans`, `vii3_diet_plan_items`, version snapshots |
-| Portfolio | Private/public milestones and transformation items; public requires consent flag | `vii3_portfolio_items` |
-| Reviews | Client review after completed booking, one review per booking, trainer reply history | `vii3_reviews`, `vii3_review_replies` |
-| Messaging | Private messages within accepted connections | `vii3_messages` |
-| Analytics | Actual connections, bookings, completed sessions, reviews, career and portfolio counts | No fabricated revenue/retention/conversion |
-| Admin | Members, trainer verification, directory and audit history | Admin role and RLS |
-| Payments | Deferred | No payment gateway in this release |
+| Public platform | Home, directory, About, Privacy, Terms; six trainer cards requested on home | `vii_next_trainer_profiles`, career, portfolio and service tables; anon read only for verified/public content |
+| Authentication | Signup, login, reset password, session restore, logout | Existing Supabase Auth and signup triggers retained |
+| Role routing | Client, trainer and admin workspaces | `vii_next_profiles.role`; legacy trainer link repaired through `public.users.auth_user_id` |
+| Trainer verification | Apply/update, upload private certificate, admin review and permanent VII ID | `vii_next_trainer_applications`; `vii_next_approve_trainer_application` maps legacy user UUID to Auth UUID |
+| Trainer identity | Biography, qualifications, experience, specialisations, workplace, portrait, public visibility/status | `vii_next_trainer_profiles`; server-side guard prevents self-verification/ID changes |
+| Trainer discovery | Search verified public trainers, career history, public portfolio and services | Public-read RLS on verified/public records |
+| Connections | Client request; trainer accept/decline; participant profile cards after acceptance | `vii_next_connections`; request requires verified/public trainer |
+| Client profile | Permanent VII-C member ID, personal details and public avatar upload | `vii_next_profiles.client_id`; existing `vii3_client_number_seq` and `vii-next-public` storage bucket |
+| Client baseline | Goals, activity, diet preference, allergies, restrictions, schedule and optional trainer consent; append-only history | Additive `vii_next_client_assessments`; trainer access requires latest consent + accepted verified connection |
+| BMI & target sheet | BMI screening, history, target reference and printable PDF | `vii_next_bmi_assessments`; trainer review RPC and protected review fields |
+| 90-day challenge | Start journey, daily habit logs, weekly badges/story, private progress photo | `vii_next_challenge_entries`, `vii_next_challenge_logs`, private progress bucket |
+| Progress | Weight/steps/calories/water/sleep/workout history and chart | `vii_next_progress`; accepted trainer visibility through RLS |
+| Food tracker | Custom meal entries, serving-scaled calories/macros, source labels and history | Additive `vii_next_food_catalog` and `vii_next_food_logs`; catalog intentionally starts empty |
+| Diet plans | Trainer drafts/publishes versioned plans for accepted clients; client sees published plans | Additive `vii_next_diet_plan_versions`; version number and published timestamp handled server-side |
+| Availability | Trainer publishes, closes/reopens or deletes future time slots; clients discover open verified slots in local timezone | Additive `vii_next_availability_slots`; no automated booking in this build |
+| Coaching plans | Trainer shares workout/nutrition guidance with accepted clients | Existing `vii_next_plans` |
+| Sessions | Trainer records scheduled/completed/cancelled/missed sessions | Existing `vii_next_sessions` |
+| Portfolio | Trainer creates/edits/deletes private or public highlights | Existing `vii_next_portfolio_items`; public only for verified/public trainers |
+| Services | Trainer creates/edits/pauses/deletes service packages | Existing `vii_next_service_offerings`; payment collection deferred |
+| Messaging | Text-only conversations between accepted participants | Existing `vii_next_messages`; attachments not enabled |
+| Reviews | Client reviews an accepted trainer; trainer sees feedback | Existing `vii_next_reviews`; no public moderation/rating aggregate in this release |
+| Reports | Activity-based client/trainer summaries and charts | Existing progress, challenge, food, session, plan and review records |
+| Leaderboard | Optional monthly global consistency score; display name optional; no body metrics | Additive `vii_next_leaderboard_optins` and `vii_next_consistency_leaderboard` RPC |
+| Membership | Admin records plan/status/expiry; client can view own membership | Existing `vii_next_memberships`; no payment gateway |
+| Admin | Verification queue, trainer status/public controls, member list, memberships, activity | Existing admin RPCs/RLS plus additive trainer approval correction |
 
-## Further work before claiming full feature parity
+## Deferred by design
 
-1. Connect a licensed/reliable global + Indian nutrition provider and validate serving conversions before enabling food search or auto-generated meal combinations.
-2. Add postal code, locality, radius, home-visit and service-area data, plus server-side online timezone-overlap search.
-3. Add a richer client-facing consent-aware coaching detail view and full trainer-client identity display without exposing private profile fields.
-4. Add advanced reports, exports, review period filters verified by browser QA, and full mobile accessibility testing.
-5. Run the live SQL/RLS/Storage/authentication test plan in `QA-CHECKLIST.md`.
-
-
-## Added in the final staging extension
-
-- Structured client fitness assessment with optional trainer-access consent.
-- Food tracker with serving-scaled calories/macros, source status and custom-estimate labels.
-- Versioned trainer diet-plan authoring and published-only client visibility.
-- Trainer availability slots with explicit timezone and device-local client display.
-- Client/trainer reports based on stored activity records.
-- Opt-in consistency leaderboard that does not rank body size or weight.
-
-## Remaining release gates
-
-- Frontend adapter still targets `vii_next_*`; the later `vii3_*` schema needs an audited compatibility adapter before using a `vii3`-only database.
-- Licensed nutrition provider, API credentials, attribution and validated serving conversions are not connected.
-- Postal-radius/distance search and advanced DST overlap matching are not complete.
-- Completed-booking-only review enforcement, advanced report exports and full cross-device/browser QA remain to be completed.
-- Live Supabase RLS/Storage/Auth workflows have not been tested from this build environment.
+- Payment gateway and automated membership billing.
+- Automated booking, calendar conflict resolution and advanced DST overlap matching.
+- Licensed nutrition provider/API and verified food catalog population.
+- Message attachments, public review moderation and review reply workflow.
+- Full browser/device/accessibility regression and live Supabase acceptance testing.

@@ -34,6 +34,7 @@
 
   <link rel="stylesheet" href="vii-dashboard-visuals.css">
   <link rel="stylesheet" href="vii-staging-trainer-photo-compact.css">
+<link rel="stylesheet" href="vii-global-network-art.css">
 </head>
 <body>
 <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
@@ -53,17 +54,38 @@
     <div class="legacy-proof"><span class="pulse-dot"></span> ONE PROFESSIONAL IDENTITY. EVERY CAREER CHAPTER.</div>
     <div class="legacy-quote"><span>“</span><p>Train with purpose. Lead with integrity. Leave a legacy.</p></div>
    </div>
-   <div class="legacy-visual vii-map-visual" aria-label="A glowing world map connecting fitness professionals around the world">
-    <img class="vii-map-image" src="vii-global-world-map-gym.webp" alt="Glowing connected world map in a premium modern gym, with an unbranded dumbbell rack" loading="eager" fetchpriority="high">
+   <div class="legacy-visual vii-map-visual" aria-label="Abstract global network globe connecting verified fitness professionals">
+    <div class="vii-globe-art" aria-hidden="true">
+     <svg viewBox="0 0 640 520" role="presentation">
+      <defs>
+       <radialGradient id="viiGlobeFill" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#1d6b91" stop-opacity=".62"/><stop offset=".58" stop-color="#102c50" stop-opacity=".88"/><stop offset="1" stop-color="#071326" stop-opacity=".98"/></radialGradient>
+       <linearGradient id="viiGlobeStroke" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#80efff"/><stop offset="1" stop-color="#3a83ff"/></linearGradient>
+       <filter id="viiGlobeGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <circle cx="320" cy="260" r="178" fill="url(#viiGlobeFill)" stroke="url(#viiGlobeStroke)" stroke-width="2" opacity=".96"/>
+      <g fill="none" stroke="#67dfff" stroke-opacity=".34" stroke-width="1.5">
+       <ellipse cx="320" cy="260" rx="178" ry="62"/><ellipse cx="320" cy="260" rx="178" ry="118"/>
+       <ellipse cx="320" cy="260" rx="95" ry="178"/><ellipse cx="320" cy="260" rx="145" ry="178"/>
+       <path d="M142 260h356M320 82v356"/>
+      </g>
+      <g fill="none" stroke="#8beaff" stroke-opacity=".75" stroke-width="2" filter="url(#viiGlobeGlow)">
+       <path d="M180 166 274 130 398 155 472 246 415 348 310 390 196 332 180 166Z"/>
+       <path d="M180 166 310 260 398 155M310 260 472 246M310 260 415 348M310 260 196 332M274 130 310 260"/>
+      </g>
+      <g fill="#c7f8ff" stroke="#3fc9ff" stroke-width="3" filter="url(#viiGlobeGlow)">
+       <circle cx="180" cy="166" r="7"/><circle cx="274" cy="130" r="6"/><circle cx="398" cy="155" r="8"/>
+       <circle cx="472" cy="246" r="7"/><circle cx="415" cy="348" r="6"/><circle cx="310" cy="390" r="8"/><circle cx="196" cy="332" r="6"/><circle cx="310" cy="260" r="10"/>
+      </g>
+     </svg>
+    </div>
     <div class="vii-map-shade" aria-hidden="true"></div>
     <div class="vii-map-orbit vii-map-orbit-one" aria-hidden="true"></div>
     <div class="vii-map-orbit vii-map-orbit-two" aria-hidden="true"></div>
     <div class="vii-map-glass vii-map-card-top"><span class="vii-map-card-icon">◎</span><div><b>Global network</b><small>Connect beyond borders</small></div><i></i></div>
     <div class="vii-map-glass vii-map-card-left"><span class="vii-map-card-icon">◇</span><div><b>Verified identity</b><small>Professional credibility</small></div><i></i></div>
     <div class="vii-map-glass vii-map-card-bottom"><span class="vii-map-card-icon">↗</span><div><b>Trainer legacy</b><small>Build a career that lasts</small></div><i></i></div>
-    <div class="vii-fitness-float vii-fitness-float-one" aria-hidden="true" title="Strength training">🏋️</div>
-    <div class="vii-fitness-float vii-fitness-float-two" aria-hidden="true" title="Fitness progress">💪</div>
-    <div class="vii-fitness-float vii-fitness-float-three" aria-hidden="true" title="Transformation journey">⚡</div>
+    <div class="vii-network-chip vii-network-chip-one">VII ID <b>PERMANENT</b></div>
+    <div class="vii-network-chip vii-network-chip-two">✓ <b>VERIFIED</b></div>
     <div class="vii-map-caption"><span class="vii-map-live-dot"></span> ONE NETWORK · WORLDWIDE</div>
    </div>
   </div>
@@ -79,13 +101,13 @@
   <div class="legacy-trainer-shell" id="homeTrainerPreview"><div class="preview-placeholder"><span class="loader-dot"></span> Discovering public VII professionals…</div></div>
  </section>
  <section class="vii-home-transform wrap" aria-labelledby="viiTransformTitle">
-  <div class="vii-home-section-head"><div><span class="vii-home-eyebrow">REAL PROGRESS · PERSONAL JOURNEYS</span><h2 id="viiTransformTitle">Every journey has a <em>stronger chapter.</em></h2><p>Training, consistency and the right guidance can help make progress visible.</p></div><span class="vii-section-index">01 / TRANSFORM</span></div>
+  <div class="vii-home-section-head"><div><span class="vii-home-eyebrow">PERSONAL GOALS · PROFESSIONAL SUPPORT</span><h2 id="viiTransformTitle">Every journey has a <em>stronger chapter.</em></h2><p>Training, consistency and the right guidance can help make progress visible.</p></div><span class="vii-section-index">01 / TRANSFORM</span></div>
   <div class="vii-transform-grid">
-   <article class="vii-transform-card"><img src="vii-home-service-1.webp" alt="Woman building confidence through fitness in a modern gym" loading="lazy"><div class="vii-transform-copy"><span>STRENGTH &amp; CONFIDENCE</span><h3>Start where you are.</h3><p>Build healthy routines around your own goals.</p><a href="#journey" data-go="journey">Explore the journey <b>↗</b></a></div></article>
-   <article class="vii-transform-card"><img src="vii-home-service-2.webp" alt="Personal trainer guiding a client through strength training" loading="lazy"><div class="vii-transform-copy"><span>COACHING &amp; CONSISTENCY</span><h3>Progress with guidance.</h3><p>Work with a professional who understands your goals.</p><a href="#directory" data-go="directory" data-directory-query="training">Find a trainer <b>↗</b></a></div></article>
-   <article class="vii-transform-card"><img src="vii-home-service-3.webp" alt="Client discussing healthy food choices with a nutrition professional" loading="lazy"><div class="vii-transform-copy"><span>NUTRITION &amp; WELLNESS</span><h3>Make informed choices.</h3><p>Build sustainable habits with suitable expert support.</p><a href="#directory" data-go="directory" data-directory-query="nutrition">Explore nutrition experts <b>↗</b></a></div></article>
+   <article class="vii-transform-card"><div class="vii-transform-visual vii-transform-visual-one" aria-hidden="true"><span class="vii-transform-number">01</span><div class="vii-transform-orbit"></div><div class="vii-transform-symbol">✦</div><small>YOUR GOAL</small></div><div class="vii-transform-copy"><span>STRENGTH &amp; CONFIDENCE</span><h3>Start where you are.</h3><p>Build healthy routines around your own goals.</p><a href="#journey" data-go="journey">Explore the journey <b>↗</b></a></div></article>
+   <article class="vii-transform-card"><div class="vii-transform-visual vii-transform-visual-two" aria-hidden="true"><span class="vii-transform-number">02</span><div class="vii-transform-orbit"></div><div class="vii-transform-symbol">◎</div><small>YOUR COACH</small></div><div class="vii-transform-copy"><span>COACHING &amp; CONSISTENCY</span><h3>Progress with guidance.</h3><p>Work with a professional who understands your goals.</p><a href="#directory" data-go="directory" data-directory-query="training">Find a trainer <b>↗</b></a></div></article>
+   <article class="vii-transform-card"><div class="vii-transform-visual vii-transform-visual-three" aria-hidden="true"><span class="vii-transform-number">03</span><div class="vii-transform-orbit"></div><div class="vii-transform-symbol">↗</div><small>YOUR PROGRESS</small></div><div class="vii-transform-copy"><span>NUTRITION &amp; WELLNESS</span><h3>Make informed choices.</h3><p>Build sustainable habits with suitable expert support.</p><a href="#directory" data-go="directory" data-directory-query="nutrition">Explore nutrition experts <b>↗</b></a></div></article>
   </div>
-  <p class="vii-image-disclaimer">Illustrative imagery. Member transformation stories and photographs will be published only with the member’s permission.</p>
+  <p class="vii-image-disclaimer">Abstract platform visuals. Member stories and photographs are shown only with the member’s permission.</p>
  </section>
  <section class="vii-home-services">
   <div class="wrap">
