@@ -1,0 +1,28 @@
+/* Abstract global identity visuals — intentionally avoids generic gym stock photography. */
+.vii-globe-art{position:absolute;inset:4% 4% 5%;display:grid;place-items:center;z-index:1;pointer-events:none}
+.vii-globe-art svg{display:block;width:min(100%,650px);height:100%;overflow:visible;filter:drop-shadow(0 24px 54px rgba(25,170,255,.16))}
+.vii-map-visual .vii-map-image{display:none!important}
+.vii-map-visual .vii-map-shade{background:radial-gradient(ellipse at 50% 46%,transparent 28%,rgba(4,12,28,.28) 75%,rgba(4,12,28,.62) 100%);z-index:2}
+.vii-map-visual .vii-map-orbit{z-index:3}
+.vii-map-visual .vii-map-glass{z-index:5}
+.vii-network-chip{position:absolute;z-index:6;display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid rgba(113,224,255,.35);border-radius:999px;background:rgba(5,19,39,.78);backdrop-filter:blur(16px);box-shadow:0 10px 34px rgba(0,0,0,.22);color:#b9eefa;font-size:9px;letter-spacing:.13em}
+.vii-network-chip b{color:#fff;font-size:9px;font-weight:800}
+.vii-network-chip-one{top:29%;right:5%}
+.vii-network-chip-two{bottom:25%;left:5%;color:#8af0cf}
+.vii-transform-card{overflow:hidden}
+.vii-transform-card>img{display:none!important}
+.vii-transform-visual{height:210px;position:relative;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid rgba(125,205,255,.16);isolation:isolate}
+.vii-transform-visual:before,.vii-transform-visual:after{content:"";position:absolute;border:1px solid rgba(137,229,255,.22);border-radius:50%;width:240px;height:240px;z-index:-1}
+.vii-transform-visual:after{width:165px;height:165px;border-color:rgba(137,229,255,.16)}
+.vii-transform-visual-one{background:radial-gradient(circle at 50% 50%,rgba(20,157,211,.34),transparent 56%),linear-gradient(140deg,#0a1d38,#0b3151 55%,#101e43)}
+.vii-transform-visual-two{background:radial-gradient(circle at 50% 50%,rgba(109,105,255,.3),transparent 56%),linear-gradient(140deg,#101c3d,#20204e 55%,#102f4c)}
+.vii-transform-visual-three{background:radial-gradient(circle at 50% 50%,rgba(31,204,180,.25),transparent 56%),linear-gradient(140deg,#0a2737,#0d3b4a 55%,#102b48)}
+.vii-transform-number{position:absolute;top:18px;left:20px;color:rgba(190,237,255,.55);font-size:11px;font-weight:800;letter-spacing:.16em}
+.vii-transform-orbit{position:absolute;width:145px;height:145px;border:1px solid rgba(141,229,255,.42);border-radius:50%;transform:rotate(-28deg) scaleY(.42);box-shadow:0 0 38px rgba(41,178,255,.12)}
+.vii-transform-symbol{font-size:54px;font-weight:300;color:#c6f5ff;text-shadow:0 0 26px rgba(75,206,255,.56)}
+.vii-transform-visual-two .vii-transform-symbol{color:#d3d0ff;text-shadow:0 0 26px rgba(129,120,255,.56)}
+.vii-transform-visual-three .vii-transform-symbol{color:#b7fff0;text-shadow:0 0 26px rgba(43,224,192,.5)}
+.vii-transform-visual small{position:absolute;bottom:18px;color:rgba(205,240,255,.7);font-size:9px;letter-spacing:.2em;font-weight:800}
+@media(max-width:700px){.vii-globe-art{inset:5% 0 8%}.vii-network-chip-one{top:23%;right:1%}.vii-network-chip-two{bottom:20%;left:1%}.vii-transform-visual{height:180px}}
+
+#page-home .legacy-visual.vii-map-visual{background-image:none!important;background-color:#081a31!important;background:radial-gradient(ellipse at 50% 48%,rgba(19,100,143,.28),transparent 54%),linear-gradient(145deg,#08172d,#0a2542 58%,#09182f)!important;border-color:rgba(89,210,255,.42)!important;box-shadow:0 25px 70px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.16),0 0 45px rgba(45,161,255,.1)!important}
