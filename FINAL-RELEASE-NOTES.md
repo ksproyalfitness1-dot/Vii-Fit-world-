@@ -1,37 +1,35 @@
-# VII — Integrated staging release notes
+# VII — Final integrated staging handoff
 
-## Architecture
+This package extends the supplied VII application in place. It is not a separate demo application. Existing Supabase URL/key configuration, authentication flow, role routing, public homepage, trainer identity/application, client profile, connections, BMI, 90-day challenge, progress, plans, messaging, portfolio, service offers and admin pages are retained.
 
-- Existing Supabase project configuration is preserved.
-- The current frontend uses `vii_next_*` as its active application layer.
-- The `vii3_*` and legacy tables are not deleted. The SQL package adds safe compatibility imports for trainer profiles/applications where user mappings can be resolved.
-- Trainer applications retain the legacy `public.users.id` foreign key; approval maps it to the corresponding Auth UUID for the new trainer profile.
+## Added in this build
 
-## Included
+- Client fitness assessment with goals, activity, diet preference, allergies, restrictions, schedule and optional explicit trainer-access consent.
+- Food tracker with meal categories, serving quantities, macro/calorie arithmetic, daily totals and history. Existing catalog items carry source status; user-entered values are explicitly labelled estimates.
+- Trainer diet-plan authoring with client assignment, diet preference, calorie target, version number and draft/published status. Clients see published versions only.
+- Trainer availability slots with explicit IANA timezone, start/end validation and online/in-person/hybrid mode. Client view renders open slots in device timezone.
+- Client and trainer reports based on actual stored progress, food logs, challenge entries, sessions, plans and reviews.
+- Opt-in consistency leaderboard. It ranks habit check-ins only; no body metrics are exposed or ranked.
+- Additive SQL migration for the supporting tables, RLS policies, indexes and server-side leaderboard function.
+- Responsive mobile refinements and clearer food/diet/assessment/report visuals.
 
-- Public global trainer directory and home preview with abstract global-network visuals (no generic gym stock imagery).
-- Client, trainer and admin role workspaces.
-- Trainer application, private certificate upload and admin approval.
-- Verified trainer ID/profile, career history, portfolio and services.
-- Client-trainer connection requests and accepted-connection workflows.
-- Permanent VII-C member identity, client profile/photo, BMI target sheet, baseline assessment and explicit consent.
-- 90-day challenge, progress history and private progress-photo uploads.
-- Food logs, trainer diet-plan versions, availability, reports and opt-in leaderboard.
-- Workout plans, sessions, text messaging, reviews and membership records.
+## Important release boundary
 
-## Safety and data handling
+This is a **staging implementation**, not a verified live production deployment. The supplied app's current data adapter uses `vii_next_*` tables. The user's more recent database work also includes a separate `vii3_*` schema. These schemas are not interchangeable. Do not apply the included `VII-FINAL-ADDITIVE-MIGRATION.sql` until the live schema preflight confirms the required `vii_next_*` foundation tables and `vii_next_is_admin()` function exist. If the live project is `vii3_*` only, an explicit compatibility adapter/migration is required before deployment.
 
-- No table reset, data truncation, sequence reset, Auth-trigger removal or RLS disabling.
-- `public.users.phone_number` is made nullable so optional phone numbers do not collide on its unique index; existing phone values are retained.
-- Private certificate/progress buckets remain private.
-- Profile avatars continue to use the existing public avatar bucket.
-- Trainer self-promotion and client-side application approval are blocked by server-side guards.
-- A trainer sees baseline/food details only when the latest client assessment grants consent and the connection is accepted.
+The food catalog intentionally contains no invented nutrition records. A licensed global/Indian nutrition provider, API credentials, attribution and validated serving conversion data are still required before food autocomplete or generated meal combinations can be described as verified. The current custom food entry is user-estimated and labelled accordingly.
 
-## Boundaries
+Postal-code radius search, geographic distance calculations, DST-aware availability overlap ranking, fully automated booking/payment processing, verified-completed-booking review enforcement, exports and comprehensive browser/device QA remain release gates. Payments remain deferred as previously decided.
 
-- Payments remain deferred.
-- Availability is discoverable but not bookable in this release.
-- Nutrition catalog is empty until a verified provider/data source is configured; manual entries are marked estimates.
-- Messaging is text-only; public review moderation is not included.
-- The release is not production-certified until live client/trainer/admin acceptance tests pass.
+## Deployment sequence
+
+1. Keep the current production deployment untouched.
+2. Create/use the staging branch and upload the GitHub project ZIP contents at repository root (not the ZIP itself).
+3. Deploy a Vercel Preview and test with separate client, trainer and admin accounts.
+4. Run the Supabase read-only preflight first. Review actual table names, columns, RLS and Storage policies.
+5. Only apply the additive migration if its prerequisites match the live project. Never reset the database or replace Auth/roles/data.
+6. Verify food logs, consent, diet visibility, availability, leaderboard opt-in and all RLS boundaries before production.
+
+## Configuration
+
+`config.js` is retained from the uploaded source and uses the existing browser-safe Supabase configuration. Never place a Supabase service-role key in browser files.

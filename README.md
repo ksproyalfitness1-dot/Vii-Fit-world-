@@ -1,40 +1,33 @@
 # VII — The Global Verified Fitness Professional Network
 
-VII is a professional identity and trainer-client network. This staging build keeps the existing Supabase project and uses the audited `vii_next_*` schema as the active application data layer. The older `vii3_*` and legacy tables are retained; the supplied additive SQL bridges existing trainer identities/applications into the active layer without deleting source records.
+This is the integrated VII web application source, extended from the supplied repository. It preserves the existing Supabase browser configuration, sign-in/session flow, role-based workspaces, public directory, trainer verification, client progress, BMI, 90-day challenge, messaging, portfolio, services and administration areas.
 
-## Included workspaces and workflows
+## What's included in this handoff
 
-- **Public VII:** global homepage, public verified-trainer directory, About, Privacy Policy and Terms.
-- **Authentication:** Supabase email/password signup, login, password reset, session restore and logout.
-- **Client workspace:** permanent VII-C member ID, profile/photo, membership record, trainer discovery, connection requests, BMI and printable goal sheet, baseline assessment with explicit trainer consent, 90-day challenge, progress history/photos, plans, messages, reviews, food log, diet plans, reports, leaderboard opt-in and trainer availability discovery.
-- **Trainer workspace:** VII identity, career history, profile/photo, verification application and certificate upload, client requests, private progress view, BMI review, sessions, workout plans, portfolio, service offers, messages, client feedback, diet plans, reports and availability management.
-- **Admin workspace:** trainer application queue, approval/rejection/change requests, verified trainer visibility/status, members, membership records and platform activity.
+- Public VII homepage, directory, About, Privacy and Terms pages.
+- Supabase Auth and existing client/trainer/admin role routing.
+- Existing client and trainer workflows retained.
+- New client fitness assessment with consent control.
+- Food tracker with meal categories, serving scaling, macros, history and explicit estimate/source labels.
+- Trainer diet-plan versioning and publish-to-client workflow.
+- Trainer availability with explicit timezone and online/in-person/hybrid modes.
+- Client/trainer activity reports using actual stored records.
+- Optional consistency leaderboard that excludes weight and body metrics.
+- Responsive navy/cyan dashboard styling, emoji fitness visuals and data-driven charts.
 
-## Important feature boundaries
+## Setup
 
-- Payments are intentionally deferred. Membership records do not collect money.
-- Availability is published and discoverable; automated booking/payment is not included in this build.
-- Food logging works with user-entered values marked as estimates. The catalog is deliberately empty until verified nutrition data/provider licensing and serving conversions are configured. No nutrition values are fabricated.
-- Messaging is text-only; file attachments are not enabled.
-- Reviews are private to the member and trainer in this release; public review moderation/ratings are not enabled.
+1. Keep `config.js` connected to the existing Supabase project. It must contain only the browser-safe publishable/anon key; never use a service-role key in frontend code.
+2. Upload the contents of this project folder to the root of the staging branch, not the ZIP file itself.
+3. Deploy a Vercel Preview and test client, trainer and admin accounts separately.
+4. Review `FINAL-RELEASE-NOTES.md` and the separate Supabase package before applying any SQL.
 
-## Deployment sequence
+## Critical schema compatibility note
 
-1. **Use staging only.** Keep the current production deployment untouched.
-2. Download the separate `VII-COMPLETE-ADDITIVE-FEATURES.sql` file from the handoff and run it in the staging Supabase SQL Editor. It is designed for the audited database shape and fails closed if its required tables/functions are missing.
-3. Keep `config.js` connected to the existing Supabase project. It contains only the browser-safe publishable/anon key. Never place a service-role key in browser files.
-4. Upload the contents of this project folder to the root of your staging GitHub branch (not the ZIP itself).
-5. Deploy the Vercel Preview for that branch.
-6. Run the acceptance checks in `QA-CHECKLIST.md` before merging or deploying to production.
+The supplied frontend currently calls `vii_next_*` tables. The recent VII database work also includes `vii3_*` tables. Those schemas are not automatically compatible. The separate migration intentionally checks for the `vii_next_*` foundation and aborts if it is missing. If the live project is `vii3_*` only, do not apply the `vii_next_*` migration; an audited adapter/migration is still required.
 
-## Database safety
+## External integration and launch gates
 
-The SQL is additive. It creates the missing feature tables, enables RLS, adds narrowly scoped policies/functions, protects role/verification fields, repairs trainer Auth/legacy-user links, and copies existing client/trainer profiles and trainer applications into `vii_next_*` where a safe mapping exists. Original `vii3_*` and legacy rows are retained. It does not drop tables, truncate data, reset sequences, remove Auth triggers, disable RLS or make private buckets public.
+No licensed nutrition provider has been connected, so the catalog is not prefilled with invented food values. Custom food values are labelled estimates. The licensed provider, API credentials, attribution and serving conversion rules must be configured before verified food search or automatic meal combinations can be enabled. Postal-radius/distance ranking, advanced DST overlap ranking, completed-booking-only review enforcement, payment processing and complete cross-device browser QA remain separate launch gates. Payments are deferred by design.
 
-The migration also preserves the permanent `VII-C` member ID format using the existing client sequence, copies IDs from `vii3_profiles`, and assigns IDs to existing active clients who lack one. It makes `public.users.phone_number` nullable so accounts without a phone number do not collide on the unique phone index; duplicate phone values are not forced onto another account. Existing trainer-role rows in `vii3_user_roles` are normalized where a trainer profile/application proves the account type.
-
-The trainer-approval function fixes an important ID boundary: `vii_next_trainer_applications.user_id` stores `public.users.id`, while trainer profiles use the matching `public.users.auth_user_id` (the Auth UUID). Approval now resolves and uses the Auth UUID and preserves existing VII IDs. Sequence values are advanced normally only when needed; no sequence is reset.
-
-## Verification status
-
-Static source checks are included in `IMPLEMENTATION-TEST-REPORT.md`. This environment cannot execute SQL against your live Supabase project or sign in as your client/trainer/admin accounts. Therefore the handoff is a staging build, not a claim of completed live end-to-end certification.
+See `FINAL-RELEASE-NOTES.md` for the exact release boundary and deployment sequence.

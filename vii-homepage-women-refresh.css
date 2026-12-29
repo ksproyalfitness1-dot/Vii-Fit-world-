@@ -53,7 +53,11 @@ body:has(#page-home.active) .top-actions .btn-ghost{border-color:rgba(141,208,17
 #page-home .legacy-quote>span{color:#e6d0a0!important}
 #page-home .legacy-quote p{color:#e0eee6!important}
 #page-home .legacy-visual{border-color:rgba(139,221,187,.5)!important;box-shadow:0 25px 70px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.24),0 0 48px rgba(53,176,128,.16)!important}
-#page-home .legacy-visual-photo{display:none!important}
+#page-home .legacy-visual-photo{
+  background-image:url('vii-homepage-women-hero.jpg')!important;
+  background-position:center 42%!important;background-size:cover!important;
+  filter:saturate(.88) contrast(1.08)!important;
+}
 #page-home .legacy-visual-shade{
   background:linear-gradient(90deg,rgba(4,20,16,.4),transparent 58%),linear-gradient(0deg,rgba(4,17,13,.78),transparent 49%),linear-gradient(135deg,rgba(39,165,119,.12),transparent 48%,rgba(196,162,104,.13))!important;
 }
@@ -108,6 +112,6 @@ body:has(#page-home.active) .top-actions .btn-ghost{border-color:rgba(141,208,17
 #page-home .legacy-career-grid article{min-height:132px!important}
 #page-home .legacy-challenge{margin:38px auto 42px!important;min-height:176px!important;padding:22px 30px!important}
 #page-home .legacy-manifesto{padding:42px 0 46px!important}
-#page-home .legacy-visual-photo{display:none!important}
+#page-home .legacy-visual-photo{background-image:url('vii-homepage-women-hero.jpg')!important;background-position:center 35%!important;background-size:cover!important}
 @media(max-width:900px){#page-home .legacy-hero{padding-top:26px!important;padding-bottom:24px!important;gap:18px!important}#page-home .legacy-visual{height:370px!important}#page-home .legacy-proofbar{margin:12px auto 34px!important}#page-home .legacy-section{padding-bottom:36px!important}#page-home .legacy-career-band{padding:36px 0!important}#page-home .legacy-challenge{margin:30px auto 34px!important;padding:18px 15px!important}#page-home .legacy-manifesto{padding:34px 18px 38px!important}}
 @media(max-width:560px){#page-home .legacy-hero{padding-top:20px!important;padding-bottom:18px!important}#page-home .legacy-visual{height:320px!important}#page-home .legacy-proofbar{margin:10px auto 28px!important}#page-home .legacy-career-band{padding:30px 0!important}#page-home .legacy-challenge{margin:24px auto 28px!important}#page-home .legacy-manifesto{padding:28px 18px 32px!important}}
