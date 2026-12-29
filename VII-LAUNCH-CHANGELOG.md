@@ -29,3 +29,8 @@ The new browser code selects `postal_code` from `vii_next_trainer_profiles` and 
 - ZIP archive integrity check performed after packaging.
 
 This package has not been connected to your live Supabase project or deployed to Vercel from this chat. Live authentication, RLS, approval RPC and production behaviour still need the deployment tests above.
+
+## Review + routing correction (2026-12-29)
+- Added trainer-to-client review submission for accepted connections, with separate storage from client-to-trainer reviews.
+- Added RLS policies for trainer review inserts and connected-party profile name visibility.
+- Added frontend role-specific section routing guards for client, trainer, and admin workspaces.
