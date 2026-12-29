@@ -34,10 +34,17 @@
     if(trainerError)console.warn('VII trainer profile lookup:',trainerError.message);
     trainer=t||null;
     if(role==='trainer'){
-      const {data:a,error:applicationError}=await db.from('vii_next_trainer_applications').select('*').eq('user_id',user.id).order('submitted_at',{ascending:false}).limit(1).maybeSingle();
-      if(applicationError)toast('Application status could not load: '+applicationError.message,true);
-      else application=a||null;
-    }
+       // Applications use the legacy public.users UUID; other VII Next records use the Auth UUID.
+       const {data:legacyId,error:legacyError}=await db.rpc('vii_current_legacy_user_id');
+       if(legacyError||!legacyId){
+         toast('Your VII trainer account link is not ready. Please contact VII support before submitting an application.'+(legacyError?' '+legacyError.message:''),true);
+       }else{
+         legacyUserId=legacyId;
+         const {data:a,error:applicationError}=await db.from('vii_next_trainer_applications').select('*').eq('user_id',legacyUserId).order('submitted_at',{ascending:false}).limit(1).maybeSingle();
+         if(applicationError)toast('Application status could not load: '+applicationError.message,true);
+         else application=a||null;
+       }
+     }
     updateTopbar();await openWorkspace();
   }
   function updateRoleUI(){const root=$('page-workspace');root.dataset.role=role;const accent=role==='client'?'CLIENT / MEMBER EXPERIENCE':role==='trainer'?'TRAINER / PROFESSIONAL WORKSPACE':'VII / PLATFORM GOVERNANCE';$('roleEyebrow').textContent=accent;$('rolePill').textContent=role.toUpperCase();$('workspaceTitle').textContent=role==='client'?'Your fitness journey':role==='trainer'?'Your professional workspace':'Global administration';$('workspaceSubtitle').textContent=user.email}
@@ -188,7 +195,12 @@
     const button=e.submitter||e.target.querySelector('button[type="submit"],button:not([type])');
     if(button){button.disabled=true;button.textContent='Submitting…'}
     try{
-      const resolvedUserId=user.id;
+      if(!legacyUserId){
+        const {data:legacyId,error:legacyError}=await db.rpc('vii_current_legacy_user_id');
+        if(legacyError||!legacyId)throw new Error('Your VII trainer account link is not ready. Please log out and back in, then contact VII support if this continues.'+(legacyError?' '+legacyError.message:''));
+        legacyUserId=legacyId;
+      }
+      const resolvedUserId=legacyUserId;
       const d=Object.fromEntries(new FormData(e.target));
       const cert=$('certificateFile')?.files?.[0];
       if(cert){
