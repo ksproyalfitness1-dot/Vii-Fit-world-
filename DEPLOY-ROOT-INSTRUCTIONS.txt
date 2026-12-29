@@ -1,0 +1,19 @@
+VII — COMPLETE ROOT-DEPLOYMENT PACKAGE
+
+IMPORTANT: This ZIP is flattened. Its index.html, app.js, config.js, CSS, assets and SQL file are at the ZIP ROOT. Do NOT upload the enclosing folder as a nested subdirectory.
+
+STAGING / DEPLOYMENT
+1. Back up the current GitHub repository first.
+2. Extract this ZIP.
+3. Upload ALL CONTENTS inside this ZIP directly into the ROOT of the existing repository (same level as index.html). Replace matching files; keep any repository-specific settings not included here.
+4. Confirm index.html and app.js are at repository root.
+5. Vercel Project Settings -> Build & Development Settings: Framework Preset = Other; Output Directory = . (or blank/default for static root deployment); Root Directory = ./ . No build command is required for this static site.
+6. Deploy and wait for Ready.
+7. Open https://YOUR-DOMAIN/app.js?v=vii-trainer-rpc-20261229-2 and find vii_next_submit_trainer_application. It must appear.
+8. Hard refresh (Ctrl+Shift+R), sign in as trainer, submit once, then inspect Network. Expected request: /rest/v1/rpc/vii_next_submit_trainer_application. A POST to /rest/v1/vii_next_trainer_applications is the old direct-insert path.
+
+SUPABASE
+The included VII-TRAINER-APPLICATION-SERVER-SUBMISSION-FIX.sql is the migration already reported as successfully executed. Do not run it repeatedly. Existing config.js is preserved from the source package. Never replace it with config.example.js.
+
+SECURITY / DATA
+This package does not intentionally delete database rows, disable RLS, or change Supabase project credentials.
