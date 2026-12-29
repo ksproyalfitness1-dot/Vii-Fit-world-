@@ -1,34 +1,27 @@
-# Deployment and Supabase rollout
+# VII staging deployment
 
-## Stage 1 — preserve production
+## GitHub
+- Use the existing VII repository and a dedicated staging branch.
+- Upload the contents of this project ZIP at repository root (do not upload the ZIP itself).
+- Preserve the existing `config.js` and all image/CSS assets.
 
-- Use a new Git branch and Vercel preview deployment.
-- Do not replace the production branch or remove the previous site until the preview is verified.
-- Do not run `docs/REFERENCE-DO-NOT-RUN/0001_vii3_foundation.sql`; it is a reference copy of the V3 foundation already reported as successfully created.
+## Vercel
+- Deploy the staging branch as a Preview deployment.
+- Do not change the production branch until all acceptance checks pass.
+- Test on mobile and desktop using separate member, trainer and admin accounts.
 
-## Stage 2 — inspect current schema
+## Supabase
+- The frontend in this source uses the `vii_next_*` schema. The user's later V3 foundation uses `vii3_*`; these are separate schema families.
+- Run the separate package's read-only preflight first.
+- Apply the additive migration only if every required `vii_next_*` foundation object is present and reviewed. The migration includes a fail-closed prerequisite check.
+- Never run a reset, drop, truncate, or replacement of existing Auth, profile, role, RLS or Storage data.
+- Never place a service-role key in browser code.
 
-Run `SUPABASE-V3-AUDIT.sql` in Supabase SQL Editor. Confirm the base tables, RLS flags, policy counts, RPCs and Storage buckets. Keep the output for the rollout record.
-
-## Stage 3 — extended migration
-
-`supabase/optional-sql/0002_vii3_extended_platform.sql` adds profile fields, trainer identity fields, career/portfolio/services, plan/version tables, reviews/replies, challenge tables/badges, messaging, consent-aware progress photo storage and helper functions. It uses `IF NOT EXISTS`, `CREATE OR REPLACE`, and named policy replacement. It is additive, but should still be reviewed against the live schema before running.
-
-Run it once only after confirming the foundation is installed and the objects/columns it adds are not already present. If any base object is missing or has a different definition, stop and reconcile rather than disabling RLS or forcing the script.
-
-## Stage 4 — first admin
-
-The first VII admin must already have a Supabase Auth user. In SQL Editor, identify the exact intended Auth UUID and assign it privately in `vii3_user_roles` with role `admin`. Never expose this operation in public signup or frontend code. Verify the account routes to Global Administration after signing in again.
-
-## Stage 5 — storage
-
-The extended migration creates:
-- `vii3-public-profiles` — public trainer profile images only.
-- `vii3-private-certificates` — private application certificates, readable by the owner and admin.
-- `vii3-private-progress-photos` — private client progress images, trainer-readable only with active photo consent.
-
-Test each bucket with separate client, trainer and admin accounts. Do not make certificates or progress photos public.
-
-## Stage 6 — preview validation
-
-Follow `QA-CHECKLIST.md`. A deployment is not production-ready until all required flows pass against the real Supabase project and mobile layouts are checked.
+## Release gates
+- Verify signup, email confirmation, login, password reset, session restore and logout.
+- Verify client/trainer/admin role routing and admin verification decisions.
+- Verify accepted connection permissions and private progress-photo access.
+- Verify assessment consent, food-log ownership, diet-plan publication visibility and availability ownership.
+- Verify leaderboard opt-in and anonymous display behavior.
+- Verify privacy/terms links, responsive layouts, keyboard access and no horizontal overflow.
+- Complete provider licensing and serving-conversion setup before representing nutrition data as verified.
