@@ -31,3 +31,9 @@ The new browser code selects `postal_code` from `vii_next_trainer_profiles` and 
 This package has not been connected to your live Supabase project or deployed to Vercel from this chat. Live authentication, RLS, approval RPC and production behaviour still need the deployment tests above.
 
 - Fixed trainer verification submission for existing and newly registered trainers: the browser now verifies the live Auth session and calls a narrowly scoped server-side RPC that resolves the legacy owner from `auth.uid()`, validates trainer roles, and performs owner-only insert/update without opening table RLS. Apply `VII-TRAINER-APPLICATION-SERVER-SUBMISSION-FIX.sql` before deploying this source.
+
+
+## 29 December 2026 — Trainer application RPC deployment
+- Trainer application form submits through `vii_next_submit_trainer_application` RPC; it does not directly insert into `vii_next_trainer_applications`.
+- `index.html` uses a versioned `app.js` URL to prevent browsers/CDNs from reusing the pre-RPC script after deployment.
+- Apply `VII-TRAINER-APPLICATION-SERVER-SUBMISSION-FIX.sql` before deploying this source package.
