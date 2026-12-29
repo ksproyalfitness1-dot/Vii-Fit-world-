@@ -1,0 +1,7 @@
+VII FINAL STAGING UPLOAD
+1. Extract this ZIP on your computer.
+2. Open the extracted VII-GLOBAL-FINAL-STAGING folder.
+3. Upload the CONTENTS of this folder to the ROOT of your existing GitHub staging branch.
+4. Do not upload the ZIP itself and do not delete the existing production branch/history.
+5. Deploy a Vercel Preview from the staging branch.
+6. Review FINAL-RELEASE-NOTES.md before applying any Supabase SQL.
