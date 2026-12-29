@@ -1,0 +1,9 @@
+VII launch handoff
+1. Based on the supplied latest staging project ZIP.
+2. Existing homepage artwork and current design files are preserved.
+3. Founder footer credit is updated to Raghavendra A N.
+4. Existing Privacy Policy page and navigation are retained.
+5. Apply the included additive SQL only after taking a Supabase backup and confirming the preflight requirements.
+6. Keep config.js connected to the existing Supabase project; never add a service-role key to frontend files.
+7. Manual payment workflow only: India annual reference fee INR 399; admin records payment and activates membership. No online payment gateway is included.
+8. Deploy to a Vercel Preview first and test client, trainer and admin accounts before production.
