@@ -52,7 +52,7 @@
   let seq = 0;
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const options = (values, selected) => values.map(v => `<option value="${esc(v)}"${v === selected ? " selected" : ""}>${esc(v)}</option>`).join("");
-  function fields(country = "India", region = "", city = "") {
+  function fields(country = "India", region = "", city = "", postalCode = "") {
     const id = `vii-location-${++seq}`;
     const list = catalog[country] || {};
     const regions = Object.keys(list);
@@ -61,7 +61,8 @@
     if (country && !countryOptions.includes(country)) countryOptions.push(country);
     return `<div class="field"><label for="${id}-country">Country</label><select id="${id}-country" name="country" data-vii-country data-vii-location="${id}" required>${options(countryOptions, country)}</select></div>
       <div class="field"><label for="${id}-region">State / Region</label><input id="${id}-region" name="region" data-vii-region data-vii-location="${id}" list="${id}-regions" value="${esc(region)}" placeholder="Choose or enter region" autocomplete="address-level1"><datalist id="${id}-regions">${options(regions, region)}</datalist></div>
-      <div class="field"><label for="${id}-city">City</label><input id="${id}-city" name="city" data-vii-city data-vii-location="${id}" list="${id}-cities" value="${esc(city)}" placeholder="Choose or enter city" autocomplete="address-level2"><datalist id="${id}-cities">${options(cities, city)}</datalist></div>`;
+      <div class="field"><label for="${id}-city">City</label><input id="${id}-city" name="city" data-vii-city data-vii-location="${id}" list="${id}-cities" value="${esc(city)}" placeholder="Choose or enter city" autocomplete="address-level2"><datalist id="${id}-cities">${options(cities, city)}</datalist></div>
+      <div class="field"><label for="${id}-postal">PIN / Postal code</label><input id="${id}-postal" name="postal_code" value="${esc(postalCode)}" required maxlength="16" autocomplete="postal-code" placeholder="Enter your PIN / postal code"></div>`;
   }
   function refresh(id) {
     const country = document.querySelector(`[data-vii-country][data-vii-location="${id}"]`);
