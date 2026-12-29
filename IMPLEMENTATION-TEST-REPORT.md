@@ -28,12 +28,3 @@
 - Postal-radius/distance ranking, advanced DST overlap ranking, completed-booking review enforcement and payment processing are not complete. Payments are deferred.
 
 **Release status: enhanced staging handoff; not production-certified.**
-
-## 2026-12-29 — Review submission and role-routing patch
-- Added a trainer-to-client review workflow using the new additive `vii_next_trainer_client_reviews` table; client-to-trainer reviews remain in the existing `vii_next_reviews` table.
-- Trainer review form is limited to accepted client connections; the database INSERT policy independently enforces trainer role and accepted connection ownership.
-- Added connected-party basic profile read policy so trainers can see names for accepted clients without making all member profiles public.
-- Added role-specific section allow-lists in the frontend so client, trainer, and admin workspaces cannot open another role's dashboard sections through the UI.
-- Kept existing auth, existing tables, existing review records, existing trainer application flow, and existing data intact.
-- Static checks: `node --check` for all JavaScript files and HTML parser check passed.
-- Not yet verified against live Supabase or production browser sessions. Run `VII-REVIEW-AND-ROUTING-FIX.sql` in the existing Supabase project before testing trainer review submission.
