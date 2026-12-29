@@ -159,3 +159,21 @@ body:before{opacity:.12!important;background-size:42px 42px!important}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+/* VII staging finish: workspace identity accents + chart polish */
+.dashboard-theme.client .workspace-head .eyebrow:before{content:"💙  ";}
+.dashboard-theme.trainer .workspace-head .eyebrow:before{content:"💜  ";}
+.dashboard-theme.admin .workspace-head .eyebrow:before{content:"🛡️  ";}
+.dashboard-theme.bmi .workspace-head .eyebrow:before{content:"🎯  ";}
+.chart-wrap,.trainer-analytics-card,.trainer-kpi,.panel,.metric-card{
+  animation:viiPanelIn .48s ease both;
+}
+.chart-wrap{position:relative;overflow:hidden;border-radius:16px;padding:12px 10px 8px;
+  background:linear-gradient(145deg,rgba(15,42,70,.68),rgba(6,19,35,.55));
+  border:1px solid rgba(96,166,226,.20);box-shadow:inset 0 1px rgba(255,255,255,.035),0 12px 28px rgba(0,0,0,.16)}
+.chart-wrap svg{width:100%;height:auto;min-height:150px;overflow:visible}
+.chart-grid{stroke:rgba(147,184,218,.15);stroke-dasharray:3 5}
+.chart-line{stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(75,177,255,.28))}
+.chart-label{fill:#91a9c4;font-size:10px}
+@keyframes viiPanelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.chart-wrap,.trainer-analytics-card,.trainer-kpi,.panel,.metric-card{animation:none!important;transition:none!important}}

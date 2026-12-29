@@ -1,0 +1,33 @@
+VII — ONE COMPLETE STAGING UPLOAD
+
+UPLOAD THIS PROJECT FOLDER'S CONTENTS TO YOUR NEW GITHUB STAGING BRANCH.
+Do not upload the ZIP file itself. Extract it first, open this folder, and upload
+all files and folders inside it to the ROOT of the staging branch.
+
+GITHUB
+1. Open https://github.com/ksproyalfitness1-dot/Vii-Fit-world-
+2. Create a branch named: vii-v3-complete-staging
+3. Open that branch and choose Add file -> Upload files.
+4. Upload all contents of this folder (index.html, app.js, styles.css,
+   config.js, assets/, docs/, supabase/, and the other included files).
+5. Commit changes. Do not merge into the production branch.
+
+SUPABASE IS INCLUDED IN THIS SAME ZIP
+- The frontend and setup/audit documents are included.
+- The additive migration is at:
+  supabase/optional-sql/0002_vii3_extended_platform.sql
+- FIRST run/read the audit instructions in docs/INSTALL-STEP-BY-STEP.md and
+  docs/SUPABASE-V3-AUDIT.sql. Do not run 0001_vii3_foundation.sql again.
+- Do not run 0002 blindly or more than once. Compare its objects with the
+  live audit results first. Keep RLS enabled. Never use a service_role key
+  in frontend files.
+
+VERCEL
+After the GitHub commit, use the Vercel Preview deployment for the staging
+branch. Do not replace production until the QA checklist passes.
+
+IMPORTANT
+This is a staging implementation, not production certification. Live Supabase
+Auth, RLS, Storage and end-to-end workflows still require testing with separate
+client, trainer-applicant, approved-trainer and admin accounts. Read README.md,
+docs/FEATURE-MATRIX.md, docs/BUILD-REPORT.md and docs/QA-CHECKLIST.md.

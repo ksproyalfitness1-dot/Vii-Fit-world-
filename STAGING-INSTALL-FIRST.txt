@@ -1,0 +1,32 @@
+VII STAGING — COMPLETE VISUAL + WORKSPACE PACKAGE
+
+This package is built from the existing VII project release and keeps its current frontend workflows, Supabase browser configuration, trainer directory, client/trainer/admin workspaces, and role-aware application code.
+
+WHAT WAS CORRECTED
+- Trainer directory cards are compact; trainer portraits are larger (128×146 desktop / 112×132 mobile).
+- Trainer card height is content-led instead of forcing oversized cards.
+- The existing live-data dashboard chart system is loaded and visually polished.
+- Client, Trainer, Admin and BMI workspaces receive distinct emoji accents.
+- Existing homepage motion, fitness icon visuals, directory and workspace styles are retained.
+
+STAGING ONLY
+1. Open the VII GitHub repository and switch to branch: vii-v3-staging.
+2. Back up that branch or create a commit before replacing files.
+3. Extract this ZIP. Upload its contents to the repository root on vii-v3-staging, replacing files with matching names and adding new CSS/assets.
+4. Do not upload to main/production. Do not run any SQL from older packages as part of this visual update.
+5. Wait for the Vercel staging deployment, then hard refresh (Ctrl+Shift+R).
+
+SUPABASE
+- Existing config.js is retained. It must contain only the project URL and browser-safe publishable/anon key. Never add service_role credentials.
+- No database migration is included or required for these visual corrections.
+- Existing records, authentication, roles and storage are not changed by this package.
+
+CHECK BEFORE APPROVAL
+- Sign in with separate Client, Trainer and Admin test accounts.
+- Confirm each role opens its own workspace.
+- Confirm directory photos load from actual trainer profile_photo_url values. A larger frame cannot create a photo if a trainer has not uploaded one.
+- Confirm charts show live records or a clear empty state; no sample metrics are fabricated.
+- Test profile photo upload using a test account and confirm the configured storage bucket permissions.
+
+NOTE
+This is a complete frontend staging package assembled from the latest available VII project source in the conversation library. It has been checked for local asset references and JavaScript syntax, but it has not been deployed or live end-to-end tested from this chat.
