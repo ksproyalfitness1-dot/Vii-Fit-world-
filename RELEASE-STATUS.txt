@@ -1,0 +1,5 @@
+VII SAFE REBUILD STATUS: STAGING CANDIDATE — NOT PRODUCTION CERTIFIED
+
+The uploaded source is preserved. Static checks passed for JavaScript syntax and duplicate static HTML IDs. The sequence audit confirms three named sequences exist. Live table/column compatibility, RLS, Storage, role routing and browser end-to-end behavior are not yet verified.
+
+Do not delete the existing Supabase project. Do not run migrations until the read-only schema audit outputs are reviewed. Keep the existing Vercel deployment as rollback.
