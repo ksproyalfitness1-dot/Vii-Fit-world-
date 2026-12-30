@@ -15,6 +15,14 @@ This is the integrated VII web application source, extended from the supplied re
 - Optional consistency leaderboard that excludes weight and body metrics.
 - Responsive navy/cyan dashboard styling, emoji fitness visuals and data-driven charts.
 
+## 30 Dec 2026 client + trainer visual upgrade
+
+- `vii-global-client-experience.css` applies the approved black / restrained neon-lime reference style to the client workspace only, with improved icons, cards, charts, tab states and responsive navigation.
+- Client overview includes a recorded-weight/BMI baseline panel and an explicitly illustrative body outline.
+- Public trainer cards have larger portrait frames and a View trainer profile action that expands public career, portfolio and published service details.
+- Existing trainer and admin role themes and existing Supabase table calls are preserved.
+- See `VII-CLIENT-TRAINER-VISUAL-UPGRADE-2026-12-30.md` and `IMPLEMENTATION-TEST-REPORT-UPGRADE.md` for scope and test boundaries.
+
 ## Setup
 
 1. Keep `config.js` connected to the existing Supabase project. It must contain only the browser-safe publishable/anon key; never use a service-role key in frontend code.
